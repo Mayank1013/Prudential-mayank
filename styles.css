@@ -551,3 +551,4 @@ details[open]>summary .pm::after{transform:rotate(0)}
 @media (max-width:1023px){.legend2{grid-template-columns:1fr}.jrow{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}.jrow::before{display:none}.jlanes,.mc{grid-template-columns:1fr 1fr}.act summary{grid-template-columns:24px 1fr}.act summary p{grid-column:2}.opt{grid-template-columns:84px 1fr auto}}
 .panel .blk.k-cards[data-pv],.panel .blk.k-mail[data-pv]{border-left:0;padding:0}
 .panel .blk.tone-g[data-pv],.panel .blk.tone-y[data-pv],.panel .blk.tone-r[data-pv]{border-left:0;padding:14px 18px 6px}
+input,select,textarea,output{font-family:var(--sans)}
