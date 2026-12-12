@@ -6,11 +6,13 @@ An interactive business-report answer to the Technology Product Manager written 
 
 ## How to read it
 
-- Seven chapters, one screen each, no page scroll on a laptop: Cover (context, solution architecture, links to every page), Answer (with the framework), Design, Diagnose, Prioritise, Playbook, Why me. A Terms panel defines the vocabulary.
-- Each task page shows the call and its exhibit. "Open the detail" slides in the illustration, action plan, worked example and references.
-- Move with the stepper in the header (blue line shows progress), the Back and Next buttons, the arrow keys (left and right for pages, up and down for tabs), or the number keys 0 to 6.
-- Every block is tagged `MY CALL` (judgement, defended by me) or `AI-BUILT` (drafting and structure). The "Note on method" panel counts the tags straight from the page, so the split cannot drift from the content.
-- Exhibits are interactive. Exhibits 1, 2 and 3 use illustrative or assumed numbers and say so on the page. Only the six figures on the cover come from the assessment brief.
+- The cover says how to read the site and how I think: a small ASCII loop of how it was made (I decide, the AI drafts, I overrule), three ways in by time (2 minutes, 10 minutes, the person), and five questions I ask before any recommendation. A second tab shows the solution in one picture.
+- Seven pages, one screen each, no page scroll on a laptop: Cover, Answer, Task 1 Design, Task 2 Diagnose, Task 3 Prioritise, Playbook, Why me. Every page reads the same way: the task as asked, then the answer, then the exhibit beside my answer. A Terms panel defines the vocabulary.
+- Move with the bar at the bottom (one line per page, with Back and Next named), the arrow keys (left and right for pages, up and down for tabs), or the number keys 0 to 6.
+- Every block is tagged `MY CALL` (judgement, defended by me), `AI-BUILT` (drafting and structure) or `AI IN THE PRODUCT` (where the solution itself uses AI). Orange, grey and teal.
+- Every task has an **AI-first** tab. It marks on the solution where AI does the work, at what level of autonomy (assists, recommends, acts), where a person stays in charge, and how each use gets better.
+- Why me has three views: skills mapped to the role by past job, 2020 against 2027, and the AWS Certified AI Business Strategist certification mapped to where it shows up in this report.
+- Exhibits are interactive. Exhibits 1, 2 and 3 use illustrative or assumed numbers and say so on the page. Only the figures from the assessment brief are taken as given.
 
 ## Run it
 
@@ -24,11 +26,12 @@ Then open http://localhost:8000.
 
 ## Files
 
-- `index.html`: shell, cover, Why me, the Note on method.
+- `index.html`: shell, cover, Why me, Terms.
 - `styles.css`: design system (light, flat, orange only for My call, blue for navigation, zero corner radius).
 - `fonts/`: Inter.
-- `content.js` to `content6.js`: copy and exhibit markup. `content6.js` merges Answer and Framework and renumbers the chapters.
-- `ascii.js`: the cover router and the hand-over lines. Paused off screen, static under reduced motion.
+- `content.js` to `content6.js`: copy and exhibit markup. `content6.js` merges Answer and Framework and renumbers the chapters. `content7.js` adds the AI-first tab and its exhibit to the Answer and each task.
+- `skills.js`: the skills-to-role map and the certification view on Why me.
+- `ascii.js`: the cover loop, the router and the hand-over lines. Paused off screen, static under reduced motion.
 - `app.js`: navigation, tabs, counters and the five exhibits.
 - `dist/report.html`: the same site inlined into one file.
 
@@ -41,10 +44,9 @@ Fonts are bundled in `fonts/` (Inter only; ASCII art uses the system monospace),
 
 ## Design rules applied
 
-- **Colour has one job each.** Blue is navigation and the task as asked. Orange marks my own calls, with an outline, a wash and a solid tag. Stone shading is AI-built or secondary.
+- **Colour has one job each.** Blue is navigation and the task as asked. Orange marks my own calls, with an outline, a wash and a solid tag. Teal marks where AI works inside the solution. Stone shading is AI-built or secondary.
 - **Type has one rule.** Inter for everything. Monospace appears only in ASCII art.
 - **Hierarchy follows the inverted pyramid and progressive disclosure.** The task and my call are full contrast; detail, examples, reasoning and references are shaded and lift on hover. (See Few on dashboard hierarchy, and Nielsen on progressive disclosure.)
-- **A red dot leads the reader** through the rail, the tabs and a Next button, so the storyline needs no instructions.
 - **Every task tab ends in a short action plan** with an owner, a timing and a done-when. Owners and timings are proposals.
 
 **Update:** one typeface only (Inter). Detail, examples, reasoning and references are collapsed by default. Light green, yellow and red sections mark outcomes, highlights and risks. The Task 3 note is shown as an email.

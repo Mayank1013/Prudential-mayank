@@ -5,7 +5,8 @@
   var KEYS = ['cover', 'summary', 'design', 'diagnose', 'prioritise', 'playbook', 'why-me'];
   var NAMES = ['Cover', 'Answer', 'Design', 'Diagnose', 'Prioritise', 'Playbook', 'Why me'];
   var N = KEYS.length, LAST = N - 1;
-  var TAG = { mine: 'My call', ai: 'AI-built', ov: 'Overruled' };
+  var LBL = ['Cover', 'Answer', 'Task 1 · Design', 'Task 2 · Diagnose', 'Task 3 · Prioritise', 'Playbook', 'Why me'];
+  var TAG = { mine: 'My call', ai: 'AI-built', aif: 'AI in the product', ov: 'Overruled' };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   var track = $('#track'), cur = -1, counted = false, filled = false;
   function wide() { return window.matchMedia('(min-width:1024px)').matches; }
@@ -30,20 +31,26 @@
   }
   var anchor = $('#ch6');
   var DK = { ill: 'illustration', act: 'action plan', more: 'more detail', ex: 'worked example' };
+  var ASK = {
+    1: { lab: 'The brief', q: 'Design the MVP, diagnose the rollout and choose two of four Q3 builds. This page is the answer on one screen.' },
+    5: { lab: 'Putting it together', q: 'The three answers as one sequence a team can run, and what to avoid.' }
+  };
   window.CH.forEach(function (c, idx) {
     if (!c) return;
     var split = idx >= 2 && idx <= 4;
     var s = document.createElement('section');
-    s.className = 'chapter pg' + (split ? ' pt' : ''); s.id = 'ch' + idx; s.setAttribute('data-i', idx); s.setAttribute('aria-label', c.label);
-    var brief = c.brief.map(function (r) { return '<li><b>' + r[0] + '</b><span>' + r[1] + '</span></li>'; }).join('');
+    s.className = 'chapter pg2' + (split ? ' pt' : ''); s.id = 'ch' + idx; s.setAttribute('data-i', idx); s.setAttribute('aria-label', c.label);
+    var brief = c.brief.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
     var tabs = c.tabs.map(function (t, k) { return '<button role="tab" aria-selected="' + (k === 0) + '" data-t="' + k + '">' + t.label + '</button>'; }).join('');
+    var asks = c.tabs.map(function (t) { return t.task ? { q: t.task, r: t.ref || '' } : { q: (ASK[idx] || {}).q || '', r: '' }; });
+    var lab = split ? 'Task ' + (idx - 1) + ' · ' + c.label : (ASK[idx] || {}).lab || c.label;
     var panels = c.tabs.map(function (t, k) {
-      var P = split ? t.blocks.filter(function (b) { return b.pv === 'mine'; }) : t.blocks;
-      var D = split ? t.blocks.filter(function (b) { return b.pv !== 'mine'; }) : [];
+      var P = split ? t.blocks.filter(function (b) { return b.pv === 'mine' || b.pv === 'aif'; }) : t.blocks;
+      var D = split ? t.blocks.filter(function (b) { return b.pv !== 'mine' && b.pv !== 'aif'; }) : [];
       var lead = false;
       var body = P.map(function (b) {
         var role = '';
-        if (b.pv === 'mine' && !/^(why|more|ex|refs)$/.test(b.k || '')) {
+        if ((b.pv === 'mine' || b.pv === 'aif') && !/^(why|more|ex|refs)$/.test(b.k || '')) {
           if (/^(ill|cards|mail)$/.test(b.k || '')) role = 'vis'; else { role = lead ? 'sup' : 'lead'; lead = true; }
         }
         return blk(b, idx, role);
@@ -58,28 +65,26 @@
         });
         dbtn = '<button class="dbtn" type="button"><b>Open the detail</b><small>' + lbl.join(' · ') + '</small><i>→</i></button><template class="dtl">' + D.map(function (b) { return blk(b, idx); }).join('') + '</template>';
       }
-      return '<div class="panel' + (k === 0 ? ' on' : '') + '" role="tabpanel" data-t="' + k + '">' + (t.task ? '<div class="task"><span>The task · ' + t.ref + '</span><p>' + t.task + '</p></div>' : '') + body + dbtn +
+      return '<div class="panel' + (k === 0 ? ' on' : '') + '" role="tabpanel" data-t="' + k + '">' + body + dbtn +
         (t.src ? '<div class="foot"><span>' + t.src + '</span></div>' : '') + '</div>';
     }).join('');
     var exCard = '<div class="card ex rv" style="transition-delay:.12s"><div class="xh"><span>Exhibit ' + c.exhibit.n + ' · ' + c.exhibit.title + '</span><span>' + c.exhibit.tag + '</span></div>' + c.exhibit.html + '</div>';
-    var tabsCard = '<div class="card tb rv" style="transition-delay:.2s"><div class="tabs" role="tablist">' + tabs + '</div>' + panels + '</div>';
+    var exAI = c.exAI ? '<div class="card ex exai rv" hidden style="transition-delay:.12s"><div class="xh"><span>Exhibit ' + c.exAI.n + ' · ' + c.exAI.title + '</span><span>' + c.exAI.tag + '</span></div>' + c.exAI.html + '</div>' : '';
+    var tbCard = '<div class="card tb rv" style="transition-delay:.2s"><div class="xh"><span>My answer</span><span class="tbn">' + c.tabs[0].label + '</span></div>' + panels + '</div>';
     var H = window.HAND && window.HAND[idx];
-    var hand = H ? '<button class="hand rv" data-go="1" aria-label="Back to the answer"><span class="hn">' + H.n + '</span><span class="hm"><small>From the answer</small><b>' + H.say + '</b></span><pre class="flow" data-flow="12" aria-hidden="true"></pre></button>' : '';
-    var segs = [1, 2, 3, 4, 5, 6].map(function (i) { return '<button data-go="' + i + '" class="' + (i < idx ? 'done' : i === idx ? 'cur' : '') + '" aria-label="' + NAMES[i] + '" title="' + NAMES[i] + '"></button>'; }).join('');
-    var where = split ? 'Task ' + (idx - 1) + ' of 3' : NAMES[idx];
-    s.innerHTML = '<div class="cols"><div>' + hand +
-      '<div class="eyebrow rv">0' + idx + ' · ' + c.label + '</div>' +
-      '<h1 class="rv" style="transition-delay:.08s">' + c.head + '</h1>' +
-      '<ul class="brief rv" style="transition-delay:.18s">' + brief + '</ul></div>' +
-      '<div class="stack">' + (c.tabs[0].task ? tabsCard + exCard : exCard + tabsCard) + '</div></div>' +
-      '<div class="close rv" style="transition-delay:.3s"><div class="prog"><div class="segs">' + segs + '</div><span class="where">' + where + '</span></div><span class="keys">&larr; &rarr; pages &nbsp; &uarr; &darr; tabs</span>' +
-      '<div class="nx">' + (idx > 1 ? '<button class="btn ghost" data-go="' + (idx - 1) + '">Back</button>' : '') + '<button class="btn" data-go="' + (idx + 1) + '">Next: ' + NAMES[idx + 1].toLowerCase() + ' <span>→</span></button></div></div>';
+    var hand = H ? '<button class="hand" data-go="1" aria-label="Back to the answer"><span class="hn">' + H.n + '</span><span class="hm"><small>From the answer</small><b>' + H.say + '</b></span><pre class="flow" data-flow="12" aria-hidden="true"></pre></button>' : '';
+    s.innerHTML = '<div class="cols">' +
+      '<div class="tk rv"><div class="tkl">' + lab + '<span class="tkr">' + asks[0].r + '</span></div><p class="tkq">' + asks[0].q + '</p><div class="tabs" role="tablist">' + tabs + '</div></div>' +
+      '<div class="hd2 rv" style="transition-delay:.08s"><div class="hdl"><span class="al">The answer</span><h1>' + c.head + '</h1></div><div class="hdr">' + hand + '<button class="ctxb" type="button" aria-expanded="false">Context</button></div><dl class="ctxp" hidden>' + brief + '</dl></div>' +
+      exCard + exAI + tbCard + '</div>';
     track.insertBefore(s, anchor);
     $$('.tabs button', s).forEach(function (b) {
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-t');
         $$('.tabs button', s).forEach(function (x) { x.setAttribute('aria-selected', x === b); });
         $$('.panel', s).forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-t') === k); });
+        var an = asks[+k]; s.querySelector('.tkq').innerHTML = an.q; s.querySelector('.tkr').textContent = an.r; s.querySelector('.tbn').textContent = c.tabs[+k].label;
+        if (c.exAI) { var onAI = !!c.tabs[+k].ai; s.querySelector('.ex:not(.exai)').hidden = onAI; s.querySelector('.exai').hidden = !onAI; }
       });
     });
   });
@@ -104,6 +109,16 @@
     b.addEventListener('click', function () { go(i); }); rail.appendChild(b);
   });
 
+  /* ---------- context popover ---------- */
+  function closeCtx() { $$('.ctxp').forEach(function (p) { p.hidden = true; }); $$('.ctxb').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); }
+  document.addEventListener('click', function (e) {
+    var cb = e.target.closest ? e.target.closest('.ctxb') : null;
+    if (cb) {
+      var p = cb.closest('.hd2').querySelector('.ctxp'), was = p.hidden; closeCtx();
+      if (was) { p.hidden = false; cb.setAttribute('aria-expanded', 'true'); }
+    } else if (!(e.target.closest && e.target.closest('.ctxp'))) closeCtx();
+  });
+
   /* ---------- navigation ---------- */
   function go(i, noHash) {
     i = Math.max(0, Math.min(LAST, i));
@@ -114,8 +129,12 @@
     else chs[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     chs.forEach(function (c, k) { if (wide() && k !== i) c.setAttribute('inert', ''); else c.removeAttribute('inert'); });
     $$('.rail button').forEach(function (b, k) { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-    $('#pos').textContent = '0' + i + ' / 0' + LAST;
-    document.querySelector('.top').style.setProperty('--p', ((i + 1) / N * 100) + '%');
+    closeCtx();
+    var bk = $('#bk'), nxb = $('#nx');
+    bk.style.visibility = i > 0 ? 'visible' : 'hidden';
+    if (i > 0) { bk.setAttribute('data-go', i - 1); bk.innerHTML = '<span>←</span><span class="bt"><span class="bn">Back</span><span class="bl">: ' + LBL[i - 1] + '</span></span>'; bk.setAttribute('aria-label', 'Back to ' + LBL[i - 1]); }
+    if (i < LAST) { nxb.setAttribute('data-go', i + 1); nxb.innerHTML = '<span class="bt"><span class="bn">Next</span><span class="bl">: ' + LBL[i + 1] + '</span></span><span>→</span>'; nxb.setAttribute('aria-label', 'Next page: ' + LBL[i + 1]); }
+    else { nxb.setAttribute('data-go', 1); nxb.innerHTML = 'Back to the answer <span>↑</span>'; nxb.setAttribute('aria-label', 'Back to the answer'); }
     chs.forEach(function (c, k) {
       if (!wide()) { c.classList.add('in'); return; }
       if (k === i) { c.scrollTop = 0; setTimeout(function () { c.classList.add('in'); }, cur0 === -1 ? 120 : 380); }
@@ -126,11 +145,17 @@
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-go]') : null;
-    if (t) go(parseInt(t.getAttribute('data-go'), 10));
+    if (t) {
+      var gi = parseInt(t.getAttribute('data-go'), 10); go(gi);
+      if (t.getAttribute('data-tab') === 'ai') {
+        var gch = document.getElementById('ch' + gi), gb = gch ? $$('.tabs button', gch).filter(function (x) { return x.textContent.trim() === 'AI-first'; })[0] : null;
+        if (gb) gb.click();
+      }
+    }
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closePop();
-    if (popOpen() || document.body.classList.contains('popped')) return;
+    if (e.key === 'Escape') closeCtx();
+    if (document.body.classList.contains('popped')) return;
     var tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' && e.target.type !== 'checkbox') return;
     if (e.key === 'ArrowRight') go(cur + 1);
@@ -174,18 +199,6 @@
     });
   }
 
-  /* ---------- note on method ---------- */
-  var pop = $('#pop');
-  function popOpen() { return pop.classList.contains('on'); }
-  function openPop() {
-    pop.classList.add('on'); document.body.classList.add('popped');
-  }
-  function closePop() { pop.classList.remove('on'); document.body.classList.remove('popped'); try { sessionStorage.setItem('seenNote', '1'); } catch (e) {} }
-  $('#openNote').addEventListener('click', openPop);
-  $('#openNote2').addEventListener('click', openPop);
-  $('#popSkip').addEventListener('click', closePop);
-  $$('[data-pgo]').forEach(function (b) { b.addEventListener('click', function () { closePop(); go(parseInt(b.getAttribute('data-pgo'), 10)); }); });
-  pop.addEventListener('click', function (e) { if (e.target === pop) closePop(); });
 
 
 
@@ -368,6 +381,4 @@
   /* ---------- boot ---------- */
   var start = KEYS.indexOf(location.hash.replace('#', '')); if (start < 0) start = 0;
   go(start, true);
-  var seen = false; try { seen = sessionStorage.getItem('seenNote') === '1'; } catch (e) {}
-  if (!seen && start === 0) setTimeout(openPop, 350);
 })();
