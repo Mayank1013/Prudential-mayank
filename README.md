@@ -6,8 +6,9 @@ An interactive business-report answer to the Technology Product Manager written 
 
 ## How to read it
 
-- Seven chapters, one screen each: Cover, Answer (with the framework), Design, Diagnose, Prioritise, Playbook, Why me. A Terms panel on every page defines the vocabulary.
-- Move with the left rail, the arrow keys, or the number keys 0 to 7.
+- Seven chapters, one screen each, no page scroll on a laptop: Cover (context, solution architecture, links to every page), Answer (with the framework), Design, Diagnose, Prioritise, Playbook, Why me. A Terms panel defines the vocabulary.
+- Each task page shows the call and its exhibit. "Open the detail" slides in the illustration, action plan, worked example and references.
+- Move with the stepper in the header (blue line shows progress), the Back and Next buttons, the arrow keys (left and right for pages, up and down for tabs), or the number keys 0 to 6.
 - Every block is tagged `MY CALL` (judgement, defended by me) or `AI-BUILT` (drafting and structure). The "Note on method" panel counts the tags straight from the page, so the split cannot drift from the content.
 - Exhibits are interactive. Exhibits 1, 2 and 3 use illustrative or assumed numbers and say so on the page. Only the six figures on the cover come from the assessment brief.
 
@@ -24,7 +25,7 @@ Then open http://localhost:8000.
 ## Files
 
 - `index.html`: shell, cover, Why me, the Note on method.
-- `styles.css`: design system (light, flat, one accent, zero corner radius).
+- `styles.css`: design system (light, flat, orange only for My call, blue for navigation, zero corner radius).
 - `fonts/`: Inter.
 - `content.js` to `content6.js`: copy and exhibit markup. `content6.js` merges Answer and Framework and renumbers the chapters.
 - `ascii.js`: the cover router and the hand-over lines. Paused off screen, static under reduced motion.

@@ -5,10 +5,10 @@
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------- the router ---------- */
-  var W = 100, H = 9, GATE = 28, END = 76, TOP = 1, MID = 4;
+  var W = 84, H = 9, GATE = 24, END = 64, TOP = 1, MID = 4;
   var LANES = [
     { c: 'g', row: 1, n: 'GREEN', d: 'issue now', w: 0.52 },
-    { c: 'u', row: 3, n: 'UNSCORED', d: 'short form, capped', w: 0.20 },
+    { c: 'u', row: 3, n: 'UNSCORED', d: 'short form', w: 0.20 },
     { c: 'a', row: 5, n: 'AMBER', d: 'one call', w: 0.18 },
     { c: 'r', row: 7, n: 'RED', d: 'targeted tests', w: 0.10 }
   ];

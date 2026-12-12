@@ -32,6 +32,12 @@
   }).join('') + '<div class="ans-foot">The promise: verify me and I buy in minutes. If you cannot, ask only what you need.</div></div>';
 
   var gridHtml = F.exhibit.html;
+  var terrHtml = '<div class="xb" style="padding:0"><svg id="tSvg" viewBox="0 0 560 200" width="100%" style="display:block" role="img" aria-label="Dot terrain of applicants by risk. Dragging the threshold changes who is stepped up."></svg>' +
+    '<div class="t-row"><span>Low risk</span><input id="tThr" type="range" min="5" max="95" step="1" value="58" aria-label="Risk threshold"><span>High risk</span></div>' +
+    '<div class="rds"><div class="rd"><span>Fraud caught</span><b id="tR1">0%</b></div><div class="rd"><span>Genuine stepped up</span><b id="tR2" style="color:#C8472B">0%</b></div><div class="rd"><span>Fraud missed</span><b id="tR3">0%</b></div></div>' +
+    '<div class="lgd"><span><i style="background:#C7CEDB"></i>Passes instantly</span><span><i style="background:#C8472B"></i>Genuine, stepped up</span><span><i style="background:#14171F"></i>Fraud, caught</span><span><i style="width:6px;height:6px;border:1.2px solid #14171F"></i>Fraud, missed</span></div>' +
+    '<div class="foot"><span>Drag the threshold. Distributions are illustrative, not data.</span></div></div>';
+
 
   var ans = {
     key: 'summary', num: 1, label: 'Answer',
@@ -41,7 +47,7 @@
       ['Call', 'Route by evidence and exposure. Diagnose the drop before changing the engine.'],
       ['Ask', 'Four decisions. See the Decisions tab.']
     ],
-    exhibit: { n: 2, title: 'The answer on one page', tag: 'Open a task', html: ansHtml },
+    exhibit: { n: 1, title: 'The answer on one page', tag: 'Open a task', html: ansHtml },
     tabs: [
       { label: 'Decisions', blocks: [
         { pv: 'mine', t: 'Four decisions needed', i: [
@@ -59,17 +65,19 @@
           '<b>Every relaxed cell has a revert condition,</b> checked daily for two weeks.',
           '<b>Every build has a trigger.</b> Miss it two quarters running and it is dropped.'] }
       ] },
-      { label: 'Tenets', blocks: [
+      { label: 'Trade-off', blocks: [
+        { pv: 'mine', k: 'ill', t: 'Who gets stepped up', html: terrHtml },
+        { pv: 'mine', t: 'The trade', i: ['<b>Every threshold trades two errors.</b> Raise it and more fraud passes. Lower it and more genuine buyers are stepped up.'] }
+      ] },
+      { label: 'Principles', blocks: [
         { pv: 'mine', t: 'Six tenets', i: [
           '<b>Friction is a price.</b> Charge it only against evidence.',
           '<b>Unknown is not guilty.</b> A thin file is missing data, not bad data.',
           '<b>Know which doors swing both ways.</b> Step-ups are reversible. Declines are not.',
           '<b>Run on inputs, judge on outputs.</b> Steer on lane mix this week. Confirm with claims in 90 days.',
           '<b>Consent is a feature.</b> Buyers who understand what is shared complete more often.',
-          '<b>Foundation before feature.</b> The gateway makes every later partner cheaper.'] }
-      ] },
-      { label: 'Borrowed', blocks: [
-        { pv: 'mine', t: 'Where each idea shows up', i: [
+          '<b>Foundation before feature.</b> The gateway makes every later partner cheaper.'] },
+        { pv: 'mine', t: 'Ideas I borrowed', i: [
           '<b>Grove, paired indicators.</b> Every metric gets a counter-metric: one north star, two guardrails.',
           '<b>Grove, the limiting step.</b> Fix the stage that throttles output: the split behind the 9 points.',
           '<b>One-way and two-way doors.</b> Reversible calls move fast under one owner.',
@@ -113,7 +121,7 @@
   ];
   [design, diag, prio, play].forEach(trimTabs);
 
-  [design, diag, prio, play].forEach(function (c, k) { c.num = k + 2; c.exhibit.n = k + 3; });
+  [design, diag, prio, play].forEach(function (c, k) { c.num = k + 2; c.exhibit.n = k + 2; });
   window.CH = [null, ans, design, diag, prio, play];
 
   /* what the answer says, carried onto each task page */

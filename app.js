@@ -16,11 +16,11 @@
     y: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.7-4 3.8 1 5.4L10 14.4l-4.8 2.7 1-5.4-4-3.8 5.4-.7z"/></svg>',
     r: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l8 14H2z"/><path d="M10 8v4M10 14.2v.1"/></svg>'
   };
-  function blk(b, ch) {
+  function blk(b, ch, role) {
     var kind = b.k || '', tn = b.tone || (kind === 'do' ? 'g' : kind === 'dont' ? 'r' : ''), sec = /^(more|ex|why|refs)$/.test(kind);
     var tag = '<span class="pv pv-' + b.pv + '">' + TAG[b.pv] + '</span>';
     var title = '<div class="tt">' + (tn ? '<i class="ti">' + ICON[tn] + '</i>' : '') + '<h4>' + b.t + (b.refs ? ' (' + b.refs.length + ')' : '') + '</h4></div>';
-    var at = ' class="blk' + (kind ? ' k-' + kind : '') + (tn ? ' tone-' + tn : '') + '" data-pv="' + b.pv + '" data-ch="' + ch + '"';
+    var at = ' class="blk' + (kind ? ' k-' + kind : '') + (tn ? ' tone-' + tn : '') + (role ? ' ' + role : '') + '" data-pv="' + b.pv + '" data-ch="' + ch + '"';
     var h = sec ? '<details' + at + '><summary><span class="pm"></span>' + title + tag + '</summary><div class="bd">' : '<section' + at + '><header>' + title + tag + '</header>';
     if (b.letter) h += '<div class="letter">' + b.letter + '</div>';
     else if (b.refs) h += '<ol class="refs">' + b.refs.map(function (r, n) { return '<li><i>' + (n + 1) + '</i><div><a href="' + r.url + '" target="_blank" rel="noopener noreferrer">' + r.title + '</a><small>' + r.src + '</small><span>' + r.note + '</span></div></li>'; }).join('') + '</ol>';
@@ -29,29 +29,51 @@
     return h + (sec ? '</div></details>' : '</section>');
   }
   var anchor = $('#ch6');
+  var DK = { ill: 'illustration', act: 'action plan', more: 'more detail', ex: 'worked example' };
   window.CH.forEach(function (c, idx) {
     if (!c) return;
+    var split = idx >= 2 && idx <= 4;
     var s = document.createElement('section');
-    s.className = 'chapter'; s.id = 'ch' + idx; s.setAttribute('data-i', idx); s.setAttribute('aria-label', c.label);
-    var brief = c.brief.map(function (r, k) { return '<li><i>0' + (k + 1) + '</i><div><b>' + r[0] + '</b><span>' + r[1] + '</span></div></li>'; }).join('');
+    s.className = 'chapter pg' + (split ? ' pt' : ''); s.id = 'ch' + idx; s.setAttribute('data-i', idx); s.setAttribute('aria-label', c.label);
+    var brief = c.brief.map(function (r) { return '<li><b>' + r[0] + '</b><span>' + r[1] + '</span></li>'; }).join('');
     var tabs = c.tabs.map(function (t, k) { return '<button role="tab" aria-selected="' + (k === 0) + '" data-t="' + k + '">' + t.label + '</button>'; }).join('');
     var panels = c.tabs.map(function (t, k) {
-      return '<div class="panel' + (k === 0 ? ' on' : '') + '" role="tabpanel" data-t="' + k + '">' + (t.task ? '<div class="task"><span>The task · ' + t.ref + '</span><p>' + t.task + '</p></div>' : '') + t.blocks.map(function (b) { return blk(b, idx); }).join('') +
+      var P = split ? t.blocks.filter(function (b) { return b.pv === 'mine'; }) : t.blocks;
+      var D = split ? t.blocks.filter(function (b) { return b.pv !== 'mine'; }) : [];
+      var lead = false;
+      var body = P.map(function (b) {
+        var role = '';
+        if (b.pv === 'mine' && !/^(why|more|ex|refs)$/.test(b.k || '')) {
+          if (/^(ill|cards|mail)$/.test(b.k || '')) role = 'vis'; else { role = lead ? 'sup' : 'lead'; lead = true; }
+        }
+        return blk(b, idx, role);
+      }).join('');
+      var dbtn = '';
+      if (D.length) {
+        var seen = {}, lbl = [];
+        D.forEach(function (b) {
+          var kk = b.k || '';
+          if (DK[kk] && !seen[kk]) { seen[kk] = 1; lbl.push(DK[kk]); }
+          if (kk === 'refs' && !seen.refs) { seen.refs = 1; lbl.push((b.refs ? b.refs.length + ' ' : '') + 'references'); }
+        });
+        dbtn = '<button class="dbtn" type="button"><b>Open the detail</b><small>' + lbl.join(' · ') + '</small><i>→</i></button><template class="dtl">' + D.map(function (b) { return blk(b, idx); }).join('') + '</template>';
+      }
+      return '<div class="panel' + (k === 0 ? ' on' : '') + '" role="tabpanel" data-t="' + k + '">' + (t.task ? '<div class="task"><span>The task · ' + t.ref + '</span><p>' + t.task + '</p></div>' : '') + body + dbtn +
         (t.src ? '<div class="foot"><span>' + t.src + '</span></div>' : '') + '</div>';
     }).join('');
-    var exCard = '<div class="card rv" style="transition-delay:.12s"><div class="xh"><span>Exhibit ' + c.exhibit.n + ' · ' + c.exhibit.title + '</span><span>' + c.exhibit.tag + '</span></div>' + c.exhibit.html + '</div>';
-    var tabsCard = '<div class="card rv" style="transition-delay:.2s"><div class="tabs" role="tablist">' + tabs + '</div>' + panels + '</div>';
+    var exCard = '<div class="card ex rv" style="transition-delay:.12s"><div class="xh"><span>Exhibit ' + c.exhibit.n + ' · ' + c.exhibit.title + '</span><span>' + c.exhibit.tag + '</span></div>' + c.exhibit.html + '</div>';
+    var tabsCard = '<div class="card tb rv" style="transition-delay:.2s"><div class="tabs" role="tablist">' + tabs + '</div>' + panels + '</div>';
     var H = window.HAND && window.HAND[idx];
     var hand = H ? '<button class="hand rv" data-go="1" aria-label="Back to the answer"><span class="hn">' + H.n + '</span><span class="hm"><small>From the answer</small><b>' + H.say + '</b></span><pre class="flow" data-flow="12" aria-hidden="true"></pre></button>' : '';
+    var segs = [1, 2, 3, 4, 5, 6].map(function (i) { return '<button data-go="' + i + '" class="' + (i < idx ? 'done' : i === idx ? 'cur' : '') + '" aria-label="' + NAMES[i] + '" title="' + NAMES[i] + '"></button>'; }).join('');
+    var where = split ? 'Task ' + (idx - 1) + ' of 3' : NAMES[idx];
     s.innerHTML = '<div class="cols"><div>' + hand +
       '<div class="eyebrow rv">0' + idx + ' · ' + c.label + '</div>' +
       '<h1 class="rv" style="transition-delay:.08s">' + c.head + '</h1>' +
-      '<ul class="brief rv" style="transition-delay:.18s">' + brief + '</ul>' +
-      (c.motif ? '<figure class="motif rv" style="transition-delay:.3s">' + c.motif.svg + '<figcaption>' + c.motif.cap + '</figcaption></figure>' : '') + '</div>' +
-      '<div class="stack">' +
-        (c.tabs[0].task ? tabsCard + exCard : exCard + tabsCard) +
-      '</div></div>' +
-      '<div class="close rv" style="transition-delay:.3s"><p>' + ('Next: ' + NAMES[idx + 1].toLowerCase()) + '</p><button class="btn" data-go="' + (idx + 1) + '">Continue <span>→</span></button></div>';
+      '<ul class="brief rv" style="transition-delay:.18s">' + brief + '</ul></div>' +
+      '<div class="stack">' + (c.tabs[0].task ? tabsCard + exCard : exCard + tabsCard) + '</div></div>' +
+      '<div class="close rv" style="transition-delay:.3s"><div class="prog"><div class="segs">' + segs + '</div><span class="where">' + where + '</span></div><span class="keys">&larr; &rarr; pages &nbsp; &uarr; &darr; tabs</span>' +
+      '<div class="nx">' + (idx > 1 ? '<button class="btn ghost" data-go="' + (idx - 1) + '">Back</button>' : '') + '<button class="btn" data-go="' + (idx + 1) + '">Next: ' + NAMES[idx + 1].toLowerCase() + ' <span>→</span></button></div></div>';
     track.insertBefore(s, anchor);
     $$('.tabs button', s).forEach(function (b) {
       b.addEventListener('click', function () {
@@ -91,7 +113,7 @@
     if (wide()) track.style.transform = 'translateX(-' + (i * 100) + '%)';
     else chs[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     chs.forEach(function (c, k) { if (wide() && k !== i) c.setAttribute('inert', ''); else c.removeAttribute('inert'); });
-    $$('.rail button').forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    $$('.rail button').forEach(function (b, k) { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     $('#pos').textContent = '0' + i + ' / 0' + LAST;
     document.querySelector('.top').style.setProperty('--p', ((i + 1) / N * 100) + '%');
     chs.forEach(function (c, k) {
@@ -114,6 +136,10 @@
     if (e.key === 'ArrowRight') go(cur + 1);
     if (e.key === 'ArrowLeft') go(cur - 1);
     if (/^[0-6]$/.test(e.key)) go(parseInt(e.key, 10));
+    if (wide() && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      var chn = document.querySelector('.chapter.in'), bs = chn ? $$('.tabs button', chn) : [];
+      if (bs.length) { var ci = 0; bs.forEach(function (x, n) { if (x.getAttribute('aria-selected') === 'true') ci = n; }); bs[(ci + (e.key === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length].click(); e.preventDefault(); }
+    }
   });
   window.addEventListener('hashchange', function () { var k = KEYS.indexOf(location.hash.replace('#', '')); if (k > -1) go(k, true); });
   window.addEventListener('resize', function () {
@@ -162,6 +188,21 @@
   pop.addEventListener('click', function (e) { if (e.target === pop) closePop(); });
 
 
+
+  /* ---------- detail drawer ---------- */
+  var dr = $('#dr'), drFrom = null;
+  function openDr(title, html) { drFrom = document.activeElement; $('#drT').textContent = title; $('#drB').innerHTML = '<div class="panel on dbody">' + html + '</div>'; $('#drB').scrollTop = 0; dr.classList.add('on'); document.body.classList.add('popped'); $('#drX').focus(); }
+  function closeDr() { dr.classList.remove('on'); document.body.classList.remove('popped'); try { drFrom && drFrom.focus(); } catch (e) {} }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.dbtn') : null; if (!b) return;
+    var panel = b.closest('.panel'), ch = b.closest('.chapter'), tpl = panel.querySelector('template.dtl');
+    var tabBtn = ch.querySelector('.tabs button[aria-selected="true"]');
+    openDr(ch.getAttribute('aria-label') + ' · ' + (tabBtn ? tabBtn.textContent : 'Detail'), tpl ? tpl.innerHTML : '');
+  });
+  $('#drX').addEventListener('click', closeDr);
+  dr.addEventListener('click', function (e) { if (e.target === dr) closeDr(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dr.classList.contains('on')) { e.stopPropagation(); closeDr(); } }, true);
+
   /* ---------- terms panel ---------- */
   var gl = $('#gl'), glFrom = null;
   function openGl() { glFrom = document.activeElement; gl.classList.add('on'); document.body.classList.add('popped'); var c = $('#glX'); c && c.focus(); }
@@ -190,7 +231,7 @@
       var v = parseInt($('#tThr').value, 10), c0 = Math.round(v / 100 * (N - 1)), cf = 0, fg = 0;
       dots.forEach(function (d) {
         var s = d.col >= c0, e = d.el;
-        if (d.type === 'g') { e.setAttribute('fill', s ? '#E2571B' : '#C7CEDB'); e.setAttribute('stroke', 'none'); if (s) fg++; }
+        if (d.type === 'g') { e.setAttribute('fill', s ? '#C8472B' : '#C7CEDB'); e.setAttribute('stroke', 'none'); if (s) fg++; }
         else if (s) { e.setAttribute('fill', '#14171F'); e.setAttribute('stroke', 'none'); cf++; }
         else { e.setAttribute('fill', 'none'); e.setAttribute('stroke', '#14171F'); e.setAttribute('stroke-width', '1.2'); }
       });

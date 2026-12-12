@@ -91,8 +91,8 @@ null,
       '<div class="md-out">' +
         '<div class="rd" style="padding:0 0 6px"><span>The 9 points of lost conversion</span></div>' +
         '<div class="bar9"><i id="mBG" style="width:50%"></i><i id="mBF" style="width:50%"></i></div>' +
-        '<div class="lgd" style="border:0;padding:0;margin:0 0 6px"><span><i style="background:#E2571B"></i>Genuine customers lost</span><span><i style="background:#14171F"></i>Fraud filtered out</span></div>' +
-        '<div class="rds"><div class="rd"><span>Genuine lost</span><b id="mR1" style="color:#E2571B">0</b></div><div class="rd"><span>Fraud filtered</span><b id="mR2">0</b></div><div class="rd"><span>Genuine drop-off</span><b id="mR3">0%</b></div></div>' +
+        '<div class="lgd" style="border:0;padding:0;margin:0 0 6px"><span><i style="background:#C8472B"></i>Genuine customers lost</span><span><i style="background:#14171F"></i>Fraud filtered out</span></div>' +
+        '<div class="rds"><div class="rd"><span>Genuine lost</span><b id="mR1" style="color:#C8472B">0</b></div><div class="rd"><span>Fraud filtered</span><b id="mR2">0</b></div><div class="rd"><span>Genuine drop-off</span><b id="mR3">0%</b></div></div>' +
         '<p class="msg" id="mMsg"></p>' +
       '</div>' +
     '</div>'
