@@ -14,7 +14,8 @@
   function blk(b, ch) {
     var h = '<section class="blk' + (b.k ? ' k-' + b.k : '') + '" data-pv="' + b.pv + '" data-ch="' + ch + '"><header><h4>' + b.t + '</h4><span class="pv pv-' + b.pv + '">' + TAG[b.pv] + '</span></header>';
     if (b.letter) h += '<div class="letter">' + b.letter + '</div>';
-    else h += '<ul>' + b.i.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    else if (b.refs) h += '<ol class="refs">' + b.refs.map(function (r, n) { return '<li><i>' + (n + 1) + '</i><div><a href="' + r.url + '" target="_blank" rel="noopener noreferrer">' + r.title + '</a><small>' + r.src + '</small><span>' + r.note + '</span></div></li>'; }).join('') + '</ol>';
+    else { if (b.html) h += '<figure class="ill">' + b.html + '</figure>'; h += '<ul>' + (b.i || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
     return h + '</section>';
   }
   var anchor = $('#ch7');
@@ -33,7 +34,8 @@
     s.innerHTML = '<div class="cols"><div>' +
       '<div class="eyebrow rv">0' + idx + ' · ' + c.label + '</div>' +
       '<h1 class="rv" style="transition-delay:.08s">' + c.head + '</h1>' +
-      '<ul class="brief rv" style="transition-delay:.18s">' + brief + '</ul></div>' +
+      '<ul class="brief rv" style="transition-delay:.18s">' + brief + '</ul>' +
+      (c.motif ? '<figure class="motif rv" style="transition-delay:.3s">' + c.motif.svg + '<figcaption>' + c.motif.cap + '</figcaption></figure>' : '') + '</div>' +
       '<div class="stack">' +
         (c.tabs[0].task ? tabsCard + exCard : exCard + tabsCard) +
       '</div></div>' +

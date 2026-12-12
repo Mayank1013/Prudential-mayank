@@ -1,3 +1,5 @@
+**Live site:** https://mayank1013.github.io/Prudential-mayank/
+
 # Friction or fraud? Price both.
 
 An interactive business-report answer to the Technology Product Manager written assessment (Indian health insurance, partner signal orchestration), by Mayank.
@@ -24,7 +26,7 @@ Then open http://localhost:8000.
 - `index.html`: shell, cover, Why me, the Note on method.
 - `styles.css`: design system (light, flat, one accent, zero corner radius).
 - `fonts/`: Inter and Newsreader variable fonts.
-- `content.js`, `content2.js`: copy and exhibit markup for chapters 01 to 06.
+- `content.js`, `content2.js, content3.js`: copy and exhibit markup for chapters 01 to 06.
 - `app.js`: navigation, tabs, counters and the five exhibits.
 - `dist/report.html`: the same site inlined into one file.
 
