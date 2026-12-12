@@ -44,3 +44,5 @@ Fonts are bundled in `fonts/` (Newsreader for headlines, Inter for everything el
 - **Hierarchy follows the inverted pyramid and progressive disclosure.** The task and my call are full contrast; detail, examples, reasoning and references are shaded and lift on hover. (See Few on dashboard hierarchy, and Nielsen on progressive disclosure.)
 - **A red dot leads the reader** through the rail, the tabs and a Next button, so the storyline needs no instructions.
 - **Every task tab ends in a short action plan** with an owner, a timing and a done-when. Owners and timings are proposals.
+
+**Update:** one typeface only (Inter). Detail, examples, reasoning and references are collapsed by default. Light green, yellow and red sections mark outcomes, highlights and risks. The Task 3 note is shown as an email.

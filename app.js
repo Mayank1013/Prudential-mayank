@@ -11,13 +11,22 @@
   function wide() { return window.matchMedia('(min-width:1024px)').matches; }
 
   /* ---------- render chapters 1-3 ---------- */
+  var ICON = {
+    g: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M6.2 10.2l2.6 2.6 5-5.4"/></svg>',
+    y: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.7-4 3.8 1 5.4L10 14.4l-4.8 2.7 1-5.4-4-3.8 5.4-.7z"/></svg>',
+    r: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l8 14H2z"/><path d="M10 8v4M10 14.2v.1"/></svg>'
+  };
   function blk(b, ch) {
-    var h = '<section class="blk' + (b.k ? ' k-' + b.k : '') + '" data-pv="' + b.pv + '" data-ch="' + ch + '"><header><h4>' + b.t + '</h4><span class="pv pv-' + b.pv + '">' + TAG[b.pv] + '</span></header>';
+    var kind = b.k || '', tn = b.tone || (kind === 'do' ? 'g' : kind === 'dont' ? 'r' : ''), sec = /^(more|ex|why|refs)$/.test(kind);
+    var tag = '<span class="pv pv-' + b.pv + '">' + TAG[b.pv] + '</span>';
+    var title = '<div class="tt">' + (tn ? '<i class="ti">' + ICON[tn] + '</i>' : '') + '<h4>' + b.t + (b.refs ? ' (' + b.refs.length + ')' : '') + '</h4></div>';
+    var at = ' class="blk' + (kind ? ' k-' + kind : '') + (tn ? ' tone-' + tn : '') + '" data-pv="' + b.pv + '" data-ch="' + ch + '"';
+    var h = sec ? '<details' + at + '><summary><span class="pm"></span>' + title + tag + '</summary><div class="bd">' : '<section' + at + '><header>' + title + tag + '</header>';
     if (b.letter) h += '<div class="letter">' + b.letter + '</div>';
     else if (b.refs) h += '<ol class="refs">' + b.refs.map(function (r, n) { return '<li><i>' + (n + 1) + '</i><div><a href="' + r.url + '" target="_blank" rel="noopener noreferrer">' + r.title + '</a><small>' + r.src + '</small><span>' + r.note + '</span></div></li>'; }).join('') + '</ol>';
-    else if (b.act) h += (b.note ? '<p class="actnote">' + b.note + '</p>' : '') + '<ol class="act">' + b.act.map(function (x, n) { return '<li><i>' + (n + 1) + '</i><div><b>' + x.s + '</b><span>' + x.h + '</span><small><em>Done when</em>' + x.d + '</small></div><p><span class="ch">' + x.o + '</span><span class="ch w">' + x.w + '</span></p></li>'; }).join('') + '</ol>';
-    else { if (b.html) h += '<figure class="ill">' + b.html + '</figure>'; h += '<ul>' + (b.i || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
-    return h + '</section>';
+    else if (b.act) h += '<p class="actnote">Tap a step for detail. Owners and timings are proposals.</p><ol class="act">' + b.act.map(function (x, n) { return '<li><details><summary><i>' + (n + 1) + '</i><b>' + x.s + '</b><p><span class="ch">' + x.o + '</span><span class="ch w">' + x.w + '</span></p></summary><div class="ad"><span>' + x.h + '</span><small><em>Done when</em>' + x.d + '</small></div></details></li>'; }).join('') + '</ol>';
+    else { if (b.html) h += '<figure class="ill">' + b.html + '</figure>'; if (b.i) h += '<ul>' + b.i.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+    return h + (sec ? '</div></details>' : '</section>');
   }
   var anchor = $('#ch7');
   window.CH.forEach(function (c, idx) {
@@ -42,16 +51,9 @@
       '</div></div>' +
       '<div class="close rv" style="transition-delay:.3s"><p>' + ('Next: ' + NAMES[idx + 1].toLowerCase()) + '</p><button class="btn" data-go="' + (idx + 1) + '">Continue <span>→</span></button></div>';
     track.insertBefore(s, anchor);
-    var seen = { 0: true };
-    function mark() {
-      var bs = $$('.tabs button', s), nx = -1, q;
-      for (q = 0; q < bs.length; q++) { if (!seen[q]) { nx = q; break; } }
-      bs.forEach(function (x, q2) { x.classList.toggle('nx', q2 === nx); });
-    }
-    mark();
     $$('.tabs button', s).forEach(function (b) {
       b.addEventListener('click', function () {
-        var k = b.getAttribute('data-t'); seen[k] = true; mark();
+        var k = b.getAttribute('data-t');
         $$('.tabs button', s).forEach(function (x) { x.setAttribute('aria-selected', x === b); });
         $$('.panel', s).forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-t') === k); });
       });
@@ -78,14 +80,6 @@
     b.addEventListener('click', function () { go(i); }); rail.appendChild(b);
   });
 
-  var pill = document.createElement('button');
-  pill.className = 'nextpill'; pill.id = 'nextPill'; document.body.appendChild(pill);
-  function setPill(i) {
-    if (i < 1 || i >= LAST) { pill.classList.remove('on'); return; }
-    pill.setAttribute('data-go', i + 1); pill.setAttribute('aria-label', 'Next: ' + NAMES[i + 1]);
-    pill.innerHTML = '<i></i><span>Next</span><b>' + NAMES[i + 1] + '</b><em>\u2192</em>'; pill.classList.add('on');
-  }
-
   /* ---------- navigation ---------- */
   function go(i, noHash) {
     i = Math.max(0, Math.min(LAST, i));
@@ -95,8 +89,7 @@
     if (wide()) track.style.transform = 'translateX(-' + (i * 100) + '%)';
     else chs[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     chs.forEach(function (c, k) { if (wide() && k !== i) c.setAttribute('inert', ''); else c.removeAttribute('inert'); });
-    $$('.rail button').forEach(function (b, k) { b.classList.toggle('on', k === i); b.classList.toggle('nx', k === i + 1 && i < LAST); });
-    setPill(i);
+    $$('.rail button').forEach(function (b, k) { b.classList.toggle('on', k === i); });
     $('#pos').textContent = '0' + i + ' / 0' + LAST;
     document.querySelector('.top').style.setProperty('--p', ((i + 1) / N * 100) + '%');
     chs.forEach(function (c, k) {
@@ -157,23 +150,13 @@
   var pop = $('#pop');
   function popOpen() { return pop.classList.contains('on'); }
   function openPop() {
-    computeProv(); pop.classList.add('on'); document.body.classList.add('popped');
+    pop.classList.add('on'); document.body.classList.add('popped');
   }
   function closePop() { pop.classList.remove('on'); document.body.classList.remove('popped'); try { sessionStorage.setItem('seenNote', '1'); } catch (e) {} }
-  function computeProv() {
-    var tot = { mine: 0, ai: 0, ov: 0 };
-    for (var c = 0; c <= LAST; c++) {
-      tot.mine += $$('[data-ch="' + c + '"][data-pv="mine"]').length; tot.ai += $$('[data-ch="' + c + '"][data-pv="ai"]').length; tot.ov += $$('[data-ch="' + c + '"][data-pv="ov"]').length;
-    }
-    var s = (tot.mine + tot.ai + tot.ov) || 1;
-    $('#pshare').innerHTML = '<i class="m" style="width:' + (tot.mine / s * 100) + '%"></i><i class="a" style="width:' + (tot.ai / s * 100) + '%"></i><i class="o" style="width:' + (tot.ov / s * 100) + '%"></i>';
-    $('#pcap').innerHTML = '<span><b>' + Math.round(tot.mine / s * 100) + '%</b> My call</span><span><b>' + Math.round(tot.ai / s * 100) + '%</b> AI-built</span>' + (tot.ov ? '<span><b>' + Math.round(tot.ov / s * 100) + '%</b> Overruled</span>' : '') + '<em>of blocks, counted from the tags</em>';
-    $('#ovRow').hidden = tot.ov === 0;
-  }
   $('#openNote').addEventListener('click', openPop);
   $('#openNote2').addEventListener('click', openPop);
   $('#popSkip').addEventListener('click', closePop);
-  $('#popGo').addEventListener('click', function () { closePop(); go(1); });
+  $$('[data-pgo]').forEach(function (b) { b.addEventListener('click', function () { closePop(); go(parseInt(b.getAttribute('data-pgo'), 10)); }); });
   pop.addEventListener('click', function (e) { if (e.target === pop) closePop(); });
 
   /* ---------- Exhibit 1: dot terrain ---------- */
@@ -331,7 +314,6 @@
 
   /* ---------- boot ---------- */
   var start = KEYS.indexOf(location.hash.replace('#', '')); if (start < 0) start = 0;
-  computeProv();
   go(start, true);
   var seen = false; try { seen = sessionStorage.getItem('seenNote') === '1'; } catch (e) {}
   if (!seen && start === 0) setTimeout(openPop, 350);
