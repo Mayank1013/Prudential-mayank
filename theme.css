@@ -455,9 +455,9 @@ h1,h2,.hr-h,.dk-h{text-wrap:balance}
 .pg2.rail2 .tabs button::after{content:attr(data-a);display:block;margin-top:4px;font-size:12px;font-weight:400;line-height:1.45;color:var(--mute)}
 .pg2.rail2 .tabs button.rl-x::after{display:none}
 .pg2.rail2 .tabs button:hover{color:var(--ink);background:rgba(17,18,20,.035)}
-.pg2.rail2 .tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:var(--sh1)}
-.pg2.rail2 .tabs button[aria-selected=true]::after{display:block;color:var(--mute2)}
-.pg2.rail2 .tabs button[aria-selected=true]::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:2px;border-radius:2px;background:var(--ink)}
+.pg2.rail2 .tabs button[aria-current=true]{background:#fff;color:var(--ink);box-shadow:var(--sh1)}
+.pg2.rail2 .tabs button[aria-current=true]::after{display:block;color:var(--mute2)}
+.pg2.rail2 .tabs button[aria-current=true]::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:2px;border-radius:2px;background:var(--ink)}
 .pg2.rail2 .tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (min-width:1024px) and (min-height:600px){
   .chapter.pg2.rail2>.cols{grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:0 32px}
@@ -479,7 +479,7 @@ h1,h2,.hr-h,.dk-h{text-wrap:balance}
   .pg2.rail2>.cols>.tabs{flex-direction:row;overflow-x:auto;gap:6px;padding:0 0 8px;margin-top:6px}
   .pg2.rail2 .rl-h{display:none}
   .pg2.rail2 .tabs button{width:auto;flex:none;white-space:nowrap;padding:8px 14px;border-radius:999px;background:var(--stone)}
-  .pg2.rail2 .tabs button::after,.pg2.rail2 .tabs button[aria-selected=true]::after,.pg2.rail2 .tabs button[aria-selected=true]::before{display:none}
+  .pg2.rail2 .tabs button::after,.pg2.rail2 .tabs button[aria-current=true]::after,.pg2.rail2 .tabs button[aria-current=true]::before{display:none}
 }
 .pg2.rail2 .ex[hidden]{display:none!important}
 @media (min-width:1024px) and (max-width:1180px){
@@ -535,7 +535,7 @@ h1,h2,.hr-h,.dk-h{text-wrap:balance}
 .tkl::before{background:var(--pru)}
 .tkr{background:var(--pruw);color:var(--prud)}
 .tkr.mine{background:var(--stone);color:var(--mute2)}
-.pg2.rail2 .tabs button[aria-selected=true]::before{background:var(--pru)}
+.pg2.rail2 .tabs button[aria-current=true]::before{background:var(--pru)}
 .hr-cta .btn{background:var(--pru);border-color:var(--pru);box-shadow:0 14px 26px -12px rgba(232,24,40,.5)}
 .hr-cta .btn:hover{background:var(--prud);border-color:var(--prud)}
 .top .link:hover,.top .r .link:hover{color:var(--prud)}
@@ -598,3 +598,28 @@ h1,h2,.hr-h,.dk-h{text-wrap:balance}
 @media (min-width:1024px) and (max-width:1279px){.pgbar #nx .bl{display:none!important}}
 
 .hr-l .hr-for img{mix-blend-mode:multiply}
+
+
+/* =========================== v17 · every ask is a section; the rail is a contents list =========================== */
+.pgbar #nx{color:#fff!important}
+.pg2.rail2 .tk .tkr{display:none}
+.pg2.rail2.multi .tk .tkq{display:none}
+.pg2.rail2 .rx .tb .panel.on,.pg2.rail2 .sec>.ex{animation:none!important}
+.pg2.rail2 .sec{display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px;position:relative;min-width:0}
+.pg2.rail2 .sec>.card{flex:none;align-self:stretch;max-height:none;overflow:visible;margin:0}
+.pg2.rail2 .sec-h{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0 2px}
+.pg2.rail2 .sec-q{margin:0;font-size:16px!important;line-height:1.45;font-weight:500;color:var(--ink);max-width:72ch;letter-spacing:-.005em}
+.pg2.rail2 .sec.nolbl .tbn{display:none}
+@media (min-width:1024px){
+  .pg2.rail2 .rx{display:flex;flex-direction:column;gap:56px}
+  .pg2.rail2 .rx>.ex{margin:0}
+  .pg2.rail2 .sec+.sec::before{content:'';position:absolute;left:0;right:0;top:-28px;height:1px;background:var(--line)}
+  .pg2.rail2 .sec>.ex.exai{max-width:720px}
+}
+@media (max-width:1023px){
+  .stage{overflow:clip!important}
+  .chapter.pg2.rail2{overflow:clip!important}
+  .pg2.rail2 .sec{scroll-margin-top:124px}
+  .pg2.rail2>.cols>.tabs{position:sticky;top:56px;z-index:6;background:var(--bg);padding:8px 0;margin-top:0}
+}
+@media (min-width:1024px){ .pg2.rail2 .rx>.sec:last-child{min-height:calc(100vh - 250px)} }

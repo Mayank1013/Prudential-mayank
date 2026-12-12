@@ -55,6 +55,11 @@
     var R = RAIL[k], ch = document.getElementById('ch' + k); if (!ch) return;
     var cols = ch.querySelector('.cols'), tabs = ch.querySelector('.tk .tabs'), orig = ch.querySelector('.cols > .ex:not(.exai)'), exai = ch.querySelector('.cols > .exai'); if (!cols || !tabs || !orig) return;
     var btns = [].slice.call(tabs.querySelectorAll('button')), panels = [].slice.call(ch.querySelectorAll('.panel')), extra = false;
+    var tbc = ch.querySelector('.cols > .tb'), tkq = ch.querySelector('.tk .tkq'), tkr0 = ch.querySelector('.tk .tkr'), tbn = tbc && tbc.querySelector('.tbn'); if (!tbc || !tkq || !tkr0 || !tbn) return;
+    /* read each ask once, then put the page back on its first tab */
+    var info = btns.map(function (b) { b.click(); return { q: tkq.innerHTML, r: tkr0.textContent, label: tbn.textContent }; });
+    btns[0].click();
+    var multi = info.length > 1 && info[1].q !== info[0].q;
     btns.forEach(function (b, i) {
       if (R.a[i]) b.setAttribute('data-a', R.a[i]);
       if (/^(Do and don|AI-first)/.test(b.textContent.trim())) {
@@ -72,7 +77,7 @@
       if (e[0] !== 'ill') return;
       var p = panels[e[1]], tpl = p && p.querySelector('template.dtl'), ill = tpl && tpl.content.querySelector('.blk.k-ill'), fig = ill && ill.querySelector('figure'); if (!fig) return;
       var title = cap1(((ill.querySelector('h4') || {}).textContent || '').replace(/^Illustration:\s*/i, '').replace(/\s*\(illustrative\)\s*/i, '').trim());
-      var card = document.createElement('div'); card.className = 'card ex exx'; card.hidden = true;
+      var card = document.createElement('div'); card.className = 'card ex exx';
       card.innerHTML = '<div class="xh"><span>Exhibit · ' + title + '</span><span class="pv pv-ai">AI-built</span></div><p class="xr">' + (R.cap[t] || '') + '</p><div class="exx-b"></div>';
       card.querySelector('.exx-b').appendChild(fig.cloneNode(true));
       ill.parentNode.removeChild(ill); ills[t] = card;
@@ -83,24 +88,62 @@
       var after = xh; while (after.nextElementSibling && after.nextElementSibling.classList.contains('xg')) after = after.nextElementSibling;
       var p = document.createElement('p'); p.className = 'xr'; p.textContent = R.cap[key]; after.parentNode.insertBefore(p, after.nextSibling);
     });
-    rx.appendChild(orig); if (exai) rx.appendChild(exai);
-    Object.keys(ills).forEach(function (t) { rx.appendChild(ills[t]); });
-    [].slice.call(cols.children).filter(function (e) { return e.classList.contains('tb'); }).forEach(function (e) { rx.appendChild(e); });
-    function show(t) {
-      var e = R.ex[t] || ['none'], want = e[0] === 'orig' ? orig : e[0] === 'ai' ? exai : e[0] === 'ill' ? ills[t] : null;
-      [].slice.call(rx.querySelectorAll('.ex')).forEach(function (x) { x.hidden = x !== want; });
-      rx.classList.toggle('noex', !want);
-    }
-    var tkr = ch.querySelector('.tkr');
-    btns.forEach(function (b, t) {
-      b.addEventListener('click', function () {
-        show(t);
-        if (tkr) tkr.classList.toggle('mine', /added by me/i.test(tkr.textContent));
-        if (ch.scrollTop > 4) { try { ch.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { ch.scrollTop = 0; } }
-      });
+    /* every ask becomes a section, stacked: its ask, its exhibit, my answer */
+    var shared = R.ex.every(function (e) { return e[0] === 'orig'; });
+    if (shared) { orig.hidden = false; rx.appendChild(orig); }
+    var secs = panels.map(function (p, t) {
+      var s = document.createElement('section'); s.className = 'sec'; s.id = 's' + k + '-' + t;
+      var mine = /added by me/i.test(info[t].r), showAsk = multi || mine || info[t].q !== info[0].q;
+      var h = document.createElement('header'); h.className = 'sec-h';
+      h.innerHTML = showAsk ? '<span class="tkr' + (mine ? ' mine' : '') + '">' + esc(info[t].r) + '</span><h2 class="sec-q">' + info[t].q + '</h2>' : '<h2 class="sec-q">' + esc(info[t].label) + '</h2>';
+      s.appendChild(h);
+      var e = R.ex[t] || ['none'], el = e[0] === 'orig' ? (shared ? null : orig) : e[0] === 'ai' ? exai : e[0] === 'ill' ? ills[t] : null;
+      if (el) { el.hidden = false; s.appendChild(el); }
+      var card = document.createElement('div'); card.className = 'card tb';
+      card.innerHTML = '<div class="xh"><span>My answer</span><span class="tbn">' + esc(info[t].label) + '</span></div>';
+      p.classList.add('on'); card.appendChild(p); s.appendChild(card);
+      if (!showAsk) s.classList.add('nolbl');
+      rx.appendChild(s); return s;
     });
-    show(0);
-    ch.classList.add('rail2');
+    tbc.parentNode.removeChild(tbc);
+    ch.classList.add('rail2'); ch.classList.toggle('multi', multi);
+    /* the rail is a contents list now: it scrolls to a section and follows you down the page */
+    tabs.removeAttribute('role');
+    btns.forEach(function (b) { b.removeAttribute('role'); b.removeAttribute('aria-selected'); });
+    var target = -1, tmr = 0, raf = 0;
+    function desk() { return window.innerWidth >= 1024; }
+    var last = -1;
+    function mark(t) {
+      btns.forEach(function (b, i) { if (i === t) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      if (t !== last && !desk() && btns[t] && tabs.scrollWidth > tabs.clientWidth) { try { tabs.scrollTo({ left: Math.max(0, btns[t].offsetLeft - 24), behavior: reduce ? 'auto' : 'smooth' }); } catch (e) {} }
+      last = t;
+    }
+    function spy() {
+      raf = 0;
+      if (target > -1) { clearTimeout(tmr); tmr = setTimeout(function () { target = -1; spy(); }, 160); return; }
+      var ref = desk() ? ch.getBoundingClientRect().top + 150 : 56 + 120, cur = 0;
+      secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= ref) cur = i; });
+      if (desk() && ch.scrollTop > 8 && ch.scrollTop + ch.clientHeight >= ch.scrollHeight - 4) cur = secs.length - 1;
+      mark(cur);
+    }
+    function onScroll() { if (!raf) raf = requestAnimationFrame(spy); }
+    function goSec(t) {
+      var s = secs[t]; if (!s) return;
+      target = t; mark(t); clearTimeout(tmr); tmr = setTimeout(function () { target = -1; }, 900);
+      if (t === 0) {
+        if (desk()) { try { ch.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { ch.scrollTop = 0; } }
+        else { try { ch.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (e) { ch.scrollIntoView(); } }
+      } else if (desk()) {
+        var y = s.getBoundingClientRect().top - ch.getBoundingClientRect().top + ch.scrollTop - 10;
+        try { ch.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { ch.scrollTop = Math.max(0, y); }
+      } else { try { s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (e) { s.scrollIntoView(); } }
+    }
+    tabs.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('button'); if (!b) return;
+      e.stopPropagation(); e.preventDefault(); goSec(btns.indexOf(b));
+    }, true);
+    ch.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('scroll', onScroll, { passive: true });
+    mark(0);
   });
 
   /* red marks what comes from the brief; anything I added stays neutral */

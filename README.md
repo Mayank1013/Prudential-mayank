@@ -7,7 +7,7 @@ An interactive business-report answer to the Technology Product Manager written 
 ## How to read it
 
 - The cover says how to read the site and how I think: a minimal start (the Prudential logo, one headline, "Hi, I'm Mayank" with three lines on the assignment, one button, a one-line ticker of who did what, and a five-step chain of my reasoning (what is broken, assumed, built, costs, funded first), each card tagged with where it lives in the report), then a How I think tab with the five questions I ask before any recommendation, and a third tab with the solution in one picture.
-- Seven pages, one screen each, no page scroll on a laptop: Cover, Answer, Task 1 Design, Task 2 Diagnose, Task 3 Prioritise, Playbook, Why me. Task pages scroll naturally, with the question rail staying in view. Every page reads the same way: the task as asked, then a question rail down the left (each ask with its one-line answer), then the exhibit for the selected ask with a one-line how to read it, then my answer. Exhibits change with the question. Figures given in the brief are marked as such; the rest are my assumptions. A Terms panel defines the vocabulary.
+- Seven pages, one screen each, no page scroll on a laptop: Cover, Answer, Task 1 Design, Task 2 Diagnose, Task 3 Prioritise, Playbook, Why me. Task pages are one long scroll with every section open. Each ask from the brief is a section: the ask, its exhibit with a one-line how to read it, then my answer. A rail down the left lists the asks with their one-line answers; it jumps to a section and follows you as you scroll. Figures given in the brief are marked as such; the rest are my assumptions. A Terms panel defines the vocabulary.
 - Move with the bar at the bottom (one line per page, with Back and Next named), the arrow keys (left and right for pages, up and down for tabs), or the number keys 0 to 6.
 - Every block is tagged `MY CALL` (judgement, defended by me), `AI-BUILT` (drafting and structure) or `AI IN THE PRODUCT` (where the solution itself uses AI). Black chip, grey outline chip and signal blue.
 - Every task has an **AI-first** tab. It marks on the solution where AI does the work, at what level of autonomy (assists, recommends, acts), where a person stays in charge, and how each use gets better.
@@ -30,7 +30,7 @@ Then open http://localhost:8000.
 - `styles.css`: base layout and components.
 - `theme.css`: the current look, loaded after `styles.css`. Monochrome, light-weight Inter, rounded white cards floating on a grey page, a pill dock for navigation, signal blue for connectors and AI in the product.
 - `prudential.png`: the logo as supplied by me, cropped and resized, shown beside the "Prepared for" line on the cover.
-- `theme.js`: two-tone headlines, the cover's reasoning chain, the question rail with its per-ask exhibits, and the node-and-connector wiring on the How I think view.
+- `theme.js`: two-tone headlines, the cover's reasoning chain, the contents rail, the stacked per-ask sections and their exhibits, and the node-and-connector wiring on the How I think view.
 - `fonts/`: Inter.
 - `content.js` to `content6.js`: copy and exhibit markup. `content6.js` merges Answer and Framework and renumbers the chapters. `content7.js` adds the AI-first tab and its exhibit to the Answer and each task.
 - `skills.js`: the skills-to-role map on Why me.
