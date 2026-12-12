@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Friction or fraud? Price both. | PM assessment by Mayank</title>
-<meta name="claude:search" content="An interactive business-magazine style report answering a Technology Product Manager written assessment for an Indian health insurer. It has a cover, three chapters with live exhibits (a signal router, an assumptions model and a scorecard), and a closing chapter on why the author fits. Calm, light, sharp-edged, set in Newsreader and Inter.">
+<meta name="claude:search" content="An interactive business-magazine style report answering a Technology Product Manager written assessment for an Indian health insurer. It has a cover, three chapters with live exhibits (a signal router, an assumptions model and a scorecard), and a closing chapter on why the author fits. Calm, light, sharp-edged, set in Inter.">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="styles.css">
@@ -13,7 +13,7 @@
 
 <header class="top">
   <div class="brand"><svg width="18" height="20" viewBox="0 0 28 28" aria-hidden="true"><polygon points="7,25 8,20 12,15 10,12 5,13 4,10 11,4 13,2 14,5 19,7 22,13 21,25" fill="#151B2B"/></svg>MAYANK</div>
-  <div class="r"><span id="pos">00 / 07</span><button class="link" id="openNote">Note on method</button></div>
+  <div class="r"><span id="pos">00 / 06</span><button class="link" data-gl>Terms</button><button class="link" id="openNote">Note on method</button></div>
 </header>
 
 <nav class="rail" id="rail" aria-label="Chapters"></nav>
@@ -27,7 +27,7 @@
       <h1 class="display" aria-label="Friction or fraud? Price both."><span class="ln"><span>Friction or <em>fraud?</em></span></span><span class="ln"><span>Price both.</span></span></h1>
       <p class="sub rv" style="transition-delay:.35s">Every question costs a customer. Every missed lie costs a claim. A partner-signal engine for Indian health insurance that decides, applicant by applicant, how much friction each one deserves.</p>
       <div class="cta rv" style="transition-delay:.45s">
-        <button class="btn" data-go="1">Read the summary <span>→</span></button>
+        <button class="btn" data-go="1">Read the answer <span>→</span></button>
         <button class="btn ghost" id="openNote2">Note on method</button>
       </div>
       <div class="stats rv" style="transition-delay:.55s">
@@ -37,6 +37,7 @@
       </div>
       <div class="fine rv" style="transition-delay:.6s">After the 100% rollout. Figures from the brief.</div>
     </div>
+    <div class="stack">
     <div class="card rv" style="transition-delay:.3s">
       <div class="xh"><span>Exhibit 1 · Who gets stepped up</span><span>Illustrative</span></div>
       <div class="xb">
@@ -56,23 +57,38 @@
         <div class="foot"><span>Drag the threshold. Distributions are illustrative, not data.</span></div>
       </div>
     </div>
+    <div class="rtr rv" style="transition-delay:.45s" aria-label="Animated sketch: applicants routed into four lanes. Illustrative.">
+      <div class="rtr-h"><span>The router, in motion</span><span>Illustrative</span></div>
+      <pre id="rtr" aria-hidden="true"></pre>
+    </div>
+    <nav class="jump rv" style="transition-delay:.55s" aria-label="Solution pages">
+      <span>Jump to</span>
+      <button data-go="1">Answer</button>
+      <button data-go="2"><i>1</i>Design</button>
+      <button data-go="3"><i>2</i>Diagnose</button>
+      <button data-go="4"><i>3</i>Prioritise</button>
+      <button data-go="5">Playbook</button>
+      <button data-go="6">Why me</button>
+      <button data-gl class="t">Terms</button>
+    </nav>
+    </div>
   </div>
 </section>
 
-<section class="chapter" id="ch7" data-i="7" aria-label="Why me">
+<section class="chapter" id="ch6" data-i="6" aria-label="Why me">
   <div class="cols">
     <div>
-      <div class="eyebrow rv">07 · Why me</div>
+      <div class="eyebrow rv">06 · Why me</div>
       <h1 class="rv" style="transition-delay:.08s">In 2020, a PM was paid for output. In 2027, for judgement.</h1>
-      <p class="fill" id="fillText" data-pv="mine" data-ch="7"><span class="pv pv-mine">My call</span>Specs, analysis and decks are now cheap. What stays scarce is deciding what not to build, the taste to tell good from plausible, and the trust to carry people through a hard trade-off in person.</p>
+      <p class="fill" id="fillText" data-pv="mine" data-ch="6"><span class="pv pv-mine">My call</span>Specs, analysis and decks are now cheap. What stays scarce: deciding what not to build, taste, and trust in the room.</p>
       <ul class="proof rv" style="transition-delay:.2s">
-        <li data-pv="mine" data-ch="7"><i>01</i><div><b>Regulated by default <span class="pv pv-mine">My call</span></b><span class="t">Mapped DPDP-readiness workflows across every department of a life insurer. Consent turned out to be an operations problem before it was a legal one.</span></div></li>
-        <li data-pv="mine" data-ch="7"><i>02</i><div><b>AI that people use <span class="pv pv-mine">My call</span></b><span class="t">Run a portfolio of AI products for customer service and complaint resolution. The hard part is adoption and trust, not the model.</span></div></li>
-        <li data-pv="mine" data-ch="7"><i>03</i><div><b>Support-to-product <span class="pv pv-mine">My call</span></b><span class="t">Started in support engineering, so I design backward from the failure mode and the person who has to explain it on the phone.</span></div></li>
+        <li data-pv="mine" data-ch="6"><span class="pv pv-mine">My call</span><b>Regulated by default</b><span class="t">Mapped DPDP-readiness workflows across a life insurer. Consent was an operations problem before a legal one.</span></li>
+        <li data-pv="mine" data-ch="6"><span class="pv pv-mine">My call</span><b>AI that people use</b><span class="t">Run AI products for customer service and complaints. The hard part is adoption and trust, not the model.</span></li>
+        <li data-pv="mine" data-ch="6"><span class="pv pv-mine">My call</span><b>Support to product</b><span class="t">Started in support engineering, so I design backward from the failure and the person explaining it on the phone.</span></li>
       </ul>
     </div>
     <div class="card rv" style="transition-delay:.15s">
-      <div class="xh"><span>Exhibit 8 · What is scarce</span><span>Drag the divider</span></div>
+      <div class="xh"><span>Exhibit 7 · What is scarce</span><span>Drag the divider</span></div>
       <div class="dv" id="dv" style="--x:50%">
         <div class="side a"><h5>2020 · What set a PM apart</h5><ul><li>Writing the spec</li><li>Grooming the backlog</li><li>Building the analysis</li><li>Making the deck</li><li>Hitting the sprint</li></ul></div>
         <div class="side b"><h5>2027 · What sets a PM apart</h5><ul><li>Choosing what not to build</li><li>Judging AI output</li><li>Taste</li><li>Trust in the room</li><li>Owning regulated trade-offs</li></ul></div>
@@ -81,10 +97,19 @@
       <div class="xb"><input id="dvr" type="range" min="4" max="96" value="50" aria-label="Move the divider between 2020 and 2027"></div>
     </div>
   </div>
-  <div class="close rv" style="transition-delay:.3s"><p>Happy to defend any call in this report in the room.</p><button class="btn" data-go="0">Back to the summary <span>↑</span></button></div>
+  <div class="close rv" style="transition-delay:.3s"><p>Happy to defend any call here in the room.</p><button class="btn" data-go="1">Back to the answer <span>↑</span></button></div>
 </section>
 
 </div></main>
+
+
+<aside class="gl" id="gl" role="dialog" aria-modal="true" aria-labelledby="glT">
+  <div class="glp">
+    <div class="glh"><h2 id="glT">Terms used here</h2><button class="link" id="glX">Close</button></div>
+    <p class="gls">Plain-language meanings, in the sense this report uses them.</p>
+    <div class="glb"><h3>Routing</h3><dl><div><dt>Straight-through processing (STP)</dt><dd>Issuing a policy with no manual step and no extra questions.</dd></div><div><dt>Lane</dt><dd>The route an applicant gets. Green: issue now. Unscored: short form with a capped sum insured. Amber: one call. Red: targeted tests.</dd></div><div><dt>Unscored</dt><dd>No usable partner match, or the partner timed out. It means missing data, not bad data.</dd></div><div><dt>Step-up</dt><dd>Extra friction added for one applicant: a form, a call or tests.</dd></div><div><dt>Targeted tests</dt><dd>Medical tests ordered for a specific flag, not for everyone.</dd></div><div><dt>Authorise, then capture</dt><dd>Payment is reserved at purchase and charged only once the case clears.</dd></div><div><dt>Exposure</dt><dd>What a wrong yes would cost. A floater plan or a high sum insured counts as high.</dd></div><div><dt>Sum insured</dt><dd>The most a policy will pay out.</dd></div></dl><h3>Evidence</h3><dl><div><dt>Partner signal</dt><dd>A flag, a score band or a match status returned by an outside data partner.</dd></div><div><dt>Match rate</dt><dd>The share of applicants a partner can find in its data. It is lowest in Tier-2/3.</dd></div><div><dt>Thin file</dt><dd>An applicant with little bureau or digital history. Common outside the big metros.</dd></div><div><dt>Tier-2/3</dt><dd>Smaller Indian cities and towns.</dd></div><div><dt>Non-disclosure fraud</dt><dd>Hiding a health fact when buying the policy.</dd></div><div><dt>Tele-underwriting</dt><dd>A short call with an underwriter to settle a case.</dd></div><div><dt>FRI</dt><dd>The Department of Telecommunications Financial Fraud Risk Indicator. It rates mobile numbers Medium, High or Very High risk.</dd></div></dl><h3>Measures</h3><dl><div><dt>North star</dt><dd>The one number the team steers by. Here: clean issuance rate, policies issued per 100 quotes with no fraud-attributed claim in the first 90 days.</dd></div><div><dt>Guardrail</dt><dd>A counter-metric that must not get worse. Here: early-claim loss ratio and step-up drop-off.</dd></div><div><dt>Early-claim loss ratio</dt><dd>Claims in the first 90 days against the premium earned.</dd></div><div><dt>Step-up drop-off</dt><dd>The share of applicants who leave after being asked for more.</dd></div><div><dt>Shadow holdout</dt><dd>A 5% slice that is scored but not acted on, so we can see what the engine really changes.</dd></div></dl><h3>Rules and records</h3><dl><div><dt>Moratorium</dt><dd>The period after which an insurer can no longer reject a claim for non-disclosure. Five years under the 2024 IRDAI master circular.</dd></div><div><dt>Free-look</dt><dd>The 30-day window to cancel a new policy.</dd></div><div><dt>IRDAI</dt><dd>India’s insurance regulator.</dd></div><div><dt>DPDP</dt><dd>India’s Digital Personal Data Protection Act and Rules. Consent must be specific. This design asks for it per partner.</dd></div><div><dt>ABHA and ABDM</dt><dd>ABHA is a person’s health account ID. ABDM is the national digital health mission that lets people share records by consent.</dd></div><div><dt>Partner gateway</dt><dd>One standard layer between the insurer and every data partner. It holds consent logs and keeps raw partner fields out of the router.</dd></div></dl></div>
+  </div>
+</aside>
 
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT">
   <div class="pp">
@@ -99,7 +124,7 @@
       </div>
       <div class="pgrp"><p class="ask">How much time do you have?</p>
         <button class="opt" data-pgo="1"><b>2 minutes</b><span>The answer, on one page</span><i>&rarr;</i></button>
-        <button class="opt" data-pgo="3"><b>10 minutes</b><span>The three tasks, one by one</span><i>&rarr;</i></button>
+        <button class="opt" data-pgo="2"><b>10 minutes</b><span>The three tasks, one by one</span><i>&rarr;</i></button>
         <button class="opt" data-pgo="0"><b>All of it</b><span>Start at the cover</span><i>&rarr;</i></button>
       </div>
       <button class="link" id="popSkip">Close</button>
@@ -112,6 +137,8 @@
 <script src="content3.js"></script>
 <script src="content4.js"></script>
 <script src="content5.js"></script>
+<script src="content6.js"></script>
 <script src="app.js"></script>
+<script src="ascii.js"></script>
 </body>
 </html>

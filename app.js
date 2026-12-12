@@ -2,8 +2,8 @@
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var KEYS = ['cover', 'summary', 'framework', 'design', 'diagnose', 'prioritise', 'playbook', 'why-me'];
-  var NAMES = ['Cover', 'Answer', 'Framework', 'Design', 'Diagnose', 'Prioritise', 'Playbook', 'Why me'];
+  var KEYS = ['cover', 'summary', 'design', 'diagnose', 'prioritise', 'playbook', 'why-me'];
+  var NAMES = ['Cover', 'Answer', 'Design', 'Diagnose', 'Prioritise', 'Playbook', 'Why me'];
   var N = KEYS.length, LAST = N - 1;
   var TAG = { mine: 'My call', ai: 'AI-built', ov: 'Overruled' };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -28,7 +28,7 @@
     else { if (b.html) h += '<figure class="ill">' + b.html + '</figure>'; if (b.i) h += '<ul>' + b.i.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
     return h + (sec ? '</div></details>' : '</section>');
   }
-  var anchor = $('#ch7');
+  var anchor = $('#ch6');
   window.CH.forEach(function (c, idx) {
     if (!c) return;
     var s = document.createElement('section');
@@ -41,7 +41,9 @@
     }).join('');
     var exCard = '<div class="card rv" style="transition-delay:.12s"><div class="xh"><span>Exhibit ' + c.exhibit.n + ' · ' + c.exhibit.title + '</span><span>' + c.exhibit.tag + '</span></div>' + c.exhibit.html + '</div>';
     var tabsCard = '<div class="card rv" style="transition-delay:.2s"><div class="tabs" role="tablist">' + tabs + '</div>' + panels + '</div>';
-    s.innerHTML = '<div class="cols"><div>' +
+    var H = window.HAND && window.HAND[idx];
+    var hand = H ? '<button class="hand rv" data-go="1" aria-label="Back to the answer"><span class="hn">' + H.n + '</span><span class="hm"><small>From the answer</small><b>' + H.say + '</b></span><pre class="flow" data-flow="12" aria-hidden="true"></pre></button>' : '';
+    s.innerHTML = '<div class="cols"><div>' + hand +
       '<div class="eyebrow rv">0' + idx + ' · ' + c.label + '</div>' +
       '<h1 class="rv" style="transition-delay:.08s">' + c.head + '</h1>' +
       '<ul class="brief rv" style="transition-delay:.18s">' + brief + '</ul>' +
@@ -71,7 +73,7 @@
     knight: KNIGHT,
     queen: '<path d="M7 17.2L5 8.2l2 4.3 1.5-6.3 1.8 5.8L12 5.2l1.7 6.8 1.8-5.8L17 12.5l2-4.3-2 9z"/><circle cx="5" cy="7.4" r="1.2"/><circle cx="8.5" cy="5.4" r="1.2"/><circle cx="12" cy="4.4" r="1.2"/><circle cx="15.5" cy="5.4" r="1.2"/><circle cx="19" cy="7.4" r="1.2"/><rect x="6.5" y="18" width="11" height="2.4"/>'
   };
-  var RAIL = [['pawn', 'Cover'], ['king', 'Answer'], ['rook', 'Framework'], ['bishop', 'Design', 'Task 1'], ['knight', 'Diagnose', 'Task 2'], ['queen', 'Prioritise', 'Task 3'], ['pawn', 'Playbook'], ['king', 'Why me']];
+  var RAIL = [['pawn', 'Cover'], ['king', 'Answer'], ['bishop', 'Design', 'Task 1'], ['knight', 'Diagnose', 'Task 2'], ['queen', 'Prioritise', 'Task 3'], ['pawn', 'Playbook'], ['king', 'Why me']];
   KEYS.forEach(function (k, i) {
     var r = RAIL[i], b = document.createElement('button');
     b.setAttribute('aria-label', 'Go to ' + (r[2] ? r[2] + ', ' : '') + r[1]);
@@ -106,12 +108,12 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closePop();
-    if (popOpen()) return;
+    if (popOpen() || document.body.classList.contains('popped')) return;
     var tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' && e.target.type !== 'checkbox') return;
     if (e.key === 'ArrowRight') go(cur + 1);
     if (e.key === 'ArrowLeft') go(cur - 1);
-    if (/^[0-7]$/.test(e.key)) go(parseInt(e.key, 10));
+    if (/^[0-6]$/.test(e.key)) go(parseInt(e.key, 10));
   });
   window.addEventListener('hashchange', function () { var k = KEYS.indexOf(location.hash.replace('#', '')); if (k > -1) go(k, true); });
   window.addEventListener('resize', function () {
@@ -158,6 +160,16 @@
   $('#popSkip').addEventListener('click', closePop);
   $$('[data-pgo]').forEach(function (b) { b.addEventListener('click', function () { closePop(); go(parseInt(b.getAttribute('data-pgo'), 10)); }); });
   pop.addEventListener('click', function (e) { if (e.target === pop) closePop(); });
+
+
+  /* ---------- terms panel ---------- */
+  var gl = $('#gl'), glFrom = null;
+  function openGl() { glFrom = document.activeElement; gl.classList.add('on'); document.body.classList.add('popped'); var c = $('#glX'); c && c.focus(); }
+  function closeGl() { gl.classList.remove('on'); document.body.classList.remove('popped'); try { glFrom && glFrom.focus(); } catch (e) {} }
+  $$('[data-gl]').forEach(function (b) { b.addEventListener('click', openGl); });
+  $('#glX').addEventListener('click', closeGl);
+  gl.addEventListener('click', function (e) { if (e.target === gl) closeGl(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && gl.classList.contains('on')) { e.stopPropagation(); closeGl(); } }, true);
 
   /* ---------- Exhibit 1: dot terrain ---------- */
   (function () {

@@ -6,7 +6,7 @@ An interactive business-report answer to the Technology Product Manager written 
 
 ## How to read it
 
-- Eight chapters, one screen each: Cover, The answer, Framework, Design, Diagnose, Prioritise, Playbook, Why me.
+- Seven chapters, one screen each: Cover, Answer (with the framework), Design, Diagnose, Prioritise, Playbook, Why me. A Terms panel on every page defines the vocabulary.
 - Move with the left rail, the arrow keys, or the number keys 0 to 7.
 - Every block is tagged `MY CALL` (judgement, defended by me) or `AI-BUILT` (drafting and structure). The "Note on method" panel counts the tags straight from the page, so the split cannot drift from the content.
 - Exhibits are interactive. Exhibits 1, 2 and 3 use illustrative or assumed numbers and say so on the page. Only the six figures on the cover come from the assessment brief.
@@ -25,12 +25,13 @@ Then open http://localhost:8000.
 
 - `index.html`: shell, cover, Why me, the Note on method.
 - `styles.css`: design system (light, flat, one accent, zero corner radius).
-- `fonts/`: Inter and Newsreader variable fonts.
-- `content.js`, `content2.js, content3.js`: copy and exhibit markup for chapters 01 to 06.
+- `fonts/`: Inter.
+- `content.js` to `content6.js`: copy and exhibit markup. `content6.js` merges Answer and Framework and renumbers the chapters.
+- `ascii.js`: the cover router and the hand-over lines. Paused off screen, static under reduced motion.
 - `app.js`: navigation, tabs, counters and the five exhibits.
 - `dist/report.html`: the same site inlined into one file.
 
-Fonts are bundled in `fonts/` (Newsreader for headlines, Inter for everything else), so nothing loads from the network.
+Fonts are bundled in `fonts/` (Inter only; ASCII art uses the system monospace), so nothing loads from the network.
 
 ## Sources
 
@@ -39,8 +40,8 @@ Fonts are bundled in `fonts/` (Newsreader for headlines, Inter for everything el
 
 ## Design rules applied
 
-- **Colour has one job each.** Blue is navigation and the task as asked. Teal marks my own calls. Stone shading is AI-built or secondary. The red dot only ever means "go here next".
-- **Type has one rule.** Newsreader for display headings and my own voice; Inter for everything else.
+- **Colour has one job each.** Blue is navigation and the task as asked. Orange marks my own calls, with an outline, a wash and a solid tag. Stone shading is AI-built or secondary.
+- **Type has one rule.** Inter for everything. Monospace appears only in ASCII art.
 - **Hierarchy follows the inverted pyramid and progressive disclosure.** The task and my call are full contrast; detail, examples, reasoning and references are shaded and lift on hover. (See Few on dashboard hierarchy, and Nielsen on progressive disclosure.)
 - **A red dot leads the reader** through the rail, the tabs and a Next button, so the storyline needs no instructions.
 - **Every task tab ends in a short action plan** with an owner, a timing and a done-when. Owners and timings are proposals.
