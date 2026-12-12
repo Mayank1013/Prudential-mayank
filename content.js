@@ -81,7 +81,8 @@ null,
   ],
   exhibit: {
     n: 3, title: 'What would have to be true', tag: 'Assumptions, not data',
-    html: '<div class="md">' +
+    html: '<div class="xg"><span>Given in the brief</span><div><b>+28%</b><i>flagged applications</i></div><div><b>\u22129%</b><i>quote-to-payment conversion</i></div><div><b>+45%</b><i>support calls about tests</i></div></div>' +
+      '<div class="md">' +
       '<div class="md-in">' +
         '<label><span>Applicants moved off Green</span><output id="mSo">22%</output><input id="mS" type="range" min="5" max="40" value="22"></label>' +
         '<label><span>Of those, genuine customers</span><output id="mGo">70%</output><input id="mG" type="range" min="10" max="95" value="70"></label>' +

@@ -26,6 +26,76 @@
     var st = $('#track'); if (st) mo.observe(st, { childList: true, subtree: true });
   }
 
+  /* ---------- question rail: the brief's asks, always visible, each with its one-line answer and its own exhibit ---------- */
+  var GEN = "What to do, and what not to do.";
+  var RAIL = {
+    1: { h: 'On this page',
+      a: ['Four decisions, each with an owner.', 'Friction follows evidence first, exposure second.', 'Every threshold trades fraud missed for genuine buyers stepped up.', 'Six tenets, starting with friction is a price.', 'How the same system feels to each customer.', 'Three rules: AI proposes, a named human disposes.'],
+      ex: [['orig'], ['orig'], ['orig'], ['orig'], ['orig'], ['orig']],
+      cap: { orig: 'Each row is one of the three tasks. Open any to see the work behind it.' } },
+    2: { h: 'What the brief asks',
+      a: ['Telecom and device, bureau and alt-data, ABHA opt-in. One job each.', 'Four lanes set by evidence. Green skips tests; Red gets targeted ones.', 'Consent, thin files in Tier-2/3 and slow partners, each with a fallback.', 'North star: clean issuance rate, with two guardrails.', GEN, 'Where AI sits in the product, and where a person still decides.'],
+      ex: [['ill', 0], ['orig'], ['ill', 2], ['none'], ['none'], ['ai']],
+      cap: { 0: 'Each partner returns one signal and has one job in the router.', orig: 'Pick an applicant. Three partner signals set the lane. The 2-second budget is my assumption.', 2: 'Each risk has a tripwire and a fallback, so checkout never stalls.', ai: 'The numbers tie to the four AI rows in My answer.' } },
+    3: { h: 'What the brief asks',
+      a: ['Split the 9 points by lane before touching the engine.', 'Relax one segment, hold the rest, keep a 5% holdout.', 'Join early claims back to the lane each applicant got.', GEN, 'Where AI helps the diagnosis, and who stays in charge.'],
+      ex: [['orig'], ['ill', 1], ['ill', 2], ['none'], ['ai']],
+      cap: { orig: 'Move the three assumptions to see how much of the drop could be genuine customers lost.', 1: 'Relax one cell, hold the rest in Red, and keep a 5% holdout to compare against.', 2: 'Each policy keeps the lane it got. Early claims join back to it and move the thresholds.', ai: 'The numbers tie to the AI rows in My answer.' } },
+    4: { h: 'What the brief asks',
+      a: ['Build A and C. Bench B and D, each with a trigger.', 'Four weighted criteria you can re-weight yourself.', 'The note I would send, with the trigger that brings B back.', GEN, 'How much each option helps AI.'],
+      ex: [['ill', 0], ['orig'], ['ill', 1], ['none'], ['ai']],
+      cap: { 0: 'A is the foundation and C is built on it. B and D wait for a named trigger.', orig: 'Re-weight the criteria and watch the ranking move. B hangs on one number, consent completion.', 2: 'Three figures from the brief sit behind the note.', ai: 'Each option plotted by value to AI against how ready its data is.' } },
+    5: { h: 'On this page',
+      a: ['Stop the bleed in 48 hours, learn in two weeks, prove in 90 days.', 'Eight things we will not do.', 'Weekly, monthly and quarterly reviews keep it honest.'],
+      ex: [['orig'], ['orig'], ['orig']],
+      cap: { orig: 'Four phases, in the order a team would run them.' } }
+  };
+  function cap1(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  Object.keys(RAIL).forEach(function (k) {
+    var R = RAIL[k], ch = document.getElementById('ch' + k); if (!ch) return;
+    var cols = ch.querySelector('.cols'), tabs = ch.querySelector('.tk .tabs'), orig = ch.querySelector('.cols > .ex:not(.exai)'), exai = ch.querySelector('.cols > .exai'); if (!cols || !tabs || !orig) return;
+    var btns = [].slice.call(tabs.querySelectorAll('button')), panels = [].slice.call(ch.querySelectorAll('.panel')), extra = false;
+    btns.forEach(function (b, i) {
+      if (R.a[i]) b.setAttribute('data-a', R.a[i]);
+      if (/^(Do and don|AI-first)/.test(b.textContent.trim())) {
+        b.classList.add('rl-x');
+        if (!extra) { extra = true; var h2 = document.createElement('div'); h2.className = 'rl-h'; h2.setAttribute('role', 'presentation'); h2.textContent = 'What I added'; tabs.insertBefore(h2, b); }
+      }
+    });
+    var h1 = document.createElement('div'); h1.className = 'rl-h'; h1.setAttribute('role', 'presentation'); h1.textContent = R.h; tabs.insertBefore(h1, btns[0]);
+    tabs.classList.add('rv'); tabs.style.transitionDelay = '.06s';
+    var rx = document.createElement('div'); rx.className = 'rx';
+    cols.insertBefore(tabs, orig); cols.insertBefore(rx, orig);
+    /* one exhibit per ask: the original, the AI sketch, or an illustration promoted out of the detail drawer */
+    var ills = {};
+    R.ex.forEach(function (e, t) {
+      if (e[0] !== 'ill') return;
+      var p = panels[e[1]], tpl = p && p.querySelector('template.dtl'), ill = tpl && tpl.content.querySelector('.blk.k-ill'), fig = ill && ill.querySelector('figure'); if (!fig) return;
+      var title = cap1(((ill.querySelector('h4') || {}).textContent || '').replace(/^Illustration:\s*/i, '').replace(/\s*\(illustrative\)\s*/i, '').trim());
+      var card = document.createElement('div'); card.className = 'card ex exx'; card.hidden = true;
+      card.innerHTML = '<div class="xh"><span>Exhibit · ' + title + '</span><span class="pv pv-ai">AI-built</span></div><p class="xr">' + (R.cap[t] || '') + '</p><div class="exx-b"></div>';
+      card.querySelector('.exx-b').appendChild(fig.cloneNode(true));
+      ill.parentNode.removeChild(ill); ills[t] = card;
+    });
+    [orig, exai].forEach(function (e, n) {
+      var key = n ? 'ai' : 'orig'; if (!e || !R.cap[key]) return;
+      var xh = e.querySelector('.xh'); if (!xh) return;
+      var after = xh; while (after.nextElementSibling && after.nextElementSibling.classList.contains('xg')) after = after.nextElementSibling;
+      var p = document.createElement('p'); p.className = 'xr'; p.textContent = R.cap[key]; after.parentNode.insertBefore(p, after.nextSibling);
+    });
+    rx.appendChild(orig); if (exai) rx.appendChild(exai);
+    Object.keys(ills).forEach(function (t) { rx.appendChild(ills[t]); });
+    [].slice.call(cols.children).filter(function (e) { return e.classList.contains('tb'); }).forEach(function (e) { rx.appendChild(e); });
+    function show(t) {
+      var e = R.ex[t] || ['none'], want = e[0] === 'orig' ? orig : e[0] === 'ai' ? exai : e[0] === 'ill' ? ills[t] : null;
+      [].slice.call(rx.querySelectorAll('.ex')).forEach(function (x) { x.hidden = x !== want; });
+      rx.classList.toggle('noex', !want);
+    }
+    btns.forEach(function (b, t) { b.addEventListener('click', function () { show(t); }); });
+    show(0);
+    ch.classList.add('rail2');
+  });
+
   /* ---------- fold: one key block per panel, the rest behind "More" ---------- */
   function fold() {
     $$('.pg2 .panel').forEach(function (p) {
