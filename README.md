@@ -6,7 +6,7 @@ An interactive business-report answer to the Technology Product Manager written 
 
 ## How to read it
 
-- The cover says how to read the site and how I think: a small ASCII loop of how it was made (I decide, the AI drafts, I overrule), three ways in by time (2 minutes, 10 minutes, the person), and five questions I ask before any recommendation. A second tab shows the solution in one picture.
+- The cover says how to read the site and how I think: a minimal start (one headline, one button, a one-line ticker of who did what, and a halftone knight), then a How I think tab with the five questions I ask before any recommendation, and a third tab with the solution in one picture.
 - Seven pages, one screen each, no page scroll on a laptop: Cover, Answer, Task 1 Design, Task 2 Diagnose, Task 3 Prioritise, Playbook, Why me. Every page reads the same way: the task as asked, then the answer, then the exhibit beside my answer. A Terms panel defines the vocabulary.
 - Move with the bar at the bottom (one line per page, with Back and Next named), the arrow keys (left and right for pages, up and down for tabs), or the number keys 0 to 6.
 - Every block is tagged `MY CALL` (judgement, defended by me), `AI-BUILT` (drafting and structure) or `AI IN THE PRODUCT` (where the solution itself uses AI). Black chip, grey outline chip and signal blue.
@@ -33,7 +33,7 @@ Then open http://localhost:8000.
 - `fonts/`: Inter.
 - `content.js` to `content6.js`: copy and exhibit markup. `content6.js` merges Answer and Framework and renumbers the chapters. `content7.js` adds the AI-first tab and its exhibit to the Answer and each task.
 - `skills.js`: the skills-to-role map and the certification view on Why me.
-- `ascii.js`: the cover loop, the router and the hand-over lines. Paused off screen, static under reduced motion.
+- `ascii.js`: the cover ticker, the router and the hand-over lines. Paused off screen, static under reduced motion.
 - `app.js`: navigation, tabs, counters and the five exhibits.
 - `dist/report.html`: the same site inlined into one file.
 

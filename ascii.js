@@ -127,6 +127,13 @@
     lp.innerHTML = toHtml(g, LW, LH);
   }
   if (lp) lpDraw(reduce ? LTOT - 100 : 0);
+  var tkEl = $('#tick');
+  function tickDraw(t) {
+    var T = t % LTOT, acc = 0, ph = PH[PH.length - 1], k;
+    for (k = 0; k < PH.length; k++) { if (T < acc + PH[k].d) { ph = PH[k]; break; } acc += PH[k].d; }
+    tkEl.innerHTML = '<b class="' + (ph.st[0] === 'k' ? 'ai' : 'me') + '">' + ph.st[1] + '</b> ' + ph.st[2] + (ph.type ? (Math.floor(t / 420) % 2 ? '▌' : ' ') : '');
+  }
+  if (tkEl) tickDraw(reduce ? LTOT - 100 : 0);
 
   /* ---------- cover tabs ---------- */
   (function () {
@@ -158,13 +165,14 @@
   flows.forEach(function (f) { paintFlow(f, 0, true); });
   if (reduce) return;
 
-  var last = 0, acc = 0, lastFlow = 0, lastLp = 0, cover = $('#ch0');
+  var last = 0, acc = 0, lastFlow = 0, lastLp = 0, lastTick = 0, cover = $('#ch0');
   function frame(ts) {
     requestAnimationFrame(frame);
     if (document.hidden) { last = ts; return; }
     var dt = Math.min(250, ts - last); last = ts; acc += dt;
     if (pre && cover && cover.classList.contains('in') && pre.getClientRects().length) { var moved = false; while (acc >= 85) { acc -= 85; step(); moved = true; } if (moved) draw(); } else acc = 0;
     if (lp && cover && cover.classList.contains('in') && lp.getClientRects().length && ts - lastLp > 60) { lastLp = ts; lpDraw(ts); }
+    if (tkEl && cover && cover.classList.contains('in') && tkEl.getClientRects().length && ts - lastTick > 120) { lastTick = ts; tickDraw(ts); }
     if (ts - lastFlow > 80) {
       lastFlow = ts;
       flows.forEach(function (f) {

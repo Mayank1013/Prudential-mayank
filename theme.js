@@ -29,7 +29,7 @@
   /* ---------- 2. the halftone knight ---------- */
   var cv = $('#kn');
   if (cv && cv.getContext) {
-    var ctx = cv.getContext('2d'), N = 58, R = 70, cov = null, px = -1, py = -1, W = 0, Hh = 0, cell = 8, ox = 0, oy = 0, dpr = Math.min(2, window.devicePixelRatio || 1), t0 = Date.now(), raf = 0;
+    var ctx = cv.getContext('2d'), N = 72, R = 88, cov = null, px = -1, py = -1, W = 0, Hh = 0, cell = 8, ox = 0, oy = 0, dpr = Math.min(2, window.devicePixelRatio || 1), t0 = Date.now(), raf = 0;
     var PATH = 'M18 118 H84 V106 H76 V98 C82 80 82 58 72 40 C68 32 64 26 62 20 L66 4 L52 14 C42 14 32 22 26 32 L8 58 C4 64 8 70 15 70 C21 70 27 66 32 63 C36 61 40 63 38 68 C34 78 24 84 28 98 H24 V106 H18 Z';
     function build() {
       var off = document.createElement('canvas'); off.width = N; off.height = R;
@@ -48,7 +48,7 @@
     function size() {
       var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return false;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); W = w; Hh = h;
-      cell = Math.min(w / N, h / R); ox = (w - cell * N) / 2 - w * 0.08; oy = (h - cell * R) / 2; return true;
+      cell = Math.min(w / N, h / R); ox = (w - cell * N) / 2; oy = (h - cell * R) / 2; return true;
     }
     function frame(now) {
       raf = 0;
@@ -82,6 +82,20 @@
     window.addEventListener('hashchange', function () { setTimeout(kick, 80); });
     kick();
   }
+
+  /* ---------- fold: one key block per panel, the rest behind "More" ---------- */
+  function fold() {
+    $$('.pg2 .panel').forEach(function (p) {
+      if (p.getAttribute('data-fold')) return; p.setAttribute('data-fold', '1');
+      var bl = [].filter.call(p.children, function (c) { return c.classList && c.classList.contains('blk'); });
+      if (bl.length < 2) return;
+      var d = document.createElement('details'); d.className = 'pmore';
+      var s = document.createElement('summary'); s.innerHTML = '<span>More</span><i>' + (bl.length - 1) + '</i>'; d.appendChild(s);
+      bl[0].parentNode.insertBefore(d, bl[1]);
+      bl.slice(1).forEach(function (r) { d.appendChild(r); });
+    });
+  }
+  fold(); setTimeout(fold, 300);
 
   /* ---------- 3. nodes and connectors ---------- */
   function wire(box) {

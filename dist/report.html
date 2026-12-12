@@ -1211,7 +1211,7 @@ h1,h2{font-weight:300!important;letter-spacing:-.04em!important}
 .nq span{display:block;margin-top:3px;font-size:12.5px;line-height:1.45;color:var(--mute2)}
 .nq.aif{background:var(--aiw);box-shadow:inset 0 0 0 1px var(--sigb),var(--sh1)}
 .nq.aif small{background:var(--sigw);color:var(--sigd);box-shadow:inset 0 0 0 1px var(--sigb)}
-.nd-ai{align-self:end;transform:rotate(-2deg);margin-bottom:4px;box-shadow:var(--sh1),10px 12px 0 -4px #fff,10px 12px 24px -8px rgba(17,18,20,.16)}
+.nd-ai{align-self:end;transform:rotate(-2deg);margin:0 14px 22px 0;box-shadow:var(--sh1),10px 12px 0 -4px #fff,10px 12px 24px -8px rgba(17,18,20,.16)}
 @media (min-width:1024px) and (max-height:760px){.nq span{display:none}.nq small{margin-bottom:5px}.nd-col{gap:9px}.nd{padding:12px 16px}.hr-p{display:none}.hr-h{margin:14px 0 18px}.dk-r p{display:none}.dk{padding:14px 28px 12px}.fl-card{display:none}.fl-wire{display:none}}
 @media (min-width:1024px) and (max-height:620px){.dk-r{display:none}.dk{grid-template-columns:1fr}}
 
@@ -1259,6 +1259,69 @@ h1,h2,.hr-h,.dk-h{text-wrap:balance}
   .hr-r{height:240px}
 }
 @media (max-width:1023px){.fl-card,.hr-r .nd-wire{display:none}}
+
+
+/* =========================== NEATER =========================== */
+/* cover: minimal */
+#ch0 .tkr{display:none}
+.dk,.fl-card,.hr-r .nd-wire,.chip{display:none!important}
+.hr-top{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px}
+.hr-l{padding-left:6px}
+.hr-h{font-size:clamp(36px,min(4.4vw,7.2vh),60px);max-width:12ch;margin:0 0 20px}
+.hr-p{font-size:16px;margin:0 0 28px;max-width:34ch}
+.hr-cta{display:flex;align-items:center;gap:26px}
+.hr-cta .btn{padding:15px 24px}
+.hr-cta .link{font-size:14px;font-weight:500;color:var(--mute2)}
+.hr-cta .link:hover{color:var(--ink)}
+.tick{margin:44px 0 0;font-family:var(--mono);font-size:12px;color:var(--mute);min-height:18px;display:flex;align-items:center;gap:10px}
+.tick::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 4px rgba(45,127,224,.16);flex:none}
+.tick b{font-weight:600}.tick b.me{color:var(--ink)}.tick b.ai{color:var(--sigd)}
+/* dock: only the active page is black, Next is white */
+.pgbar #nx{background:#fff;color:var(--ink);box-shadow:var(--sh1)}
+.pgbar #nx:hover{background:var(--ink);color:#fff}
+/* fewer things per page */
+.hdr .hand{display:none!important}
+.pg2 .dbtn small{display:none}
+.pmore{margin:12px 0 0}
+.pmore>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-radius:var(--r1);background:#fff;box-shadow:var(--sh1);cursor:pointer;font-size:14px;font-weight:550;color:var(--ink);transition:box-shadow .25s}
+.pmore>summary::-webkit-details-marker{display:none}
+.pmore>summary:hover{box-shadow:var(--sh2)}
+.pmore>summary i{font-style:normal;display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--stone);font-size:12px;font-weight:500;color:var(--mute2)}
+.pmore>summary::after{content:'+';margin-left:auto;font-weight:400;font-size:18px;color:var(--mute2);order:3}
+.pmore[open]>summary::after{content:'–'}
+.pmore>summary i{order:2}
+.pmore .blk{margin:12px 0 0!important}
+.pmore[open]>summary{box-shadow:var(--sh2)}
+
+/* =========================== TYPE SCALE ===========================
+   12 caption · 14 body and controls · 16 titles · 24 figures · 36 page title · 60 cover */
+.pg2 .pv,.pg2 .tkr,.pg2 .xh,.pg2 .xh span,.pg2 .al,.pg2 small,.pg2 .lv em,.pg2 .sk-key,.pg2 .sk-key span,.pg2 .cst,.pg2 .fg-h,.pg2 .fg-rl,.pg2 .fg-cell span,.pg2 em,.pg2 .mt,.pg2 .sk-c b,.pg2 .ans-go em,.pg2 .lane span,.pg2 .foot,.pg2 .quiet,.pg2 .quiet *,.pg2 dt,.pg2 .nd small,.pg2 .tbn,.pg2 .sl,.pg2 .hm b,.pg2 .lgd,.pg2 .cm-h,.pg2 .t-row,.pg2 .side h5,.pg2 .rd span,.pg2 .res,.pg2 .row small,.pg2 .on small,.pg2 .fg-cell small{font-size:12px!important}
+.pg2 .tabs button,.pg2 li,.pg2 dd,.pg2 .tkl,.pg2 .ctxb,.pg2 .link,.pg2 .btn,.pg2 .dbtn b,.pg2 .dbtn i,.pg2 output,.pg2 .ar p,.pg2 .gb,.pg2 .rt-note,.pg2 .scn,.pg2 .lane b,.pg2 .rt-people button,.pg2 .ans-foot,.pg2 .sk-l b,.pg2 .nm,.pg2 .msg,.pg2 .a1 b,.pg2 .fg-cell b,.pg2 .cm,.pg2 .clock,.pg2 .mr,.pg2 .need,.pg2 .nd p,.pg2 .nq span,.pg2 .evl li,.pg2 .evl li b,.pg2 .evl li span,.pg2 .think b,.pg2 .chk,.pg2 .cm b,.pg2 .cm span,.pg2 .mb,.pg2 .sg,.pg2 .pmore>summary{font-size:14px!important}
+.pg2 .tkq,.pg2 .blk h4,.pg2 .tt,.pg2 .blk header h4,.pg2 h5,.pg2 .nq b,.pg2 .a1 b.t,.pg2 .ans-r p,.pg2 .fill .w{font-size:16px!important}
+.pg2 .tot{font-size:24px!important}
+.pg2 .rd b{font-size:32px!important}
+.pg2 .nd h3{font-size:24px!important}
+.pg2 .tb .blk p,.pg2 .tb .blk li{font-size:14px!important}
+.hd2 h1{font-size:36px!important;line-height:1.1}
+.hr-h{font-size:clamp(36px,min(4.4vw,7.2vh),60px)!important}
+.hr-p{font-size:16px!important}
+.pgbar .rail .rl b{font-size:14px!important}
+.pgbar .rail .rl em{font-size:12px!important}
+.pgbar .btn{font-size:14px!important}
+.top .r .link,.top .link,.brand{font-size:14px}
+.brand{font-size:18px}
+@media (max-width:1023px){.hd2 h1{font-size:28px!important}}
+@media (min-width:1024px) and (max-height:760px){.hd2 h1{font-size:30px!important}}
+
+.hr-h{max-width:15ch!important}
+.hr-r{align-self:center;height:min(100%,540px)}
+@media (max-width:1023px){.hr-r{height:240px}}
+@media (min-width:1024px) and (min-height:600px){.pg2 .ex,.pg2 .tb{align-self:start;max-height:100%}}
+/* stragglers onto the scale */
+.pg2 .sl i,.pg2 .md-in label span,.pg2 .sc-in label span,.pg2 .md-in label,.pg2 .sc-in label,.pg2 .a1 s.n{font-size:12px!important}
+.pg2 .cert .ch0>div b,.pg2 .cert b{font-size:16px!important}
+.hr-l .for{margin:14px 0 0;font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.01em}
+.hr-l .for::before{content:'[ ';color:#B9BCC4}.hr-l .for::after{content:' ]';color:#B9BCC4}
 </style>
 </head>
 <body>
@@ -1274,8 +1337,8 @@ h1,h2,.hr-h,.dk-h{text-wrap:balance}
 <section class="chapter pg2 is-hero" id="ch0" data-i="0" aria-label="Cover">
   <div class="cols">
     <div class="tk rv">
-      <div class="tkl">Start here<span class="tkr">Read this first</span></div>
-      <p class="tkq" id="cvq">A written assessment for the Technology Product Manager role at Prudential Health India.</p>
+      <div class="tkl">Start here</div>
+      <p class="tkq" id="cvq">A written assessment, with the thinking behind it.</p>
       <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-c="0">Start</button><button role="tab" aria-selected="false" data-c="1">How I think</button><button role="tab" aria-selected="false" data-c="2">The solution in one picture</button></div>
     </div>
     <div class="hd2 rv" style="transition-delay:.08s"><div class="hdl"><span class="al" id="cval">Partner signal orchestration for health insurance</span><h1 id="cvh">Hi, I’m Mayank. This is my answer, and how I think.</h1></div><div class="hdr"><button class="link" data-go="1">Read the answer</button></div></div>
@@ -1283,32 +1346,17 @@ h1,h2,.hr-h,.dk-h{text-wrap:balance}
     <div class="vw hero on" data-c="0">
       <div class="hr-top rv" style="transition-delay:.1s">
         <div class="hr-l">
-          <span class="chip"><i></i>Technology Product Manager · Prudential Health India</span>
           <h1 class="hr-h" id="hrh">Hi, I’m Mayank. This is my answer, and how I think.</h1>
-          <p class="hr-p">Three tasks, one page of answers, and a candid note on where AI helped. Every block is tagged, so you can tell who made the call.</p>
+          <p class="hr-p">Three tasks, one page of answers, and a plain note on where AI helped.</p>
           <div class="hr-cta">
-            <button class="btn" data-go="1">Read the answer · 2 min <span>→</span></button>
-            <button class="btn ghost" data-go="2">The three tasks · 10 min</button>
-            <button class="btn ghost" data-go="6">Why me · 1 min</button>
+            <button class="btn" data-go="1">Read the answer <span>→</span></button>
+            <button class="link" data-go="2">The three tasks</button>
+            <button class="link" data-go="6">Why me</button>
           </div>
+          <p class="tick" id="tick" aria-hidden="true"></p>
+          <p class="for">Prepared for the Technology Product Manager role at Prudential Health India</p>
         </div>
-        <div class="hr-r wire-box" aria-hidden="true">
-          <svg class="nd-wire"></svg>
-          <canvas id="kn"></canvas>
-          <div class="fl-card fc1" id="fc1" data-to="fc3" data-side="b"><span class="pv pv-mine">My call</span><b>What to build, defer and risk</b></div>
-          <div class="fl-card fc2" id="fc2" data-to="fc3" data-dash="1"><span class="pv pv-ai">AI-built</span><b>Drafting, structure and polish</b></div>
-          <div class="fl-card fc3" id="fc3"><span class="pv pv-aif">AI in the product</span><b>Where the solution itself uses AI</b></div>
-        </div>
-      </div>
-      <div class="dk rv" style="transition-delay:.2s">
-        <div class="dk-l">
-          <pre id="lp" aria-hidden="true"></pre>
-          <p class="cvs">The loop, on a good day. Some days it takes five rounds.</p>
-        </div>
-        <div class="dk-r">
-          <h2 class="dk-h">Yes, an AI helped. <span>It did not get a vote.</span></h2>
-          <p>It typed fast and was confidently wrong now and then. The calls are mine.</p>
-        </div>
+        <div class="hr-r" aria-hidden="true"><canvas id="kn"></canvas></div>
       </div>
     </div>
 
@@ -3383,6 +3431,13 @@ null,
     lp.innerHTML = toHtml(g, LW, LH);
   }
   if (lp) lpDraw(reduce ? LTOT - 100 : 0);
+  var tkEl = $('#tick');
+  function tickDraw(t) {
+    var T = t % LTOT, acc = 0, ph = PH[PH.length - 1], k;
+    for (k = 0; k < PH.length; k++) { if (T < acc + PH[k].d) { ph = PH[k]; break; } acc += PH[k].d; }
+    tkEl.innerHTML = '<b class="' + (ph.st[0] === 'k' ? 'ai' : 'me') + '">' + ph.st[1] + '</b> ' + ph.st[2] + (ph.type ? (Math.floor(t / 420) % 2 ? '▌' : ' ') : '');
+  }
+  if (tkEl) tickDraw(reduce ? LTOT - 100 : 0);
 
   /* ---------- cover tabs ---------- */
   (function () {
@@ -3414,13 +3469,14 @@ null,
   flows.forEach(function (f) { paintFlow(f, 0, true); });
   if (reduce) return;
 
-  var last = 0, acc = 0, lastFlow = 0, lastLp = 0, cover = $('#ch0');
+  var last = 0, acc = 0, lastFlow = 0, lastLp = 0, lastTick = 0, cover = $('#ch0');
   function frame(ts) {
     requestAnimationFrame(frame);
     if (document.hidden) { last = ts; return; }
     var dt = Math.min(250, ts - last); last = ts; acc += dt;
     if (pre && cover && cover.classList.contains('in') && pre.getClientRects().length) { var moved = false; while (acc >= 85) { acc -= 85; step(); moved = true; } if (moved) draw(); } else acc = 0;
     if (lp && cover && cover.classList.contains('in') && lp.getClientRects().length && ts - lastLp > 60) { lastLp = ts; lpDraw(ts); }
+    if (tkEl && cover && cover.classList.contains('in') && tkEl.getClientRects().length && ts - lastTick > 120) { lastTick = ts; tickDraw(ts); }
     if (ts - lastFlow > 80) {
       lastFlow = ts;
       flows.forEach(function (f) {
@@ -3538,7 +3594,7 @@ null,
   /* ---------- 2. the halftone knight ---------- */
   var cv = $('#kn');
   if (cv && cv.getContext) {
-    var ctx = cv.getContext('2d'), N = 58, R = 70, cov = null, px = -1, py = -1, W = 0, Hh = 0, cell = 8, ox = 0, oy = 0, dpr = Math.min(2, window.devicePixelRatio || 1), t0 = Date.now(), raf = 0;
+    var ctx = cv.getContext('2d'), N = 72, R = 88, cov = null, px = -1, py = -1, W = 0, Hh = 0, cell = 8, ox = 0, oy = 0, dpr = Math.min(2, window.devicePixelRatio || 1), t0 = Date.now(), raf = 0;
     var PATH = 'M18 118 H84 V106 H76 V98 C82 80 82 58 72 40 C68 32 64 26 62 20 L66 4 L52 14 C42 14 32 22 26 32 L8 58 C4 64 8 70 15 70 C21 70 27 66 32 63 C36 61 40 63 38 68 C34 78 24 84 28 98 H24 V106 H18 Z';
     function build() {
       var off = document.createElement('canvas'); off.width = N; off.height = R;
@@ -3557,7 +3613,7 @@ null,
     function size() {
       var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return false;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); W = w; Hh = h;
-      cell = Math.min(w / N, h / R); ox = (w - cell * N) / 2 - w * 0.08; oy = (h - cell * R) / 2; return true;
+      cell = Math.min(w / N, h / R); ox = (w - cell * N) / 2; oy = (h - cell * R) / 2; return true;
     }
     function frame(now) {
       raf = 0;
@@ -3591,6 +3647,20 @@ null,
     window.addEventListener('hashchange', function () { setTimeout(kick, 80); });
     kick();
   }
+
+  /* ---------- fold: one key block per panel, the rest behind "More" ---------- */
+  function fold() {
+    $$('.pg2 .panel').forEach(function (p) {
+      if (p.getAttribute('data-fold')) return; p.setAttribute('data-fold', '1');
+      var bl = [].filter.call(p.children, function (c) { return c.classList && c.classList.contains('blk'); });
+      if (bl.length < 2) return;
+      var d = document.createElement('details'); d.className = 'pmore';
+      var s = document.createElement('summary'); s.innerHTML = '<span>More</span><i>' + (bl.length - 1) + '</i>'; d.appendChild(s);
+      bl[0].parentNode.insertBefore(d, bl[1]);
+      bl.slice(1).forEach(function (r) { d.appendChild(r); });
+    });
+  }
+  fold(); setTimeout(fold, 300);
 
   /* ---------- 3. nodes and connectors ---------- */
   function wire(box) {
