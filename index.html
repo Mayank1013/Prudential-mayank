@@ -7,7 +7,7 @@
 <meta name="claude:search" content="An interactive business-magazine style report answering a Technology Product Manager written assessment for an Indian health insurer. It has a cover, three chapters with live exhibits (a signal router, an assumptions model and a scorecard), and a closing chapter on why the author fits. Calm, light, sharp-edged, set in Inter.">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23151B2B'/%3E%3Cpolygon points='7,25 8,20 12,15 10,12 5,13 4,10 11,4 13,2 14,5 19,7 22,13 21,25' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8"><link rel="stylesheet" href="theme.css?v=8">
 </head>
 <body>
 
@@ -19,82 +19,92 @@
 
 <main class="stage"><div class="track" id="track">
 
-<section class="chapter pg2" id="ch0" data-i="0" aria-label="Cover">
+<section class="chapter pg2 is-hero" id="ch0" data-i="0" aria-label="Cover">
   <div class="cols">
     <div class="tk rv">
       <div class="tkl">Start here<span class="tkr">Read this first</span></div>
       <p class="tkq" id="cvq">A written assessment for the Technology Product Manager role at Prudential Health India.</p>
-      <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-c="0">How to read this</button><button role="tab" aria-selected="false" data-c="1">The solution in one picture</button></div>
+      <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-c="0">Start</button><button role="tab" aria-selected="false" data-c="1">How I think</button><button role="tab" aria-selected="false" data-c="2">The solution in one picture</button></div>
     </div>
-    <div class="hd2 rv" style="transition-delay:.08s"><div class="hdl"><span class="al">Partner signal orchestration for health insurance</span><h1 id="cvh">Hi, I’m Mayank. This is my answer, and how I think.</h1></div><div class="hdr"><button class="link" data-go="1">Read the answer</button></div></div>
-    <div class="vw on" data-c="0">
-      <div class="card ex rv" style="transition-delay:.12s">
-        <div class="xh"><span>Exhibit 0 · How this was made</span><span>Illustrative</span></div>
-        <div class="cvx">
+    <div class="hd2 rv" style="transition-delay:.08s"><div class="hdl"><span class="al" id="cval">Partner signal orchestration for health insurance</span><h1 id="cvh">Hi, I’m Mayank. This is my answer, and how I think.</h1></div><div class="hdr"><button class="link" data-go="1">Read the answer</button></div></div>
+
+    <div class="vw hero on" data-c="0">
+      <div class="hr-top rv" style="transition-delay:.1s">
+        <div class="hr-l">
+          <span class="chip"><i></i>Technology Product Manager · Prudential Health India</span>
+          <h1 class="hr-h" id="hrh">Hi, I’m Mayank. This is my answer, and how I think.</h1>
+          <p class="hr-p">Three tasks, one page of answers, and a candid note on where AI helped. Every block is tagged, so you can tell who made the call.</p>
+          <div class="hr-cta">
+            <button class="btn" data-go="1">Read the answer · 2 min <span>→</span></button>
+            <button class="btn ghost" data-go="2">The three tasks · 10 min</button>
+            <button class="btn ghost" data-go="6">Why me · 1 min</button>
+          </div>
+        </div>
+        <div class="hr-r wire-box" aria-hidden="true">
+          <svg class="nd-wire"></svg>
+          <canvas id="kn"></canvas>
+          <div class="fl-card fc1" id="fc1" data-to="fc3" data-side="b"><span class="pv pv-mine">My call</span><b>What to build, defer and risk</b></div>
+          <div class="fl-card fc2" id="fc2" data-to="fc3" data-dash="1"><span class="pv pv-ai">AI-built</span><b>Drafting, structure and polish</b></div>
+          <div class="fl-card fc3" id="fc3"><span class="pv pv-aif">AI in the product</span><b>Where the solution itself uses AI</b></div>
+        </div>
+      </div>
+      <div class="dk rv" style="transition-delay:.2s">
+        <div class="dk-l">
           <pre id="lp" aria-hidden="true"></pre>
           <p class="cvs">The loop, on a good day. Some days it takes five rounds.</p>
-          <div class="lg3">
-            <div><span class="pv pv-mine">My call</span><p>What to build, defer and risk.</p></div>
-            <div><span class="pv pv-ai">AI-built</span><p>Drafting, structure and polish.</p></div>
-            <div><span class="pv pv-aif">AI in the product</span><p>Where the solution itself uses AI.</p></div>
-          </div>
-          <div class="rdw">
-            <p class="rdh">Three ways in. The bar at the bottom is the map.</p>
-            <button class="rdr" data-go="1"><b>2 min</b><span>The answer, on one page</span><i>→</i></button>
-            <button class="rdr" data-go="2"><b>10 min</b><span>The three tasks, in the order asked</span><i>→</i></button>
-            <button class="rdr" data-go="6"><b>1 min</b><span>The person behind it, and why me</span><i>→</i></button>
-          </div>
         </div>
-      </div>
-      <div class="card tb rv" style="transition-delay:.2s">
-        <div class="xh"><span>How I think</span><span>Five questions I ask first</span></div>
-        <div class="panel on">
-          <section class="blk lead" data-pv="mine" data-ch="0"><header><div class="tt"><h4>Before any recommendation</h4></div><span class="pv pv-mine">My call</span></header>
-            <ol class="think">
-              <li><div><b>What would have to be true?</b><span>I write assumptions as sliders, not facts.</span></div><button class="link" data-go="3">Task 2</button></li>
-              <li><div><b>Who pays for this friction?</b><span>Every check is a price. Charge it only where the evidence says so.</span></div><button class="link" data-go="2">Task 1</button></li>
-              <li><div><b>What do I do on Monday?</b><span>Owners, dates and a 48-hour fix before any strategy.</span></div><button class="link" data-go="5">Playbook</button></li>
-              <li><div><b>What would change my mind?</b><span>Written triggers for what I bench, and a holdout that can prove me wrong.</span></div><button class="link" data-go="4">Task 3</button></li>
-            </ol>
-          </section>
-          <section class="blk lead" data-pv="aif" data-ch="0"><header><div class="tt"><h4>And, because you build AI first</h4></div><span class="pv pv-aif">AI in the product</span></header>
-            <ol class="think">
-              <li><div><b>Where does AI do the work, and who is accountable?</b></div><button class="link" data-go="1" data-tab="ai">AI-first tab</button></li>
-            </ol>
-          </section>
-          <section class="blk" data-pv="ai" data-ch="0"><header><div class="tt"><h4>Yes, an AI helped. It did not get a vote.</h4></div><span class="pv pv-ai">AI-built</span></header>
-            <p>It typed fast and was confidently wrong now and then. The calls are mine.</p>
-          </section>
+        <div class="dk-r">
+          <h2 class="dk-h">Yes, an AI helped. <span>It did not get a vote.</span></h2>
+          <p>It typed fast and was confidently wrong now and then. The calls are mine.</p>
         </div>
       </div>
     </div>
-    <div class="vw" data-c="1">
+
+    <div class="vw nodes" data-c="1">
+      <div class="nd-canvas rv">
+        <svg class="nd-wire" aria-hidden="true"></svg>
+        <article class="nd nd-root" id="nd0" data-to="nd1 nd2 nd3 nd4 nd5"><span class="pv pv-mine">My call</span><h3>Before any recommendation, I ask five things.</h3><p>In this order. Each one has a home in the report.</p></article>
+        <div class="nd-col">
+          <button class="nd nq" id="nd1" data-go="3"><small>Task 2</small><b>What would have to be true?</b><span>I write assumptions as sliders, not facts.</span></button>
+          <button class="nd nq" id="nd2" data-go="2"><small>Task 1</small><b>Who pays for this friction?</b><span>Every check is a price. Charge it only where the evidence says so.</span></button>
+          <button class="nd nq" id="nd3" data-go="5"><small>Playbook</small><b>What do I do on Monday?</b><span>Owners, dates and a 48-hour fix before any strategy.</span></button>
+          <button class="nd nq" id="nd4" data-go="4"><small>Task 3</small><b>What would change my mind?</b><span>Written triggers for what I bench, and a holdout that can prove me wrong.</span></button>
+          <button class="nd nq aif" id="nd5" data-go="1" data-tab="ai" data-to="nd6" data-dash="1"><small>AI-first tab</small><b>Where does AI do the work, and who is accountable?</b><span>Because you build AI first.</span></button>
+        </div>
+        <article class="nd nd-ai" id="nd6"><span class="pv pv-ai">AI-built</span><h3>Yes, an AI helped.</h3><p>It did not get a vote. The calls are mine.</p></article>
+      </div>
+    </div>
+
+    <div class="vw" data-c="2">
       <div class="card ex rv">
         <div class="xh"><span>Exhibit 0b · Solution architecture</span><span>Illustrative sketch</span></div>
-        <div class="xb" style="padding:14px 16px 12px"><svg class="arch" viewBox="0 0 640 354" width="100%" role="img" aria-label="Solution architecture. Three partners feed a partner gateway, then a router, then four lanes. Claims outcomes feed back into the thresholds.">
-  <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2447D4"/></marker></defs>
-  <g class="ah1" font-size="11" font-weight="600" fill="#5A6070"><text x="0" y="14">1  Partners</text><text x="196" y="14">2  Gateway</text><text x="346" y="14">3  Router</text><text x="494" y="14">4  Lanes</text></g>
-  <g class="fl" fill="none" stroke="#2447D4" stroke-width="1.3" marker-end="url(#ah)">
-    <path d="M150,59 H194"/><path d="M150,132 H194"/><path d="M150,205 H194"/><path d="M326,132 H344"/>
-    <path d="M456,132 C476,132 474,51 492,51"/><path d="M456,132 C476,132 474,105 492,105"/><path d="M456,132 C476,132 474,159 492,159"/><path d="M456,132 C476,132 474,213 492,213"/>
+        <div class="xb" style="padding:6px 18px 16px"><svg class="arch" viewBox="0 0 640 354" width="100%" role="img" aria-label="Solution architecture. Three partners feed a partner gateway, then a router, then four lanes. Claims outcomes feed back into the thresholds.">
+  <defs>
+    <filter id="cvsh" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#111214" flood-opacity=".10"/></filter>
+    <pattern id="cvdot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#DDDDD8"/></pattern>
+  </defs>
+  <rect width="640" height="354" rx="14" fill="url(#cvdot)" opacity=".7"/>
+  <g font-size="11" font-weight="500" fill="#80848E"><text x="4" y="16">1  Partners</text><text x="200" y="16">2  Gateway</text><text x="350" y="16">3  Router</text><text x="492" y="16">4  Lanes</text></g>
+  <g fill="none" stroke="#6BA7F0" stroke-width="1.4"><path d="M150 59 H198"/><path d="M150 132 H198"/><path d="M150 205 H198"/><path d="M326 132 H348"/><path d="M456 132 C474 132 472 51 490 51"/><path d="M456 132 C474 132 472 105 490 105"/><path d="M456 132 C474 132 472 159 490 159"/><path d="M456 132 C474 132 472 213 490 213"/></g>
+  <g fill="#fff" stroke="#2D7FE0" stroke-width="1.3"><circle cx="150" cy="59" r="3.5"/><circle cx="150" cy="132" r="3.5"/><circle cx="150" cy="205" r="3.5"/><circle cx="198" cy="59" r="3.5"/><circle cx="198" cy="132" r="3.5"/><circle cx="198" cy="205" r="3.5"/><circle cx="326" cy="132" r="3.5"/><circle cx="348" cy="132" r="3.5"/><circle cx="456" cy="132" r="3.5"/><circle cx="490" cy="51" r="3.5"/><circle cx="490" cy="105" r="3.5"/><circle cx="490" cy="159" r="3.5"/><circle cx="490" cy="213" r="3.5"/></g>
+  <g font-size="11.5" fill="#111214">
+    <rect x="0" y="30" width="150" height="58" rx="12" fill="#fff" filter="url(#cvsh)"/><text x="14" y="55" font-weight="600">Telecom and device</text><text x="14" y="72" fill="#80848E" font-size="10.5">identity and fraud</text>
+    <rect x="0" y="103" width="150" height="58" rx="12" fill="#fff" filter="url(#cvsh)"/><text x="14" y="128" font-weight="600">Bureau, alternate data</text><text x="14" y="145" fill="#80848E" font-size="10.5">risk tier</text>
+    <rect x="0.5" y="176.5" width="149" height="58" rx="12" fill="#fff" stroke="#BDBFC6" stroke-dasharray="4 3"/><text x="14" y="201" font-weight="600">ABHA records</text><text x="14" y="218" fill="#80848E" font-size="10.5">opt-in accelerator</text>
+    <rect x="198" y="30" width="128" height="204" rx="14" fill="#F7F7F4" stroke="#E3E3DF"/><text x="212" y="54" font-weight="600">Partner gateway</text>
+    <g fill="#80848E" font-size="10.5"><text x="212" y="82">Consent, per partner</text><text x="212" y="102">One adapter each</text><text x="212" y="122">2-second budget</text><text x="212" y="142">Timeout: Unscored</text><text x="212" y="162">Raw fields stay here</text><text x="212" y="214" fill="#111214" font-weight="600">One door in</text></g>
+    <rect x="348" y="92" width="108" height="80" rx="14" fill="#111214"/><text x="362" y="116" fill="#fff" font-weight="600">Router</text><g fill="#B9BCC4" font-size="10.5"><text x="362" y="134">Evidence sets</text><text x="362" y="148">the lane. Exposure</text><text x="362" y="162">moves it one step.</text></g>
+    <g><rect x="490" y="30" width="150" height="42" rx="11" fill="#fff" filter="url(#cvsh)"/><circle cx="506" cy="51" r="4.5" fill="#3F8F66"/><text x="520" y="49" font-weight="600">Green</text><text x="520" y="63" fill="#80848E" font-size="10">Issue now</text></g>
+    <g><rect x="490" y="84" width="150" height="42" rx="11" fill="#fff" filter="url(#cvsh)"/><circle cx="506" cy="105" r="4.5" fill="#7C8396"/><text x="520" y="103" font-weight="600">Unscored</text><text x="520" y="117" fill="#80848E" font-size="10">Short form, capped sum</text></g>
+    <g><rect x="490" y="138" width="150" height="42" rx="11" fill="#fff" filter="url(#cvsh)"/><circle cx="506" cy="159" r="4.5" fill="#B8812A"/><text x="520" y="157" font-weight="600">Amber</text><text x="520" y="171" fill="#80848E" font-size="10">One call, same day</text></g>
+    <g><rect x="490" y="192" width="150" height="42" rx="11" fill="#fff" filter="url(#cvsh)"/><circle cx="506" cy="213" r="4.5" fill="#C8472B"/><text x="520" y="211" font-weight="600">Red</text><text x="520" y="225" fill="#80848E" font-size="10">Targeted tests, pay held</text></g>
   </g>
-  <g font-size="11.5" fill="#14171F">
-    <rect x="0.5" y="30.5" width="149" height="58" fill="#fff" stroke="#14171F"/><text x="12" y="55" font-weight="600">Telecom and device</text><text x="12" y="72" fill="#5A6070" font-size="10.5">identity and fraud</text>
-    <rect x="0.5" y="103.5" width="149" height="58" fill="#fff" stroke="#14171F"/><text x="12" y="128" font-weight="600">Bureau, alternate data</text><text x="12" y="145" fill="#5A6070" font-size="10.5">risk tier</text>
-    <rect x="0.5" y="176.5" width="149" height="58" fill="#fff" stroke="#14171F" stroke-dasharray="4 3"/><text x="12" y="201" font-weight="600">ABHA records</text><text x="12" y="218" fill="#5A6070" font-size="10.5">opt-in accelerator</text>
-    <rect x="196.5" y="30.5" width="129" height="204" fill="#F3F2ED" stroke="#14171F"/><text x="208" y="54" font-weight="650">Partner gateway</text>
-    <g fill="#5A6070" font-size="10.5"><text x="208" y="82">Consent, per partner</text><text x="208" y="102">One adapter each</text><text x="208" y="122">2-second budget</text><text x="208" y="142">Timeout: Unscored</text><text x="208" y="162">Raw fields stay here</text><text x="208" y="214" fill="#14171F" font-weight="600">Built once, reused</text></g>
-    <rect x="346.5" y="92.5" width="109" height="80" fill="#14171F"/><text x="358" y="116" fill="#fff" font-weight="650">Router</text><g fill="#C9CEDA" font-size="10.5"><text x="358" y="134">Evidence sets</text><text x="358" y="148">the lane. Exposure</text><text x="358" y="162">moves it one step.</text></g>
-    <g><rect x="494" y="30" width="146" height="42" fill="#fff" stroke="#D9DCE3"/><rect x="494" y="30" width="4" height="42" fill="#3F8F66"/><text x="508" y="49" font-weight="650">Green</text><text x="508" y="63" fill="#5A6070" font-size="10.5">Issue now</text></g>
-    <g><rect x="494" y="84" width="146" height="42" fill="#fff" stroke="#D9DCE3"/><rect x="494" y="84" width="4" height="42" fill="#7C8396"/><text x="508" y="103" font-weight="650">Unscored</text><text x="508" y="117" fill="#5A6070" font-size="10.5">Short form, capped sum</text></g>
-    <g><rect x="494" y="138" width="146" height="42" fill="#fff" stroke="#D9DCE3"/><rect x="494" y="138" width="4" height="42" fill="#B8812A"/><text x="508" y="157" font-weight="650">Amber</text><text x="508" y="171" fill="#5A6070" font-size="10.5">One call, same day</text></g>
-    <g><rect x="494" y="192" width="146" height="42" fill="#fff" stroke="#D9DCE3"/><rect x="494" y="192" width="4" height="42" fill="#C8472B"/><text x="508" y="211" font-weight="650">Red</text><text x="508" y="225" fill="#5A6070" font-size="10.5">Targeted tests, pay held</text></g>
-  </g>
-  <g class="fl" fill="none" stroke="#2447D4" stroke-width="1.3" marker-end="url(#ah)"><path d="M567,236 V262"/><path d="M401,262 V174"/></g>
-  <rect x="0.5" y="262.5" width="639" height="50" fill="#EDF0FC" stroke="#2447D4"/>
-  <text x="12" y="282" font-size="11.5" font-weight="650" fill="#2447D4">Feedback</text><text x="82" y="282" font-size="11.5" fill="#14171F">90-day early-claim outcomes and a 5% shadow holdout move thresholds, cell by cell.</text>
-  <text x="12" y="301" font-size="10.5" fill="#5A6070">North star: clean issuance rate. Guardrails: early-claim loss ratio, step-up drop-off.</text>
-  <rect x="0.5" y="322.5" width="639" height="30" fill="#F3F2ED" stroke="#14171F"/><text x="12" y="341" font-size="11.5" font-weight="650" fill="#14171F">Decision log</text><text x="96" y="341" font-size="11" fill="#5A6070">System of record. Every consent, signal, decision and outcome is an event: replayable, audit-ready.</text>
+  <g fill="none" stroke="#6BA7F0" stroke-width="1.4" stroke-dasharray="4 3"><path d="M565 236 V262"/><path d="M402 262 V174"/></g>
+  <g fill="#fff" stroke="#2D7FE0" stroke-width="1.3"><circle cx="565" cy="236" r="3.5"/><circle cx="565" cy="262" r="3.5"/><circle cx="402" cy="262" r="3.5"/><circle cx="402" cy="174" r="3.5"/></g>
+  <rect x="0" y="262" width="640" height="50" rx="12" fill="#EEF5FD" stroke="#BBD8F7"/>
+  <text x="14" y="282" font-size="11.5" font-weight="600" fill="#1B5DB4">Feedback</text><text x="84" y="282" font-size="11.5" fill="#111214">90-day early-claim outcomes and a 5% shadow holdout move thresholds, cell by cell.</text>
+  <text x="14" y="301" font-size="10.5" fill="#80848E">North star: clean issuance rate. Guardrails: early-claim loss ratio, step-up drop-off.</text>
+  <rect x="0" y="322" width="640" height="30" rx="10" fill="#F5F5F2"/><text x="14" y="341" font-size="11.5" font-weight="600" fill="#111214">Decision log</text><text x="98" y="341" font-size="11" fill="#80848E">System of record. Every consent, signal, decision and outcome is an event: replayable, audit-ready.</text>
 </svg></div>
       </div>
       <div class="card tb rv">
@@ -208,15 +218,16 @@
   </div>
 </aside>
 
-<script src="content.js?v=7"></script>
-<script src="content2.js?v=7"></script>
-<script src="content3.js?v=7"></script>
-<script src="content4.js?v=7"></script>
-<script src="content5.js?v=7"></script>
-<script src="content6.js?v=7"></script>
-<script src="content7.js?v=7"></script>
-<script src="app.js?v=7"></script>
-<script src="ascii.js?v=7"></script>
-<script src="skills.js?v=7"></script>
+<script src="content.js?v=8"></script>
+<script src="content2.js?v=8"></script>
+<script src="content3.js?v=8"></script>
+<script src="content4.js?v=8"></script>
+<script src="content5.js?v=8"></script>
+<script src="content6.js?v=8"></script>
+<script src="content7.js?v=8"></script>
+<script src="app.js?v=8"></script>
+<script src="ascii.js?v=8"></script>
+<script src="skills.js?v=8"></script>
+<script src="theme.js?v=8"></script>
 </body>
 </html>

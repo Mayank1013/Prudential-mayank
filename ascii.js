@@ -105,7 +105,7 @@
       put(g, x0, 0, C[0], cl); put(g, x0 + 11, 0, C[2], cl); put(g, x0, 3, C[4], cl); put(g, x0 + 11, 3, C[5], cl);
       for (x = 1; x < 11; x++) { put(g, x0 + x, 0, C[1], cl); put(g, x0 + x, 3, C[1], cl); }
       put(g, x0, 1, C[3], cl); put(g, x0 + 11, 1, C[3], cl); put(g, x0, 2, C[3], cl); put(g, x0 + 11, 2, C[3], cl);
-      text(g, x0 + 2, 1, names[i][0], on ? cl : 'k'); text(g, x0 + 2, 2, names[i][1], 'd');
+      text(g, x0 + 2, 1, names[i][0], on ? cl : 'w'); text(g, x0 + 2, 2, names[i][1], 'd');
     }
     for (i = 0; i < 3; i++) {
       var s = GS[i], n = i === 2 ? 7 : 10, ac = (ph.mv && ph.mv[0] === i) ? 'k' : 'f';
@@ -131,11 +131,13 @@
   /* ---------- cover tabs ---------- */
   (function () {
     var cv = $('#ch0'); if (!cv) return;
-    var tabs = $$('.tabs button', cv), views = $$('.vw', cv), H1 = ['Hi, I’m Mayank. This is my answer, and how I think.', 'One gateway, one router, four lanes, one decision log.'];
+    var tabs = $$('.tabs button', cv), views = $$('.vw', cv), H1 = ['', 'Five questions, asked in this order.', 'One gateway, one router, four lanes, one decision log.'], AL = ['', 'How I think', 'The solution in one picture'];
     function view(k) {
       views.forEach(function (v) { v.classList.toggle('on', v.getAttribute('data-c') === String(k)); });
       tabs.forEach(function (b, n) { b.setAttribute('aria-selected', String(n === k)); });
-      $('#cvh').textContent = H1[k];
+      cv.classList.toggle('is-hero', k === 0);
+      if (k > 0) { $('#cvh').textContent = H1[k]; var al = $('#cval'); if (al) al.textContent = AL[k]; }
+      if (window.__wire) { setTimeout(window.__wire, 30); setTimeout(window.__wire, 500); }
     }
     tabs.forEach(function (b, n) { b.addEventListener('click', function () { view(n); }); });
   })();

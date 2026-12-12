@@ -1003,6 +1003,262 @@ body.popped .pgbar{filter:blur(12px);pointer-events:none}.pgbar{transition:filte
  .hdr{flex-wrap:wrap;gap:8px 18px;max-width:100%}
  .hdr .hand{text-align:left;max-width:100%}.hdr .hand .hm b{max-width:none}.hdr .hand .flow{display:none}
 }
+
+/* theme.css: the monochrome "floating cards" theme. Loads after styles.css and re-skins it.
+   Palette: mist grey canvas, white sheet, ink, one signal blue for AI and connectors.
+   Type: Inter, light weights, tight tracking. Shapes: soft radii, shadows for depth, no hairline boxes. */
+:root{
+  --bg:#ECECEA;--ink:#111214;--body:#34373E;--mute:#80848E;--mute2:#666A74;
+  --line:#E9E9E6;--line2:#DCDCD8;--paper:#fff;--stone:#F5F5F2;--stone2:#ECECE8;--wash:#F5F5F2;
+  --blue:#111214;--bluew:#F2F2EF;--or:#111214;--orw:#FAFAF8;--orb:#E3E3DF;--orange:#111214;--teal:#111214;--tealw:#F5F5F2;
+  --sig:#2D7FE0;--sigw:#EEF5FD;--sigb:#BBD8F7;--sigd:#1B5DB4;
+  --ai:#2D7FE0;--aiw:#F3F8FE;--aib:#BBD8F7;--aid:#1B5DB4;
+  --r1:12px;--r2:18px;--r3:28px;
+  --sh1:0 1px 2px rgba(17,18,20,.05),0 10px 28px -10px rgba(17,18,20,.12);
+  --sh2:0 2px 4px rgba(17,18,20,.05),0 26px 50px -18px rgba(17,18,20,.26);
+  --dots:radial-gradient(#D8D8D3 1px,transparent 1.3px);
+}
+html,body{background:var(--bg);color:var(--ink)}
+::selection{background:#111214;color:#fff}
+
+/* ---------- frame: a white sheet on mist, header inside it, dock below ---------- */
+@media (min-width:1024px) and (min-height:600px){
+  body::before{content:'';position:fixed;z-index:0;inset:12px 12px 76px;background:#fff;border-radius:var(--r3);box-shadow:var(--sh1)}
+  .top{top:12px;left:12px;right:12px;height:60px;padding:0 32px;background:transparent}
+  .stage{top:72px;left:12px;right:12px;bottom:76px;border-radius:0 0 var(--r3) var(--r3)}
+  .chapter.pg2{padding:4px 40px 20px}
+}
+@media (min-width:1024px) and (min-height:600px) and (max-height:760px){
+  body::before{inset:8px 8px 66px}
+  .top{top:8px;left:8px;right:8px;height:48px}
+  .stage{top:56px;left:8px;right:8px;bottom:66px}
+  .chapter.pg2{padding:2px 32px 14px}
+}
+.top::after{display:none}
+.brand{font-size:19px;letter-spacing:-.03em;font-weight:400;text-transform:none;gap:9px}
+.brand svg{opacity:.95}
+.top .r{gap:30px;font-size:14px}
+.top .link{border:0;color:var(--mute2);font-size:14px;font-weight:400;padding:4px 0}
+.top .link:hover{color:var(--ink);opacity:1}
+
+/* ---------- dock ---------- */
+.pgbar{background:transparent!important;border:0!important;height:48px;bottom:14px;padding:0 28px;gap:12px;justify-content:center;align-items:center}
+@media (min-width:1024px) and (min-height:600px){
+  .pgbar{align-items:center;gap:12px;padding:0 28px}
+  .pgbar .rail{flex:0 1 auto;height:48px;padding:4px;gap:2px;background:#fff;border-radius:999px;box-shadow:var(--sh1);align-items:center}
+  .pgbar .rail button,.pgbar .rail button.done,.pgbar .rail button.on{flex:0 0 auto;height:40px;padding:0 15px;border-radius:999px;box-shadow:none!important;color:var(--mute);gap:8px;transition:background .25s,color .25s}
+  .pgbar .rail button:hover{color:var(--ink);background:var(--stone)}
+  .pgbar .rail button.done{color:var(--mute2)}
+  .pgbar .rail button.on{background:var(--ink);color:#fff}
+  .pgbar .rail .pc{width:15px;height:15px;opacity:.85}
+  .pgbar .rail .rl em{font-weight:500;color:inherit;opacity:.7}
+  .pgbar .rail .rl b{font-weight:500}
+  .pgbar .rail button.on .rl b{font-weight:600}
+}
+.pgbar .btn{height:48px;padding:0 22px;border-radius:999px;font-size:13.5px;font-weight:500;box-shadow:var(--sh1)}
+.pgbar .btn.ghost{background:#fff;border:0;color:var(--ink)}
+.pgbar .btn.ghost:hover{background:var(--ink);color:#fff}
+.pgbar #nx{background:var(--ink);border:0;color:#fff;box-shadow:0 14px 26px -12px rgba(17,18,20,.6)}
+.pgbar #nx:hover{background:#2A2C31}
+
+/* ---------- buttons, links, chips ---------- */
+.btn{border-radius:var(--r1);font-weight:500;padding:14px 22px;box-shadow:0 14px 26px -12px rgba(17,18,20,.55);transition:transform .25s var(--ease),box-shadow .25s,background .25s,color .25s}
+.btn:hover{background:#2A2C31;border-color:#2A2C31;transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.link{border:0;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(17,18,20,.28);text-underline-offset:4px;font-weight:500}
+.link:hover{text-decoration-color:var(--ink);opacity:1}
+.pv{font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;border-radius:999px;padding:4px 10px 4px 8px;gap:6px}
+.pv-mine{background:var(--ink);color:#fff;font-weight:500}.pv-mine::before{background:#fff;border-radius:50%}
+.pv-ai{background:#fff;color:var(--mute2);box-shadow:inset 0 0 0 1px var(--line2)}.pv-ai::before{border-color:#A0A4AD;border-radius:50%}
+.pv-aif{background:var(--sigw);color:var(--sigd);font-weight:500}.pv-aif::before{background:var(--sig);border-radius:50%}
+
+/* ---------- task bar, headline ---------- */
+.tk{border-bottom:0;padding-bottom:6px}
+.tkl{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink)}
+.tkl::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.tkr{margin:0;padding:3px 10px;border-radius:999px;background:#FFF4D9;color:#946712;font-size:11.5px;font-weight:500}
+.tkq{font-weight:400;font-size:clamp(15px,1.15vw,17px);color:var(--mute2);line-height:1.45;max-width:74ch}
+.pg2 .tk .tabs,.tk .tabs{background:var(--stone);padding:4px;border-radius:999px;gap:2px;border:0;margin:0}
+.tk .tabs button,.pg2 .tk .tabs button{padding:8px 15px;border:0;border-radius:999px;margin:0;font-size:13px;font-weight:500;color:var(--mute2);transition:background .25s,color .25s,box-shadow .25s}
+.tk .tabs button:hover{color:var(--ink)}
+.tk .tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(17,18,20,.08),0 6px 14px -6px rgba(17,18,20,.18)}
+.hdl .al{font-size:12.5px;color:var(--mute);margin-bottom:6px;font-weight:500}
+.hd2 h1{font-weight:300;letter-spacing:-.04em;line-height:1.06;font-size:clamp(28px,2.7vw,42px)}
+.h1a{color:var(--ink)}.h1b{color:#A0A3AB}
+.ctxb{font-size:13px;text-decoration-color:rgba(17,18,20,.25)}
+.ctxp{border:0;border-radius:var(--r2);box-shadow:var(--sh2);padding:6px 20px}
+.ctxp dt{color:var(--ink)}
+.hdr .hand .hm b{color:var(--mute2)}
+.hdr .hand .flow{color:#C9CCD3}
+
+/* ---------- cards ---------- */
+.card{border:0!important;border-radius:var(--r2);background:#fff;box-shadow:var(--sh1)}
+.xh{padding:16px 22px;border-bottom:0;font-size:12.5px;color:var(--mute);font-weight:500}
+.xh span:first-child{color:var(--ink);font-weight:550}
+.pg2 .ex{overflow:auto}
+.pg2 .tb{background-color:#F7F7F4;background-image:var(--dots);background-size:20px 20px;box-shadow:none;border:1px solid var(--line)!important}
+.pg2 .tb .xh{background:transparent}
+.pg2 .tb .panel{padding:4px 18px 18px}
+
+/* ---------- blocks on the answer canvas ---------- */
+.pg2 .tb .blk h4{font-weight:600;letter-spacing:-.01em}
+.panel .blk[data-pv=mine]:not(.k-why):not(.lead){border-left:0;padding:0}
+.pg2 .panel .blk.lead[data-pv=mine]{background:#fff!important;border:1px solid var(--ink)!important;border-radius:var(--r1)!important;box-shadow:var(--sh2)!important;padding:22px 22px 10px!important;margin:10px 0 0!important}
+.pg2 .panel .blk.lead[data-pv=mine]>header{display:flex;align-items:center;justify-content:space-between;padding-right:0;gap:12px;margin-bottom:8px}
+.pg2 .panel .blk.lead[data-pv=mine]>header .pv{position:static;padding:4px 10px 4px 8px}
+.panel .blk[data-pv=ai]:not(details):not(.k-act):not(.k-ill),.pg2 .panel .blk[data-pv=ai]:not(details){background:#fff;border-radius:var(--r1);box-shadow:var(--sh1);padding:16px 18px 8px}
+.panel .blk.k-more,.panel .blk.k-ex,.panel .blk.k-why,.panel .blk.k-refs{background:#fff;border-left:0!important;border-radius:var(--r1);box-shadow:var(--sh1)}
+.panel .blk.k-more:hover,.panel .blk.k-ex:hover,.panel .blk.k-why:hover,.panel .blk.k-refs:hover{box-shadow:var(--sh2);background:#fff}
+.panel .blk.k-more h4,.panel .blk.k-ex h4,.panel .blk.k-why h4,.panel .blk.k-refs h4{font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--ink)}
+.panel .blk.k-act,.panel .blk.k-ill{border-radius:var(--r1)}
+.panel .blk.k-ill[data-pv=mine]{background:#fff!important}
+.panel .blk.tone-g,.panel .blk.tone-y,.panel .blk.tone-r{border-radius:var(--r1)}
+.pg2 .dbtn{border-top:0;border-radius:var(--r1);background:#fff;box-shadow:var(--sh1);padding:13px 16px;margin-top:12px;align-items:center}
+.pg2 .dbtn:hover{background:#fff;box-shadow:var(--sh2)}
+.pg2 .dbtn b{color:var(--ink)}.pg2 .dbtn i{color:var(--ink)}
+.quiet{color:var(--mute)}
+
+/* AI in the product: signal blue */
+.panel .blk[data-pv=aif]{border:1px solid var(--sigb);background:var(--aiw);border-radius:var(--r1);padding:20px 20px 12px;box-shadow:0 18px 36px -20px rgba(45,127,224,.35)}
+.panel .blk[data-pv=aif]>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-right:0;margin-bottom:8px}
+.panel .blk[data-pv=aif]>header .pv{position:static;padding:4px 10px 4px 8px}
+.panel .blk[data-pv=aif]:not(.lead){border:0;background:#fff;box-shadow:var(--sh1);padding:16px 18px 8px}
+.aitbl .ar{border-top:1px solid rgba(45,127,224,.18)}
+.aitbl .lv{color:var(--sigd)}.aitbl .lv i{border-color:var(--sig);border-radius:3px}.aitbl .lv i.on{background:var(--sig)}
+.aitbl .gb i{color:var(--sigd)}
+.aitbl .n{background:var(--sig);border-radius:6px}
+.panel .blk[data-pv=aif] .think li{border-top-color:rgba(45,127,224,.2)}
+
+/* exhibits, softened */
+.pg2 .ex .lane,.pg2 .ex .rt-people button,.pg2 .ex .rt>div,.pg2 .ex .sig>div{border-radius:10px}
+.sk-r.on{box-shadow:none;background:var(--stone);border-radius:10px}
+.sk-r:hover{background:var(--stone);border-radius:10px}
+.sk-d.lv2{border-radius:4px}.sk-d.lv1{border-radius:4px}
+.evl li{border-top-color:var(--line)}
+.dv,.dv .side,.dv .hd{border-radius:0}
+.cm,.rdr{border-radius:10px}
+.cst{border-radius:999px;background:var(--stone);border:0}
+.cert .ch0{border-bottom:1px solid var(--line)}
+
+/* drawer and glossary */
+.drp,.dr .dp,.glp{border-radius:var(--r3) 0 0 var(--r3)}
+
+/* scrollbars */
+*{scrollbar-width:thin;scrollbar-color:#D5D5D0 transparent}
+
+@media (max-width:1023px){
+  body::before{display:none}
+  .top{background:var(--bg)}
+  .pgbar{height:auto;padding:8px 14px 12px;background:linear-gradient(transparent,var(--bg) 35%)!important}
+  .pgbar .rail{display:none}
+  .pg2 .tb{border-radius:var(--r2)}
+}
+
+/* overrides of !important and late rules */
+h1,h2{font-weight:300!important;letter-spacing:-.04em!important}
+.pgbar .rail button.on .rl b,.pgbar .rail button.on .rl em{color:#fff!important}
+.pgbar .rail .rl em{color:inherit!important}
+.pgbar .rail button .rl b{color:inherit}
+
+/* =========================== COVER =========================== */
+#ch0.is-hero .hd2{display:none}
+#ch0.is-hero>.cols{grid-template-rows:auto minmax(0,1fr)}
+#ch0 .vw.hero.on{display:grid;grid-column:1/-1;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:14px;min-height:0;padding-top:6px}
+.hr-top{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:20px;min-height:0;align-items:center}
+.hr-l{padding:0 0 0 4px;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 12px;border-radius:999px;background:var(--stone);font-size:12.5px;font-weight:500;color:var(--mute2)}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 4px rgba(45,127,224,.16)}
+.hr-h{margin:20px 0 18px;font-size:clamp(34px,min(4.5vw,7.4vh),68px);line-height:1.02;font-weight:300;max-width:13ch}
+.hr-h .h1b{color:#A0A3AB}
+.hr-p{margin:0 0 24px;max-width:44ch;font-size:clamp(14px,1.12vw,16.5px);line-height:1.55;color:var(--mute2)}
+.hr-cta{display:flex;flex-wrap:wrap;gap:10px}
+.hr-cta .btn{padding:14px 20px;font-size:13.5px}
+.hr-r{position:relative;align-self:stretch;min-height:200px}
+.hr-r::before{content:'';position:absolute;inset:0;border-radius:var(--r2);background:linear-gradient(#EFEFEC 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#EFEFEC 1px,transparent 1px) 0 0/44px 44px;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 48%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 48%,#000 45%,transparent 100%)}
+#kn{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;z-index:1}
+.hr-r .nd-wire{z-index:2}
+.fl-card{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:7px;max-width:196px;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:var(--sh2);z-index:3}
+.fl-card b{font-size:12.5px;font-weight:450;line-height:1.35;color:var(--mute2)}
+.fc1{left:63%;top:7%}.fc2{left:1%;top:64%}.fc3{left:63%;top:66%}
+/* dark panel */
+.dk{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center;padding:20px 32px 18px;border-radius:var(--r3);color:#fff;background:#0C0C0E;box-shadow:var(--sh2);overflow:hidden}
+.dk::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.06) 34%,transparent 62%)}
+.dk>*{position:relative}
+.dk #lp{margin:0;font-family:var(--mono);font-size:clamp(9px,1.02vw,15px);line-height:1.55;color:#fff;letter-spacing:0;white-space:pre;overflow:hidden}
+.dk #lp .d{color:#8F939D}.dk #lp .k{color:#86BDFF}.dk #lp .o{color:#fff}.dk #lp .f{color:#454851}.dk #lp .w{color:#C5C8D0}.dk #lp .b{font-weight:700}.dk #lp .t{opacity:.5}
+.dk .cvs{margin:8px 0 0;font-size:12px;color:#8F939D}
+.dk-h{margin:0 0 8px;font-size:clamp(22px,2.2vw,34px);font-weight:300;letter-spacing:-.04em;line-height:1.08;color:#fff}
+.dk-h span{color:#8F939D}
+.dk-r p{margin:0;max-width:36ch;font-size:13.5px;line-height:1.5;color:#8F939D}
+/* how I think: nodes */
+#ch0 .vw.nodes.on{display:block;grid-column:1/-1;min-height:0}
+.nd-canvas{position:relative;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.4fr) minmax(0,.8fr);gap:0 clamp(40px,6vw,96px);align-items:center;height:100%;padding:10px 12px;border-radius:var(--r2);background:#FAFAF8 radial-gradient(#D6D6D1 1px,transparent 1.3px) 0 0/20px 20px}
+.nd-wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.nd-wire path{fill:none;stroke:#6BA7F0;stroke-width:1.5}.nd-wire path.dsh{stroke-dasharray:5 5}
+.nd-wire circle{fill:#fff;stroke:#2D7FE0;stroke-width:1.4}
+.nd{position:relative;z-index:1;display:block;width:100%;padding:15px 18px;border:0;border-radius:16px;background:#fff;box-shadow:var(--sh1);text-align:left;font:inherit;color:var(--ink)}
+.nd h3{margin:10px 0 6px;font-size:clamp(20px,1.9vw,26px);font-weight:300;letter-spacing:-.035em;line-height:1.12}
+.nd p{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute2)}
+.nd-root{border:1px solid var(--ink);box-shadow:var(--sh2);padding:20px 20px 18px}
+.nd-col{display:flex;flex-direction:column;gap:12px}
+.nq{cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s}
+.nq:hover{transform:translateX(5px);box-shadow:var(--sh2)}
+.nq:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.nq:nth-child(even){margin-left:clamp(0px,1.6vw,26px);width:calc(100% - clamp(0px,1.6vw,26px))}
+.nq small{display:inline-block;margin-bottom:7px;padding:3px 10px;border-radius:999px;background:#FFF4D9;color:#946712;font-size:11px;font-weight:500}
+.nq b{display:block;font-size:15.5px;font-weight:550;letter-spacing:-.012em;line-height:1.3}
+.nq span{display:block;margin-top:3px;font-size:12.5px;line-height:1.45;color:var(--mute2)}
+.nq.aif{background:var(--aiw);box-shadow:inset 0 0 0 1px var(--sigb),var(--sh1)}
+.nq.aif small{background:var(--sigw);color:var(--sigd);box-shadow:inset 0 0 0 1px var(--sigb)}
+.nd-ai{align-self:end;transform:rotate(-2deg);margin-bottom:4px;box-shadow:var(--sh1),10px 12px 0 -4px #fff,10px 12px 24px -8px rgba(17,18,20,.16)}
+@media (min-width:1024px) and (max-height:760px){.nq span{display:none}.nq small{margin-bottom:5px}.nd-col{gap:9px}.nd{padding:12px 16px}.hr-p{display:none}.hr-h{margin:14px 0 18px}.dk-r p{display:none}.dk{padding:14px 28px 12px}.fl-card{display:none}.fl-wire{display:none}}
+@media (min-width:1024px) and (max-height:620px){.dk-r{display:none}.dk{grid-template-columns:1fr}}
+
+/* the tk bar on the cover: tabs sit right */
+@media (max-width:1023px){
+  .hr-top{grid-template-columns:1fr}.hr-r{height:260px;order:-1}.dk{grid-template-columns:1fr}.hr-h{max-width:none}
+  #ch0 .vw.hero.on,#ch0 .vw.nodes.on{display:block}
+  .nd-canvas{display:flex;flex-direction:column;gap:14px}.nd-wire{display:none}.nq:nth-child(even){margin-left:0;width:100%}
+}
+
+/* dock labels */
+.pgbar .rail .rl{align-items:center!important}
+.pgbar .rail button{align-items:center!important}
+.pgbar .rail .rl em{font-size:10.5px!important;opacity:.6}
+.pgbar .rail button.task{border:0!important;margin:0!important;padding:0 15px!important;background:none}
+.pgbar .rail button.task.on{background:var(--ink)}
+.pgbar .rail button.task span.rl{display:flex;margin:0;font-size:inherit;font-weight:inherit;color:inherit}
+.fc1{left:67%;top:5%}.fc2{left:0;top:70%}.fc3{left:67%;top:68%}
+.fl-card{max-width:178px}
+
+/* tone blocks: soft rounded washes */
+.panel .blk.tone-g[data-pv],.panel .blk.tone-y[data-pv],.panel .blk.tone-r[data-pv]{padding:16px 20px 8px!important;border:0!important;border-radius:14px;box-shadow:none}
+.panel .blk.tone-g[data-pv]{background:#F0F7F2}.panel .blk.tone-y[data-pv]{background:#FBF6E8}.panel .blk.tone-r[data-pv]{background:#FCF1EE}
+.panel .blk.tone-g[data-pv] p,.panel .blk.tone-y[data-pv] p,.panel .blk.tone-r[data-pv] p,.panel .blk.tone-g[data-pv] li,.panel .blk.tone-y[data-pv] li,.panel .blk.tone-r[data-pv] li{color:var(--mute2)}
+/* both columns share one height */
+@media (min-width:1024px) and (min-height:600px){
+  .pg2 .ex,.pg2 .tb{align-self:stretch;max-height:100%}
+  .hd2 h1{font-size:clamp(26px,2.45vw,38px)}
+}
+@media (min-width:1024px) and (min-height:600px) and (max-height:800px){.pg2 .hd2 h1{font-size:clamp(22px,2.1vw,30px)}}
+h1,h2,.hr-h,.dk-h{text-wrap:balance}
+@media (max-width:1023px){
+  .tk .tabs,.pg2 .tk .tabs{flex-wrap:wrap;border-radius:20px;max-width:100%}
+  .tk .tabs button,.pg2 .tk .tabs button{white-space:normal;text-align:left}
+  .hd2 h1{font-size:clamp(24px,7vw,34px)}
+  .hr-h{font-size:clamp(34px,10vw,48px)}
+  .nd-root{box-shadow:var(--sh1)}
+  .nd-ai{transform:none}
+}
+@media (max-width:1023px){
+  .pg2>.cols,.cols{grid-template-columns:minmax(0,1fr)}
+  .dk-l,.hr-l,.hr-top>*,.vw,.nd-canvas>*{min-width:0}
+  .dk{padding:18px 18px 16px}
+  .dk #lp{font-size:clamp(5px,1.62vw,9px)}
+  .hr-r{height:240px}
+}
+@media (max-width:1023px){.fl-card,.hr-r .nd-wire{display:none}}
 </style>
 </head>
 <body>
@@ -1015,82 +1271,92 @@ body.popped .pgbar{filter:blur(12px);pointer-events:none}.pgbar{transition:filte
 
 <main class="stage"><div class="track" id="track">
 
-<section class="chapter pg2" id="ch0" data-i="0" aria-label="Cover">
+<section class="chapter pg2 is-hero" id="ch0" data-i="0" aria-label="Cover">
   <div class="cols">
     <div class="tk rv">
       <div class="tkl">Start here<span class="tkr">Read this first</span></div>
       <p class="tkq" id="cvq">A written assessment for the Technology Product Manager role at Prudential Health India.</p>
-      <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-c="0">How to read this</button><button role="tab" aria-selected="false" data-c="1">The solution in one picture</button></div>
+      <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-c="0">Start</button><button role="tab" aria-selected="false" data-c="1">How I think</button><button role="tab" aria-selected="false" data-c="2">The solution in one picture</button></div>
     </div>
-    <div class="hd2 rv" style="transition-delay:.08s"><div class="hdl"><span class="al">Partner signal orchestration for health insurance</span><h1 id="cvh">Hi, I’m Mayank. This is my answer, and how I think.</h1></div><div class="hdr"><button class="link" data-go="1">Read the answer</button></div></div>
-    <div class="vw on" data-c="0">
-      <div class="card ex rv" style="transition-delay:.12s">
-        <div class="xh"><span>Exhibit 0 · How this was made</span><span>Illustrative</span></div>
-        <div class="cvx">
+    <div class="hd2 rv" style="transition-delay:.08s"><div class="hdl"><span class="al" id="cval">Partner signal orchestration for health insurance</span><h1 id="cvh">Hi, I’m Mayank. This is my answer, and how I think.</h1></div><div class="hdr"><button class="link" data-go="1">Read the answer</button></div></div>
+
+    <div class="vw hero on" data-c="0">
+      <div class="hr-top rv" style="transition-delay:.1s">
+        <div class="hr-l">
+          <span class="chip"><i></i>Technology Product Manager · Prudential Health India</span>
+          <h1 class="hr-h" id="hrh">Hi, I’m Mayank. This is my answer, and how I think.</h1>
+          <p class="hr-p">Three tasks, one page of answers, and a candid note on where AI helped. Every block is tagged, so you can tell who made the call.</p>
+          <div class="hr-cta">
+            <button class="btn" data-go="1">Read the answer · 2 min <span>→</span></button>
+            <button class="btn ghost" data-go="2">The three tasks · 10 min</button>
+            <button class="btn ghost" data-go="6">Why me · 1 min</button>
+          </div>
+        </div>
+        <div class="hr-r wire-box" aria-hidden="true">
+          <svg class="nd-wire"></svg>
+          <canvas id="kn"></canvas>
+          <div class="fl-card fc1" id="fc1" data-to="fc3" data-side="b"><span class="pv pv-mine">My call</span><b>What to build, defer and risk</b></div>
+          <div class="fl-card fc2" id="fc2" data-to="fc3" data-dash="1"><span class="pv pv-ai">AI-built</span><b>Drafting, structure and polish</b></div>
+          <div class="fl-card fc3" id="fc3"><span class="pv pv-aif">AI in the product</span><b>Where the solution itself uses AI</b></div>
+        </div>
+      </div>
+      <div class="dk rv" style="transition-delay:.2s">
+        <div class="dk-l">
           <pre id="lp" aria-hidden="true"></pre>
           <p class="cvs">The loop, on a good day. Some days it takes five rounds.</p>
-          <div class="lg3">
-            <div><span class="pv pv-mine">My call</span><p>What to build, defer and risk.</p></div>
-            <div><span class="pv pv-ai">AI-built</span><p>Drafting, structure and polish.</p></div>
-            <div><span class="pv pv-aif">AI in the product</span><p>Where the solution itself uses AI.</p></div>
-          </div>
-          <div class="rdw">
-            <p class="rdh">Three ways in. The bar at the bottom is the map.</p>
-            <button class="rdr" data-go="1"><b>2 min</b><span>The answer, on one page</span><i>→</i></button>
-            <button class="rdr" data-go="2"><b>10 min</b><span>The three tasks, in the order asked</span><i>→</i></button>
-            <button class="rdr" data-go="6"><b>1 min</b><span>The person behind it, and why me</span><i>→</i></button>
-          </div>
         </div>
-      </div>
-      <div class="card tb rv" style="transition-delay:.2s">
-        <div class="xh"><span>How I think</span><span>Five questions I ask first</span></div>
-        <div class="panel on">
-          <section class="blk lead" data-pv="mine" data-ch="0"><header><div class="tt"><h4>Before any recommendation</h4></div><span class="pv pv-mine">My call</span></header>
-            <ol class="think">
-              <li><div><b>What would have to be true?</b><span>I write assumptions as sliders, not facts.</span></div><button class="link" data-go="3">Task 2</button></li>
-              <li><div><b>Who pays for this friction?</b><span>Every check is a price. Charge it only where the evidence says so.</span></div><button class="link" data-go="2">Task 1</button></li>
-              <li><div><b>What do I do on Monday?</b><span>Owners, dates and a 48-hour fix before any strategy.</span></div><button class="link" data-go="5">Playbook</button></li>
-              <li><div><b>What would change my mind?</b><span>Written triggers for what I bench, and a holdout that can prove me wrong.</span></div><button class="link" data-go="4">Task 3</button></li>
-            </ol>
-          </section>
-          <section class="blk lead" data-pv="aif" data-ch="0"><header><div class="tt"><h4>And, because you build AI first</h4></div><span class="pv pv-aif">AI in the product</span></header>
-            <ol class="think">
-              <li><div><b>Where does AI do the work, and who is accountable?</b></div><button class="link" data-go="1" data-tab="ai">AI-first tab</button></li>
-            </ol>
-          </section>
-          <section class="blk" data-pv="ai" data-ch="0"><header><div class="tt"><h4>Yes, an AI helped. It did not get a vote.</h4></div><span class="pv pv-ai">AI-built</span></header>
-            <p>It typed fast and was confidently wrong now and then. The calls are mine.</p>
-          </section>
+        <div class="dk-r">
+          <h2 class="dk-h">Yes, an AI helped. <span>It did not get a vote.</span></h2>
+          <p>It typed fast and was confidently wrong now and then. The calls are mine.</p>
         </div>
       </div>
     </div>
-    <div class="vw" data-c="1">
+
+    <div class="vw nodes" data-c="1">
+      <div class="nd-canvas rv">
+        <svg class="nd-wire" aria-hidden="true"></svg>
+        <article class="nd nd-root" id="nd0" data-to="nd1 nd2 nd3 nd4 nd5"><span class="pv pv-mine">My call</span><h3>Before any recommendation, I ask five things.</h3><p>In this order. Each one has a home in the report.</p></article>
+        <div class="nd-col">
+          <button class="nd nq" id="nd1" data-go="3"><small>Task 2</small><b>What would have to be true?</b><span>I write assumptions as sliders, not facts.</span></button>
+          <button class="nd nq" id="nd2" data-go="2"><small>Task 1</small><b>Who pays for this friction?</b><span>Every check is a price. Charge it only where the evidence says so.</span></button>
+          <button class="nd nq" id="nd3" data-go="5"><small>Playbook</small><b>What do I do on Monday?</b><span>Owners, dates and a 48-hour fix before any strategy.</span></button>
+          <button class="nd nq" id="nd4" data-go="4"><small>Task 3</small><b>What would change my mind?</b><span>Written triggers for what I bench, and a holdout that can prove me wrong.</span></button>
+          <button class="nd nq aif" id="nd5" data-go="1" data-tab="ai" data-to="nd6" data-dash="1"><small>AI-first tab</small><b>Where does AI do the work, and who is accountable?</b><span>Because you build AI first.</span></button>
+        </div>
+        <article class="nd nd-ai" id="nd6"><span class="pv pv-ai">AI-built</span><h3>Yes, an AI helped.</h3><p>It did not get a vote. The calls are mine.</p></article>
+      </div>
+    </div>
+
+    <div class="vw" data-c="2">
       <div class="card ex rv">
         <div class="xh"><span>Exhibit 0b · Solution architecture</span><span>Illustrative sketch</span></div>
-        <div class="xb" style="padding:14px 16px 12px"><svg class="arch" viewBox="0 0 640 354" width="100%" role="img" aria-label="Solution architecture. Three partners feed a partner gateway, then a router, then four lanes. Claims outcomes feed back into the thresholds.">
-  <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2447D4"/></marker></defs>
-  <g class="ah1" font-size="11" font-weight="600" fill="#5A6070"><text x="0" y="14">1  Partners</text><text x="196" y="14">2  Gateway</text><text x="346" y="14">3  Router</text><text x="494" y="14">4  Lanes</text></g>
-  <g class="fl" fill="none" stroke="#2447D4" stroke-width="1.3" marker-end="url(#ah)">
-    <path d="M150,59 H194"/><path d="M150,132 H194"/><path d="M150,205 H194"/><path d="M326,132 H344"/>
-    <path d="M456,132 C476,132 474,51 492,51"/><path d="M456,132 C476,132 474,105 492,105"/><path d="M456,132 C476,132 474,159 492,159"/><path d="M456,132 C476,132 474,213 492,213"/>
+        <div class="xb" style="padding:6px 18px 16px"><svg class="arch" viewBox="0 0 640 354" width="100%" role="img" aria-label="Solution architecture. Three partners feed a partner gateway, then a router, then four lanes. Claims outcomes feed back into the thresholds.">
+  <defs>
+    <filter id="cvsh" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#111214" flood-opacity=".10"/></filter>
+    <pattern id="cvdot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#DDDDD8"/></pattern>
+  </defs>
+  <rect width="640" height="354" rx="14" fill="url(#cvdot)" opacity=".7"/>
+  <g font-size="11" font-weight="500" fill="#80848E"><text x="4" y="16">1  Partners</text><text x="200" y="16">2  Gateway</text><text x="350" y="16">3  Router</text><text x="492" y="16">4  Lanes</text></g>
+  <g fill="none" stroke="#6BA7F0" stroke-width="1.4"><path d="M150 59 H198"/><path d="M150 132 H198"/><path d="M150 205 H198"/><path d="M326 132 H348"/><path d="M456 132 C474 132 472 51 490 51"/><path d="M456 132 C474 132 472 105 490 105"/><path d="M456 132 C474 132 472 159 490 159"/><path d="M456 132 C474 132 472 213 490 213"/></g>
+  <g fill="#fff" stroke="#2D7FE0" stroke-width="1.3"><circle cx="150" cy="59" r="3.5"/><circle cx="150" cy="132" r="3.5"/><circle cx="150" cy="205" r="3.5"/><circle cx="198" cy="59" r="3.5"/><circle cx="198" cy="132" r="3.5"/><circle cx="198" cy="205" r="3.5"/><circle cx="326" cy="132" r="3.5"/><circle cx="348" cy="132" r="3.5"/><circle cx="456" cy="132" r="3.5"/><circle cx="490" cy="51" r="3.5"/><circle cx="490" cy="105" r="3.5"/><circle cx="490" cy="159" r="3.5"/><circle cx="490" cy="213" r="3.5"/></g>
+  <g font-size="11.5" fill="#111214">
+    <rect x="0" y="30" width="150" height="58" rx="12" fill="#fff" filter="url(#cvsh)"/><text x="14" y="55" font-weight="600">Telecom and device</text><text x="14" y="72" fill="#80848E" font-size="10.5">identity and fraud</text>
+    <rect x="0" y="103" width="150" height="58" rx="12" fill="#fff" filter="url(#cvsh)"/><text x="14" y="128" font-weight="600">Bureau, alternate data</text><text x="14" y="145" fill="#80848E" font-size="10.5">risk tier</text>
+    <rect x="0.5" y="176.5" width="149" height="58" rx="12" fill="#fff" stroke="#BDBFC6" stroke-dasharray="4 3"/><text x="14" y="201" font-weight="600">ABHA records</text><text x="14" y="218" fill="#80848E" font-size="10.5">opt-in accelerator</text>
+    <rect x="198" y="30" width="128" height="204" rx="14" fill="#F7F7F4" stroke="#E3E3DF"/><text x="212" y="54" font-weight="600">Partner gateway</text>
+    <g fill="#80848E" font-size="10.5"><text x="212" y="82">Consent, per partner</text><text x="212" y="102">One adapter each</text><text x="212" y="122">2-second budget</text><text x="212" y="142">Timeout: Unscored</text><text x="212" y="162">Raw fields stay here</text><text x="212" y="214" fill="#111214" font-weight="600">One door in</text></g>
+    <rect x="348" y="92" width="108" height="80" rx="14" fill="#111214"/><text x="362" y="116" fill="#fff" font-weight="600">Router</text><g fill="#B9BCC4" font-size="10.5"><text x="362" y="134">Evidence sets</text><text x="362" y="148">the lane. Exposure</text><text x="362" y="162">moves it one step.</text></g>
+    <g><rect x="490" y="30" width="150" height="42" rx="11" fill="#fff" filter="url(#cvsh)"/><circle cx="506" cy="51" r="4.5" fill="#3F8F66"/><text x="520" y="49" font-weight="600">Green</text><text x="520" y="63" fill="#80848E" font-size="10">Issue now</text></g>
+    <g><rect x="490" y="84" width="150" height="42" rx="11" fill="#fff" filter="url(#cvsh)"/><circle cx="506" cy="105" r="4.5" fill="#7C8396"/><text x="520" y="103" font-weight="600">Unscored</text><text x="520" y="117" fill="#80848E" font-size="10">Short form, capped sum</text></g>
+    <g><rect x="490" y="138" width="150" height="42" rx="11" fill="#fff" filter="url(#cvsh)"/><circle cx="506" cy="159" r="4.5" fill="#B8812A"/><text x="520" y="157" font-weight="600">Amber</text><text x="520" y="171" fill="#80848E" font-size="10">One call, same day</text></g>
+    <g><rect x="490" y="192" width="150" height="42" rx="11" fill="#fff" filter="url(#cvsh)"/><circle cx="506" cy="213" r="4.5" fill="#C8472B"/><text x="520" y="211" font-weight="600">Red</text><text x="520" y="225" fill="#80848E" font-size="10">Targeted tests, pay held</text></g>
   </g>
-  <g font-size="11.5" fill="#14171F">
-    <rect x="0.5" y="30.5" width="149" height="58" fill="#fff" stroke="#14171F"/><text x="12" y="55" font-weight="600">Telecom and device</text><text x="12" y="72" fill="#5A6070" font-size="10.5">identity and fraud</text>
-    <rect x="0.5" y="103.5" width="149" height="58" fill="#fff" stroke="#14171F"/><text x="12" y="128" font-weight="600">Bureau, alternate data</text><text x="12" y="145" fill="#5A6070" font-size="10.5">risk tier</text>
-    <rect x="0.5" y="176.5" width="149" height="58" fill="#fff" stroke="#14171F" stroke-dasharray="4 3"/><text x="12" y="201" font-weight="600">ABHA records</text><text x="12" y="218" fill="#5A6070" font-size="10.5">opt-in accelerator</text>
-    <rect x="196.5" y="30.5" width="129" height="204" fill="#F3F2ED" stroke="#14171F"/><text x="208" y="54" font-weight="650">Partner gateway</text>
-    <g fill="#5A6070" font-size="10.5"><text x="208" y="82">Consent, per partner</text><text x="208" y="102">One adapter each</text><text x="208" y="122">2-second budget</text><text x="208" y="142">Timeout: Unscored</text><text x="208" y="162">Raw fields stay here</text><text x="208" y="214" fill="#14171F" font-weight="600">Built once, reused</text></g>
-    <rect x="346.5" y="92.5" width="109" height="80" fill="#14171F"/><text x="358" y="116" fill="#fff" font-weight="650">Router</text><g fill="#C9CEDA" font-size="10.5"><text x="358" y="134">Evidence sets</text><text x="358" y="148">the lane. Exposure</text><text x="358" y="162">moves it one step.</text></g>
-    <g><rect x="494" y="30" width="146" height="42" fill="#fff" stroke="#D9DCE3"/><rect x="494" y="30" width="4" height="42" fill="#3F8F66"/><text x="508" y="49" font-weight="650">Green</text><text x="508" y="63" fill="#5A6070" font-size="10.5">Issue now</text></g>
-    <g><rect x="494" y="84" width="146" height="42" fill="#fff" stroke="#D9DCE3"/><rect x="494" y="84" width="4" height="42" fill="#7C8396"/><text x="508" y="103" font-weight="650">Unscored</text><text x="508" y="117" fill="#5A6070" font-size="10.5">Short form, capped sum</text></g>
-    <g><rect x="494" y="138" width="146" height="42" fill="#fff" stroke="#D9DCE3"/><rect x="494" y="138" width="4" height="42" fill="#B8812A"/><text x="508" y="157" font-weight="650">Amber</text><text x="508" y="171" fill="#5A6070" font-size="10.5">One call, same day</text></g>
-    <g><rect x="494" y="192" width="146" height="42" fill="#fff" stroke="#D9DCE3"/><rect x="494" y="192" width="4" height="42" fill="#C8472B"/><text x="508" y="211" font-weight="650">Red</text><text x="508" y="225" fill="#5A6070" font-size="10.5">Targeted tests, pay held</text></g>
-  </g>
-  <g class="fl" fill="none" stroke="#2447D4" stroke-width="1.3" marker-end="url(#ah)"><path d="M567,236 V262"/><path d="M401,262 V174"/></g>
-  <rect x="0.5" y="262.5" width="639" height="50" fill="#EDF0FC" stroke="#2447D4"/>
-  <text x="12" y="282" font-size="11.5" font-weight="650" fill="#2447D4">Feedback</text><text x="82" y="282" font-size="11.5" fill="#14171F">90-day early-claim outcomes and a 5% shadow holdout move thresholds, cell by cell.</text>
-  <text x="12" y="301" font-size="10.5" fill="#5A6070">North star: clean issuance rate. Guardrails: early-claim loss ratio, step-up drop-off.</text>
-  <rect x="0.5" y="322.5" width="639" height="30" fill="#F3F2ED" stroke="#14171F"/><text x="12" y="341" font-size="11.5" font-weight="650" fill="#14171F">Decision log</text><text x="96" y="341" font-size="11" fill="#5A6070">System of record. Every consent, signal, decision and outcome is an event: replayable, audit-ready.</text>
+  <g fill="none" stroke="#6BA7F0" stroke-width="1.4" stroke-dasharray="4 3"><path d="M565 236 V262"/><path d="M402 262 V174"/></g>
+  <g fill="#fff" stroke="#2D7FE0" stroke-width="1.3"><circle cx="565" cy="236" r="3.5"/><circle cx="565" cy="262" r="3.5"/><circle cx="402" cy="262" r="3.5"/><circle cx="402" cy="174" r="3.5"/></g>
+  <rect x="0" y="262" width="640" height="50" rx="12" fill="#EEF5FD" stroke="#BBD8F7"/>
+  <text x="14" y="282" font-size="11.5" font-weight="600" fill="#1B5DB4">Feedback</text><text x="84" y="282" font-size="11.5" fill="#111214">90-day early-claim outcomes and a 5% shadow holdout move thresholds, cell by cell.</text>
+  <text x="14" y="301" font-size="10.5" fill="#80848E">North star: clean issuance rate. Guardrails: early-claim loss ratio, step-up drop-off.</text>
+  <rect x="0" y="322" width="640" height="30" rx="10" fill="#F5F5F2"/><text x="14" y="341" font-size="11.5" font-weight="600" fill="#111214">Decision log</text><text x="98" y="341" font-size="11" fill="#80848E">System of record. Every consent, signal, decision and outcome is an event: replayable, audit-ready.</text>
 </svg></div>
       </div>
       <div class="card tb rv">
@@ -2444,21 +2710,25 @@ null,
   }
 
   /* ---------- exhibits: where AI goes, drawn on the solution ---------- */
-  var INK = '#14171F', MUT = '#5A6070', AIC = '#0E6F7A', LN = '#D9DCE3';
+  var INK = '#111214', MUT = '#80848E', AIC = '#2D7FE0', LN = '#E3E3DF', WIRE = '#6BA7F0', uidN = 0;
   function wrap(w, h, label, inner) {
-    return '<div class="xb" style="padding:14px 16px 12px"><svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="img" aria-label="' + label + '" font-family="Inter, system-ui, sans-serif">' +
-      '<defs><marker id="ma" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="' + MUT + '"/></marker>' +
-      '<marker id="mt" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="' + AIC + '"/></marker></defs>' + inner + '</svg></div>';
+    var u = 'q' + (++uidN);
+    inner = inner.replace(/url\(#(ma|mt)\)/g, 'url(#cm' + u + ')')
+      .replace(/<rect (?![^>]*\brx=)/g, '<rect rx="11" ')
+      .replace(/<rect ([^>]*?)fill="#fff"((?![^>]*stroke-dasharray)[^>]*)\/>/g, '<rect $1fill="#fff"$2 filter="url(#sh' + u + ')"/>');
+    return '<div class="xb" style="padding:10px 16px 12px"><svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="img" aria-label="' + label + '" font-family="Inter, system-ui, sans-serif">' +
+      '<defs><marker id="cm' + u + '" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#fff" stroke="' + AIC + '" stroke-width="1.2"/></marker>' +
+      '<filter id="sh' + u + '" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#111214" flood-opacity=".10"/></filter></defs>' + inner + '</svg></div>';
   }
-  function bx(x, y, w, h, o) { o = o || {}; return '<rect x="' + x + '.5" y="' + y + '.5" width="' + w + '" height="' + h + '" fill="' + (o.f || '#fff') + '" stroke="' + (o.s || INK) + '"' + (o.d ? ' stroke-dasharray="4 3"' : '') + '/>'; }
+  function bx(x, y, w, h, o) { o = o || {}; return '<rect x="' + x + '.5" y="' + y + '.5" width="' + w + '" height="' + h + '" fill="' + (o.f || '#fff') + '" stroke="' + (o.s || LN) + '"' + (o.d ? ' stroke-dasharray="4 3"' : '') + '/>'; }
   function tx(x, y, t, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-size="' + (o.z || 11.5) + '" font-weight="' + (o.w || 400) + '" fill="' + (o.c || INK) + '"' + (o.a ? ' text-anchor="' + o.a + '"' : '') + '>' + t + '</text>'; }
-  function mk(x, y, n) { return '<rect x="' + (x - 9) + '" y="' + (y - 9) + '" width="18" height="18" fill="' + AIC + '"/>' + tx(x, y + 4, n, { z: 11, w: 700, c: '#fff', a: 'middle' }); }
-  function ln(d, o) { o = o || {}; return '<path d="' + d + '" fill="none" stroke="' + (o.c || MUT) + '" stroke-width="1.3"' + (o.d ? ' stroke-dasharray="4 3"' : '') + (o.nh ? '' : ' marker-end="url(#' + (o.c === AIC ? 'mt' : 'ma') + ')"') + '/>'; }
+  function mk(x, y, n) { return '<rect x="' + (x - 9) + '" y="' + (y - 9) + '" width="18" height="18" rx="6" fill="' + AIC + '"/>' + tx(x, y + 4, n, { z: 11, w: 700, c: '#fff', a: 'middle' }); }
+  function ln(d, o) { o = o || {}; return '<path d="' + d + '" fill="none" stroke="' + (o.c && o.c !== AIC ? o.c : WIRE) + '" stroke-width="1.4"' + (o.d ? ' stroke-dasharray="4 3"' : '') + (o.nh ? '' : ' marker-start="url(#ma)" marker-end="url(#ma)"') + '/>'; }
   function legend(y, items) {
     return items.map(function (t, i) { var x = i * 160; return mk(x + 9, y, i + 1) + tx(x + 24, y + 4, t, { z: 11, c: MUT }); }).join('');
   }
   function band(y, h, a, b) {
-    return '<rect x="0.5" y="' + y + '.5" width="639" height="' + h + '" fill="#EEF7F7" stroke="' + AIC + '"/>' + tx(12, y + 20, 'Gets better', { w: 650, c: AIC }) + tx(92, y + 20, a) + (b ? tx(12, y + 38, b, { z: 10.5, c: MUT }) : '');
+    return '<rect x="0.5" y="' + y + '.5" width="639" height="' + h + '" rx="12" fill="#EEF5FD" stroke="#BBD8F7"/>' + tx(14, y + 20, 'Gets better', { w: 600, c: '#1B5DB4' }) + tx(94, y + 20, a) + (b ? tx(12, y + 38, b, { z: 10.5, c: MUT }) : '');
   }
 
   /* task 1: the architecture, with the four places AI works */
@@ -2471,9 +2741,9 @@ null,
     tx(188, 80, 'Consent, per partner', { z: 10.5, c: MUT }) + tx(188, 104, 'One adapter each', { z: 10.5, c: MUT }) + tx(188, 128, '2-second budget', { z: 10.5, c: MUT }) + tx(188, 152, 'Circuit breaker', { z: 10.5, c: MUT }) + tx(188, 200, 'Built once, reused', { z: 10.5, w: 600 }) +
     mk(312, 76, 2) + mk(312, 148, 4) +
     ln('M327,122 H349') +
-    '<rect x="350" y="84" width="100" height="76" fill="' + INK + '"/>' + tx(362, 108, 'Router', { w: 650, c: '#fff' }) + tx(362, 126, 'Evidence score', { z: 10.5, c: '#C9CEDA' }) + tx(362, 142, 'sets the lane', { z: 10.5, c: '#C9CEDA' }) + mk(444, 84, 1) +
+    '<rect x="350" y="84" width="100" height="76" rx="14" fill="' + INK + '"/>' + tx(362, 108, 'Router', { w: 650, c: '#fff' }) + tx(362, 126, 'Evidence score', { z: 10.5, c: '#C9CEDA' }) + tx(362, 142, 'sets the lane', { z: 10.5, c: '#C9CEDA' }) + mk(444, 84, 1) +
     [['Green', '#3F8F66'], ['Unscored', '#7C8396'], ['Amber', '#B8812A'], ['Red', '#C8472B']].map(function (l, i) {
-      var y = 26 + i * 54; return bx(484, y, 156, 40, { s: LN }) + '<rect x="484" y="' + y + '" width="4" height="41" fill="' + l[1] + '"/>' + tx(500, y + 25, l[0], { w: 650 }) + ln('M451,122 C468,122 466,' + (y + 20) + ' 483,' + (y + 20));
+      var y = 26 + i * 54; return bx(484, y, 156, 40, { s: LN }) + '<circle cx="502" cy="' + (y + 20) + '" r="4.5" fill="' + l[1] + '"/>' + tx(515, y + 24, l[0], { w: 600 }) + ln('M451,122 C468,122 466,' + (y + 20) + ' 483,' + (y + 20));
     }).join('') + mk(630, 160, 3) +
     band(232, 46, '90-day claims, the 5% holdout and underwriter edits retrain 1 and 3.', 'A new model ships only after it beats the old one in shadow.') +
     legend(302, ['Evidence score', 'Consent wording', 'Underwriter co-pilot', 'Partner watch']));
@@ -2498,8 +2768,8 @@ null,
   var T3 = wrap(640, 318, 'Options plotted by value to AI against data readiness. The gateway and a second fraud partner sit top right and are funded. ABHA sits top left and returns once consent completion rises. The bespoke e-pharmacy sits low and is benched.',
     '<rect x="40.5" y="10.5" width="599" height="250" fill="#fff" stroke="' + LN + '"/>' +
     '<line x1="340" y1="10" x2="340" y2="260" stroke="' + LN + '"/><line x1="40" y1="135" x2="640" y2="135" stroke="' + LN + '"/>' +
-    '<rect x="341" y="11" width="298" height="123" fill="#EEF7F7"/>' +
-    tx(52, 30, 'Prepare, then return', { z: 10.5, c: '#9AA0AD' }) + tx(628, 30, 'Fund now', { z: 10.5, w: 650, c: AIC, a: 'end' }) + tx(52, 252, 'Bench', { z: 10.5, c: '#9AA0AD' }) + tx(628, 252, 'Cheap, but small', { z: 10.5, c: '#9AA0AD', a: 'end' }) +
+    '<rect x="341" y="11" width="298" height="123" fill="#EEF5FD"/>' +
+    tx(52, 30, 'Prepare, then return', { z: 10.5, c: '#9AA0AD' }) + tx(628, 30, 'Fund now', { z: 10.5, w: 650, c: '#1B5DB4', a: 'end' }) + tx(52, 252, 'Bench', { z: 10.5, c: '#9AA0AD' }) + tx(628, 252, 'Cheap, but small', { z: 10.5, c: '#9AA0AD', a: 'end' }) +
     pt(450, 66, 'A', 'Partner gateway', true, 'feature store for every model') +
     pt(380, 112, 'C', 'Second fraud partner', true, 'a challenger to test against') +
     pt(96, 82, 'B', 'ABHA records', false, 'thin consent data today') +
@@ -3091,7 +3361,7 @@ null,
       put(g, x0, 0, C[0], cl); put(g, x0 + 11, 0, C[2], cl); put(g, x0, 3, C[4], cl); put(g, x0 + 11, 3, C[5], cl);
       for (x = 1; x < 11; x++) { put(g, x0 + x, 0, C[1], cl); put(g, x0 + x, 3, C[1], cl); }
       put(g, x0, 1, C[3], cl); put(g, x0 + 11, 1, C[3], cl); put(g, x0, 2, C[3], cl); put(g, x0 + 11, 2, C[3], cl);
-      text(g, x0 + 2, 1, names[i][0], on ? cl : 'k'); text(g, x0 + 2, 2, names[i][1], 'd');
+      text(g, x0 + 2, 1, names[i][0], on ? cl : 'w'); text(g, x0 + 2, 2, names[i][1], 'd');
     }
     for (i = 0; i < 3; i++) {
       var s = GS[i], n = i === 2 ? 7 : 10, ac = (ph.mv && ph.mv[0] === i) ? 'k' : 'f';
@@ -3117,11 +3387,13 @@ null,
   /* ---------- cover tabs ---------- */
   (function () {
     var cv = $('#ch0'); if (!cv) return;
-    var tabs = $$('.tabs button', cv), views = $$('.vw', cv), H1 = ['Hi, I’m Mayank. This is my answer, and how I think.', 'One gateway, one router, four lanes, one decision log.'];
+    var tabs = $$('.tabs button', cv), views = $$('.vw', cv), H1 = ['', 'Five questions, asked in this order.', 'One gateway, one router, four lanes, one decision log.'], AL = ['', 'How I think', 'The solution in one picture'];
     function view(k) {
       views.forEach(function (v) { v.classList.toggle('on', v.getAttribute('data-c') === String(k)); });
       tabs.forEach(function (b, n) { b.setAttribute('aria-selected', String(n === k)); });
-      $('#cvh').textContent = H1[k];
+      cv.classList.toggle('is-hero', k === 0);
+      if (k > 0) { $('#cvh').textContent = H1[k]; var al = $('#cval'); if (al) al.textContent = AL[k]; }
+      if (window.__wire) { setTimeout(window.__wire, 30); setTimeout(window.__wire, 500); }
     }
     tabs.forEach(function (b, n) { b.addEventListener('click', function () { view(n); }); });
   })();
@@ -3233,6 +3505,120 @@ null,
   }
   Array.prototype.forEach.call(tabs, function (b, n) { b.addEventListener('click', function () { view(n); }); });
   ch.addEventListener('click', function (e) { var l = e.target.closest ? e.target.closest('[data-wtab]') : null; if (l) view(parseInt(l.getAttribute('data-wtab'), 10)); });
+})();
+</script>
+<script>/* theme.js: three small things for the redesign.
+   1. Two-tone headlines (dark first clause, grey remainder).
+   2. The halftone knight on the cover (canvas, quiet, reacts to the pointer).
+   3. Node-and-connector wiring for the "How I think" view. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- 1. two-tone headlines ---------- */
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function tone(h) {
+    var t = (h.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!t || h.getAttribute('data-tone') === t) return;
+    var cut = -1, re = /[,:;.—–]\s|\s[—–-]\s/g, m;
+    while ((m = re.exec(t))) { var end = m.index + (m[0].charAt(0) === ' ' ? 0 : 1); if (end >= 12 && end <= t.length - 8) { cut = end; break; } }
+    if (cut < 0 && t.length > 34) { var mid = Math.round(t.length * 0.5), sp = t.lastIndexOf(' ', mid); if (sp > 10) cut = sp; }
+    h.setAttribute('data-tone', t);
+    h.innerHTML = cut < 0 ? esc(t) : '<span class="h1a">' + esc(t.slice(0, cut)) + '</span> <span class="h1b">' + esc(t.slice(cut).trim()) + '</span>';
+  }
+  var guard = false;
+  function toneAll() { if (guard) return; guard = true; $$('.hd2 h1, .hero h1').forEach(tone); guard = false; }
+  toneAll();
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(function () { toneAll(); });
+    $$('.hd2 h1, .hero h1').forEach(function (h) { mo.observe(h, { childList: true, characterData: true, subtree: true }); });
+    var st = $('#track'); if (st) mo.observe(st, { childList: true, subtree: true });
+  }
+
+  /* ---------- 2. the halftone knight ---------- */
+  var cv = $('#kn');
+  if (cv && cv.getContext) {
+    var ctx = cv.getContext('2d'), N = 58, R = 70, cov = null, px = -1, py = -1, W = 0, Hh = 0, cell = 8, ox = 0, oy = 0, dpr = Math.min(2, window.devicePixelRatio || 1), t0 = Date.now(), raf = 0;
+    var PATH = 'M18 118 H84 V106 H76 V98 C82 80 82 58 72 40 C68 32 64 26 62 20 L66 4 L52 14 C42 14 32 22 26 32 L8 58 C4 64 8 70 15 70 C21 70 27 66 32 63 C36 61 40 63 38 68 C34 78 24 84 28 98 H24 V106 H18 Z';
+    function build() {
+      var off = document.createElement('canvas'); off.width = N; off.height = R;
+      var o = off.getContext('2d'), s = Math.min(N / 100, R / 122);
+      o.setTransform(s, 0, 0, s, (N - 100 * s) / 2, (R - 122 * s) / 2);
+      o.fillStyle = '#000'; o.fill(new Path2D(PATH));
+      o.globalCompositeOperation = 'destination-out'; o.beginPath(); o.arc(34, 31, 2.8, 0, 7); o.fill();
+      var d = o.getImageData(0, 0, N, R).data, a = new Float32Array(N * R), i, x, y;
+      for (i = 0; i < N * R; i++) a[i] = d[i * 4 + 3] / 255;
+      function blur(src) { var out = new Float32Array(N * R), r = 2, x, y, k, j, sum, cnt;
+        for (y = 0; y < R; y++) for (x = 0; x < N; x++) { sum = 0; cnt = 0; for (k = -r; k <= r; k++) for (j = -r; j <= r; j++) { var xx = x + j, yy = y + k; if (xx >= 0 && yy >= 0 && xx < N && yy < R) { sum += src[yy * N + xx]; cnt++; } } out[y * N + x] = sum / cnt; }
+        return out; }
+      var b = blur(blur(a));
+      cov = { a: a, b: b };
+    }
+    function size() {
+      var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return false;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); W = w; Hh = h;
+      cell = Math.min(w / N, h / R); ox = (w - cell * N) / 2 - w * 0.08; oy = (h - cell * R) / 2; return true;
+    }
+    function frame(now) {
+      raf = 0;
+      if (!cv.getClientRects().length) return;
+      if (cv.width !== Math.round(cv.clientWidth * dpr) || cv.height !== Math.round(cv.clientHeight * dpr)) size();
+      if (!cov) build();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, Hh);
+      var t = reduce ? 0 : (Date.now() - t0) / 1000, x, y, v, a, r, cx, cy, dx, dy, near;
+      for (y = 0; y < R; y++) for (x = 0; x < N; x++) {
+        a = cov.a[y * N + x]; v = cov.b[y * N + x];
+        cx = ox + (x + 0.5) * cell; cy = oy + (y + 0.5) * cell;
+        if (v < 0.06) { ctx.fillStyle = 'rgba(17,18,20,.07)'; ctx.beginPath(); ctx.arc(cx, cy, cell * 0.09, 0, 6.3); ctx.fill(); continue; }
+        var light = 0.62 + 0.38 * ((x / N) * 0.35 + (1 - y / R) * 0.65);
+        r = cell * 0.5 * Math.min(1, Math.pow(v, 0.8) * 1.25) * (0.55 + 0.6 * light);
+        if (!reduce) r *= 1 + 0.16 * Math.sin(t * 1.5 - (x + y) * 0.22);
+        if (px >= 0) { dx = cx - px; dy = cy - py; near = Math.exp(-(dx * dx + dy * dy) / (cell * cell * 90)); r *= 1 + 0.9 * near; }
+        ctx.fillStyle = a > 0.5 ? '#111214' : 'rgba(17,18,20,.55)';
+        ctx.beginPath(); ctx.arc(cx, cy, Math.max(0.3, r), 0, 6.3); ctx.fill();
+      }
+      if (!reduce) raf = requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+    cv.addEventListener('pointermove', function (e) { var q = cv.getBoundingClientRect(); px = e.clientX - q.left; py = e.clientY - q.top; kick(); });
+    cv.addEventListener('pointerleave', function () { px = py = -1; kick(); });
+    window.addEventListener('resize', kick);
+    document.addEventListener('visibilitychange', kick);
+    var ch0 = $('#ch0');
+    // restart when the cover becomes visible again, or when its first view is shown
+    setInterval(function () { if (!reduce && !raf && cv.getClientRects().length && !document.hidden) kick(); }, 400);
+    if (ch0) ch0.addEventListener('click', function () { setTimeout(kick, 60); });
+    window.addEventListener('hashchange', function () { setTimeout(kick, 80); });
+    kick();
+  }
+
+  /* ---------- 3. nodes and connectors ---------- */
+  function wire(box) {
+    var svg = $('.nd-wire', box); if (!svg || !box.getClientRects().length) return;
+    var bb = box.getBoundingClientRect(), out = '';
+    svg.setAttribute('viewBox', '0 0 ' + Math.round(bb.width) + ' ' + Math.round(bb.height));
+    svg.setAttribute('width', Math.round(bb.width)); svg.setAttribute('height', Math.round(bb.height));
+    $$('[data-to]', box).forEach(function (a) {
+      var ids = a.getAttribute('data-to').split(' ');
+      ids.forEach(function (id) {
+        var b = $('#' + id, box); if (!b) return;
+        var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        var dash = a.getAttribute('data-dash') === '1';
+        var side = a.getAttribute('data-side') || 'r';
+        var x1, y1, x2, y2;
+        if (side === 'b') { x1 = ra.left + ra.width / 2 - bb.left; y1 = ra.bottom - bb.top; x2 = rb.left + rb.width / 2 - bb.left; y2 = rb.top - bb.top; var my = (y1 + y2) / 2; out += '<path d="M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + my + ',' + x2 + ' ' + my + ',' + x2 + ' ' + y2 + '"' + (dash ? ' class="dsh"' : '') + '/><circle cx="' + x1 + '" cy="' + y1 + '" r="4"/><circle cx="' + x2 + '" cy="' + y2 + '" r="4"/>'; return; }
+        x1 = ra.right - bb.left; y1 = ra.top + ra.height / 2 - bb.top; x2 = rb.left - bb.left; y2 = rb.top + rb.height / 2 - bb.top;
+        var mx = (x1 + x2) / 2;
+        out += '<path d="M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ',' + mx + ' ' + y2 + ',' + x2 + ' ' + y2 + '"' + (dash ? ' class="dsh"' : '') + '/><circle cx="' + x1 + '" cy="' + y1 + '" r="4"/><circle cx="' + x2 + '" cy="' + y2 + '" r="4"/>';
+      });
+    });
+    svg.innerHTML = out;
+  }
+  function wireAll() { $$('.nd-canvas, .wire-box').forEach(wire); }
+  window.addEventListener('resize', function () { setTimeout(wireAll, 60); });
+  document.addEventListener('click', function () { setTimeout(wireAll, 80); setTimeout(wireAll, 700); });
+  setTimeout(wireAll, 300); setTimeout(wireAll, 1200);
+  window.__wire = wireAll;
 })();
 </script>
 </body>

@@ -9,7 +9,7 @@ An interactive business-report answer to the Technology Product Manager written 
 - The cover says how to read the site and how I think: a small ASCII loop of how it was made (I decide, the AI drafts, I overrule), three ways in by time (2 minutes, 10 minutes, the person), and five questions I ask before any recommendation. A second tab shows the solution in one picture.
 - Seven pages, one screen each, no page scroll on a laptop: Cover, Answer, Task 1 Design, Task 2 Diagnose, Task 3 Prioritise, Playbook, Why me. Every page reads the same way: the task as asked, then the answer, then the exhibit beside my answer. A Terms panel defines the vocabulary.
 - Move with the bar at the bottom (one line per page, with Back and Next named), the arrow keys (left and right for pages, up and down for tabs), or the number keys 0 to 6.
-- Every block is tagged `MY CALL` (judgement, defended by me), `AI-BUILT` (drafting and structure) or `AI IN THE PRODUCT` (where the solution itself uses AI). Orange, grey and teal.
+- Every block is tagged `MY CALL` (judgement, defended by me), `AI-BUILT` (drafting and structure) or `AI IN THE PRODUCT` (where the solution itself uses AI). Black chip, grey outline chip and signal blue.
 - Every task has an **AI-first** tab. It marks on the solution where AI does the work, at what level of autonomy (assists, recommends, acts), where a person stays in charge, and how each use gets better.
 - Why me has three views: skills mapped to the role by past job, 2020 against 2027, and the AWS Certified AI Business Strategist certification mapped to where it shows up in this report.
 - Exhibits are interactive. Exhibits 1, 2 and 3 use illustrative or assumed numbers and say so on the page. Only the figures from the assessment brief are taken as given.
@@ -27,7 +27,9 @@ Then open http://localhost:8000.
 ## Files
 
 - `index.html`: shell, cover, Why me, Terms.
-- `styles.css`: design system (light, flat, orange only for My call, blue for navigation, zero corner radius).
+- `styles.css`: base layout and components.
+- `theme.css`: the current look, loaded after `styles.css`. Monochrome, light-weight Inter, rounded white cards floating on a grey page, a pill dock for navigation, signal blue for connectors and AI in the product.
+- `theme.js`: two-tone headlines, the halftone knight on the cover, and the node-and-connector wiring on the How I think view.
 - `fonts/`: Inter.
 - `content.js` to `content6.js`: copy and exhibit markup. `content6.js` merges Answer and Framework and renumbers the chapters. `content7.js` adds the AI-first tab and its exhibit to the Answer and each task.
 - `skills.js`: the skills-to-role map and the certification view on Why me.
@@ -44,7 +46,7 @@ Fonts are bundled in `fonts/` (Inter only; ASCII art uses the system monospace),
 
 ## Design rules applied
 
-- **Colour has one job each.** Blue is navigation and the task as asked. Orange marks my own calls, with an outline, a wash and a solid tag. Teal marks where AI works inside the solution. Stone shading is AI-built or secondary.
+- **Colour has one job each.** Black marks my own calls: a solid chip and a lifted card with an ink outline. Signal blue marks where AI works inside the solution, and the connectors that join ideas. Grey outline marks AI-built work. Everything else is neutral.
 - **Type has one rule.** Inter for everything. Monospace appears only in ASCII art.
 - **Hierarchy follows the inverted pyramid and progressive disclosure.** The task and my call are full contrast; detail, examples, reasoning and references are shaded and lift on hover. (See Few on dashboard hierarchy, and Nielsen on progressive disclosure.)
 - **Every task tab ends in a short action plan** with an owner, a timing and a done-when. Owners and timings are proposals.

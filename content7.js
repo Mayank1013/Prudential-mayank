@@ -15,21 +15,25 @@
   }
 
   /* ---------- exhibits: where AI goes, drawn on the solution ---------- */
-  var INK = '#14171F', MUT = '#5A6070', AIC = '#0E6F7A', LN = '#D9DCE3';
+  var INK = '#111214', MUT = '#80848E', AIC = '#2D7FE0', LN = '#E3E3DF', WIRE = '#6BA7F0', uidN = 0;
   function wrap(w, h, label, inner) {
-    return '<div class="xb" style="padding:14px 16px 12px"><svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="img" aria-label="' + label + '" font-family="Inter, system-ui, sans-serif">' +
-      '<defs><marker id="ma" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="' + MUT + '"/></marker>' +
-      '<marker id="mt" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="' + AIC + '"/></marker></defs>' + inner + '</svg></div>';
+    var u = 'q' + (++uidN);
+    inner = inner.replace(/url\(#(ma|mt)\)/g, 'url(#cm' + u + ')')
+      .replace(/<rect (?![^>]*\brx=)/g, '<rect rx="11" ')
+      .replace(/<rect ([^>]*?)fill="#fff"((?![^>]*stroke-dasharray)[^>]*)\/>/g, '<rect $1fill="#fff"$2 filter="url(#sh' + u + ')"/>');
+    return '<div class="xb" style="padding:10px 16px 12px"><svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="img" aria-label="' + label + '" font-family="Inter, system-ui, sans-serif">' +
+      '<defs><marker id="cm' + u + '" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#fff" stroke="' + AIC + '" stroke-width="1.2"/></marker>' +
+      '<filter id="sh' + u + '" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#111214" flood-opacity=".10"/></filter></defs>' + inner + '</svg></div>';
   }
-  function bx(x, y, w, h, o) { o = o || {}; return '<rect x="' + x + '.5" y="' + y + '.5" width="' + w + '" height="' + h + '" fill="' + (o.f || '#fff') + '" stroke="' + (o.s || INK) + '"' + (o.d ? ' stroke-dasharray="4 3"' : '') + '/>'; }
+  function bx(x, y, w, h, o) { o = o || {}; return '<rect x="' + x + '.5" y="' + y + '.5" width="' + w + '" height="' + h + '" fill="' + (o.f || '#fff') + '" stroke="' + (o.s || LN) + '"' + (o.d ? ' stroke-dasharray="4 3"' : '') + '/>'; }
   function tx(x, y, t, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-size="' + (o.z || 11.5) + '" font-weight="' + (o.w || 400) + '" fill="' + (o.c || INK) + '"' + (o.a ? ' text-anchor="' + o.a + '"' : '') + '>' + t + '</text>'; }
-  function mk(x, y, n) { return '<rect x="' + (x - 9) + '" y="' + (y - 9) + '" width="18" height="18" fill="' + AIC + '"/>' + tx(x, y + 4, n, { z: 11, w: 700, c: '#fff', a: 'middle' }); }
-  function ln(d, o) { o = o || {}; return '<path d="' + d + '" fill="none" stroke="' + (o.c || MUT) + '" stroke-width="1.3"' + (o.d ? ' stroke-dasharray="4 3"' : '') + (o.nh ? '' : ' marker-end="url(#' + (o.c === AIC ? 'mt' : 'ma') + ')"') + '/>'; }
+  function mk(x, y, n) { return '<rect x="' + (x - 9) + '" y="' + (y - 9) + '" width="18" height="18" rx="6" fill="' + AIC + '"/>' + tx(x, y + 4, n, { z: 11, w: 700, c: '#fff', a: 'middle' }); }
+  function ln(d, o) { o = o || {}; return '<path d="' + d + '" fill="none" stroke="' + (o.c && o.c !== AIC ? o.c : WIRE) + '" stroke-width="1.4"' + (o.d ? ' stroke-dasharray="4 3"' : '') + (o.nh ? '' : ' marker-start="url(#ma)" marker-end="url(#ma)"') + '/>'; }
   function legend(y, items) {
     return items.map(function (t, i) { var x = i * 160; return mk(x + 9, y, i + 1) + tx(x + 24, y + 4, t, { z: 11, c: MUT }); }).join('');
   }
   function band(y, h, a, b) {
-    return '<rect x="0.5" y="' + y + '.5" width="639" height="' + h + '" fill="#EEF7F7" stroke="' + AIC + '"/>' + tx(12, y + 20, 'Gets better', { w: 650, c: AIC }) + tx(92, y + 20, a) + (b ? tx(12, y + 38, b, { z: 10.5, c: MUT }) : '');
+    return '<rect x="0.5" y="' + y + '.5" width="639" height="' + h + '" rx="12" fill="#EEF5FD" stroke="#BBD8F7"/>' + tx(14, y + 20, 'Gets better', { w: 600, c: '#1B5DB4' }) + tx(94, y + 20, a) + (b ? tx(12, y + 38, b, { z: 10.5, c: MUT }) : '');
   }
 
   /* task 1: the architecture, with the four places AI works */
@@ -42,9 +46,9 @@
     tx(188, 80, 'Consent, per partner', { z: 10.5, c: MUT }) + tx(188, 104, 'One adapter each', { z: 10.5, c: MUT }) + tx(188, 128, '2-second budget', { z: 10.5, c: MUT }) + tx(188, 152, 'Circuit breaker', { z: 10.5, c: MUT }) + tx(188, 200, 'Built once, reused', { z: 10.5, w: 600 }) +
     mk(312, 76, 2) + mk(312, 148, 4) +
     ln('M327,122 H349') +
-    '<rect x="350" y="84" width="100" height="76" fill="' + INK + '"/>' + tx(362, 108, 'Router', { w: 650, c: '#fff' }) + tx(362, 126, 'Evidence score', { z: 10.5, c: '#C9CEDA' }) + tx(362, 142, 'sets the lane', { z: 10.5, c: '#C9CEDA' }) + mk(444, 84, 1) +
+    '<rect x="350" y="84" width="100" height="76" rx="14" fill="' + INK + '"/>' + tx(362, 108, 'Router', { w: 650, c: '#fff' }) + tx(362, 126, 'Evidence score', { z: 10.5, c: '#C9CEDA' }) + tx(362, 142, 'sets the lane', { z: 10.5, c: '#C9CEDA' }) + mk(444, 84, 1) +
     [['Green', '#3F8F66'], ['Unscored', '#7C8396'], ['Amber', '#B8812A'], ['Red', '#C8472B']].map(function (l, i) {
-      var y = 26 + i * 54; return bx(484, y, 156, 40, { s: LN }) + '<rect x="484" y="' + y + '" width="4" height="41" fill="' + l[1] + '"/>' + tx(500, y + 25, l[0], { w: 650 }) + ln('M451,122 C468,122 466,' + (y + 20) + ' 483,' + (y + 20));
+      var y = 26 + i * 54; return bx(484, y, 156, 40, { s: LN }) + '<circle cx="502" cy="' + (y + 20) + '" r="4.5" fill="' + l[1] + '"/>' + tx(515, y + 24, l[0], { w: 600 }) + ln('M451,122 C468,122 466,' + (y + 20) + ' 483,' + (y + 20));
     }).join('') + mk(630, 160, 3) +
     band(232, 46, '90-day claims, the 5% holdout and underwriter edits retrain 1 and 3.', 'A new model ships only after it beats the old one in shadow.') +
     legend(302, ['Evidence score', 'Consent wording', 'Underwriter co-pilot', 'Partner watch']));
@@ -69,8 +73,8 @@
   var T3 = wrap(640, 318, 'Options plotted by value to AI against data readiness. The gateway and a second fraud partner sit top right and are funded. ABHA sits top left and returns once consent completion rises. The bespoke e-pharmacy sits low and is benched.',
     '<rect x="40.5" y="10.5" width="599" height="250" fill="#fff" stroke="' + LN + '"/>' +
     '<line x1="340" y1="10" x2="340" y2="260" stroke="' + LN + '"/><line x1="40" y1="135" x2="640" y2="135" stroke="' + LN + '"/>' +
-    '<rect x="341" y="11" width="298" height="123" fill="#EEF7F7"/>' +
-    tx(52, 30, 'Prepare, then return', { z: 10.5, c: '#9AA0AD' }) + tx(628, 30, 'Fund now', { z: 10.5, w: 650, c: AIC, a: 'end' }) + tx(52, 252, 'Bench', { z: 10.5, c: '#9AA0AD' }) + tx(628, 252, 'Cheap, but small', { z: 10.5, c: '#9AA0AD', a: 'end' }) +
+    '<rect x="341" y="11" width="298" height="123" fill="#EEF5FD"/>' +
+    tx(52, 30, 'Prepare, then return', { z: 10.5, c: '#9AA0AD' }) + tx(628, 30, 'Fund now', { z: 10.5, w: 650, c: '#1B5DB4', a: 'end' }) + tx(52, 252, 'Bench', { z: 10.5, c: '#9AA0AD' }) + tx(628, 252, 'Cheap, but small', { z: 10.5, c: '#9AA0AD', a: 'end' }) +
     pt(450, 66, 'A', 'Partner gateway', true, 'feature store for every model') +
     pt(380, 112, 'C', 'Second fraud partner', true, 'a challenger to test against') +
     pt(96, 82, 'B', 'ABHA records', false, 'thin consent data today') +
