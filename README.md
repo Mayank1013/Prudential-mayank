@@ -6,7 +6,7 @@ An interactive business-report answer to the Technology Product Manager written 
 
 ## How to read it
 
-- The cover says how to read the site and how I think: a minimal start (one headline, one button, a one-line ticker of who did what, and a halftone knight), with four cards flowing over the knight (signals, router, lanes, decision log), then a How I think tab with the five questions I ask before any recommendation, and a third tab with the solution in one picture.
+- The cover says how to read the site and how I think: a minimal start (one headline, one button, a one-line ticker of who did what, and a five-step chain of my reasoning (what is broken, assumed, built, costs, funded first), each card tagged with where it lives in the report), with four cards flowing over the knight (signals, router, lanes, decision log), then a How I think tab with the five questions I ask before any recommendation, and a third tab with the solution in one picture.
 - Seven pages, one screen each, no page scroll on a laptop: Cover, Answer, Task 1 Design, Task 2 Diagnose, Task 3 Prioritise, Playbook, Why me. Every page reads the same way: the task as asked, then the answer, then the exhibit beside my answer. A Terms panel defines the vocabulary.
 - Move with the bar at the bottom (one line per page, with Back and Next named), the arrow keys (left and right for pages, up and down for tabs), or the number keys 0 to 6.
 - Every block is tagged `MY CALL` (judgement, defended by me), `AI-BUILT` (drafting and structure) or `AI IN THE PRODUCT` (where the solution itself uses AI). Black chip, grey outline chip and signal blue.
@@ -30,7 +30,7 @@ Then open http://localhost:8000.
 - `styles.css`: base layout and components.
 - `theme.css`: the current look, loaded after `styles.css`. Monochrome, light-weight Inter, rounded white cards floating on a grey page, a pill dock for navigation, signal blue for connectors and AI in the product.
 - `prudential.png`: the logo as supplied by me, cropped and resized, shown beside the "Prepared for" line on the cover.
-- `theme.js`: two-tone headlines, the halftone knight on the cover, and the node-and-connector wiring on the How I think view.
+- `theme.js`: two-tone headlines, the cover's reasoning chain, and the node-and-connector wiring on the How I think view.
 - `fonts/`: Inter.
 - `content.js` to `content6.js`: copy and exhibit markup. `content6.js` merges Answer and Framework and renumbers the chapters. `content7.js` adds the AI-first tab and its exhibit to the Answer and each task.
 - `skills.js`: the skills-to-role map on Why me.
