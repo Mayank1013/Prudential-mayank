@@ -252,6 +252,16 @@ body.popped .top,body.popped .rail,body.popped .stage{filter:blur(12px);pointer-
  .fg-grid{grid-template-columns:84px repeat(4,minmax(88px,1fr));overflow-x:auto}
  .tl{grid-template-columns:1fr 1fr}.tl>div:nth-child(3){border-left:0}
 }
+
+/* task, solution, why */
+.task{border:1px solid var(--line2);padding:14px 16px 15px;margin:0 0 18px}
+.task span{display:block;font-size:11.5px;font-weight:600;color:var(--blue);margin-bottom:5px}
+.task p{margin:0;font-family:var(--serif);font-size:19px;line-height:1.4;font-weight:350;color:var(--ink)}
+.blk.k-why{background:var(--wash);padding:16px 18px 12px;margin-top:20px;border-top:0}
+.blk.k-why:first-child{padding-top:16px}
+.blk.k-why h4{font-size:17px}
+.blk.k-why li{padding:6px 0;font-size:14px}
+.tabs{gap:20px}
 </style>
 </head>
 <body>
@@ -581,6 +591,77 @@ null,
     "Don't make ABHA a Q3 gate to hit a coverage number."
   ]));
 
+
+  /* ---------- task / solution / why, on every task tab ---------- */
+  function tw(tab, label, ref, task, why) {
+    tab.label = label; tab.ref = ref; tab.task = task;
+    tab.blocks.push({ pv: 'mine', k: 'why', t: 'Why I built it this way', i: why });
+  }
+  var D = base[1].tabs, G = base[2].tabs, P3 = base[3].tabs;
+  tw(D[0], '1 · Partners', 'Section 1 · Task 1',
+    'Name three partner categories. For each, say what signal it provides and how that signal drives risk or personalisation.',
+    ['<b>One job per partner</b> keeps every signal auditable. If a partner fails or is challenged, we know exactly which decision it touched.',
+     '<b>Identity comes first</b> because it is the cheapest to verify and it gates speed. <b>Risk tier second,</b> because it prices the exposure. <b>ABHA third:</b> powerful, but at about 25% consent completion it cannot sit on the critical path.',
+     '<b>Wearables wait.</b> They help wellness discounts, not underwriting, so they add cost without moving the north star.']);
+  tw(D[1], '2 · Journey', 'Section 1 · Task 2',
+    'Describe the dynamic user journey: which applicants go straight through, and which get targeted tests.',
+    ['<b>Four lanes, not three.</b> A Green, Amber, Red scheme has no place for "we do not know". Without Unscored, thin-file buyers fall into Amber or Red, which is the failure the brief itself describes.',
+     '<b>Payment is authorised, not captured,</b> so nobody is charged for a policy that may not issue.',
+     '<b>Tests are targeted, never blanket.</b> Blanket tests are what generate calls about unnecessary tests.',
+     '<b>The decision order is short and fixed,</b> so support, underwriting and an auditor can all read why an applicant landed where they did.']);
+  tw(D[2], '3 · Risks', 'Section 1 · Task 3',
+    'Name three risks, covering DPDP and IRDAI consent, thin-file Tier-2/3 users, and partner API timeouts, and say how each is handled.',
+    ['<b>Consent is a product path, not a gate.</b> Refusing routes to the short form, so a privacy choice never ends a purchase.',
+     '<b>I designed to the later DPDP date</b> (13 May 2027). Reworking consent after launch costs more than building it once.',
+     '<b>Timeout behaviour is decided in advance,</b> so nobody improvises at checkout. Unscored is the neutral fallback: neither an approval nor a rejection.']);
+  tw(D[3], '4 · Metrics', 'Section 1 · Task 4',
+    'Choose one North Star metric and two guardrail metrics.',
+    ['<b>One north star,</b> because a team with three goals optimises the easiest one. Clean issuance rate rises only when conversion and quality rise together.',
+     '<b>Guardrails come as a pair,</b> each closing one way to cheat: friction cannot be bought with fraud, and fraud cannot be bought back with friction. This is Grove\'s paired-indicator rule.',
+     '<b>The 90-day window</b> matches the early-claim data the brief provides, so the metric can actually be measured.']);
+  tw(D[4], "Do and don't", 'Added by me',
+    'Not asked for. Added so a reviewer can see what I would do and what I would refuse to do.',
+    ['<b>A design is judged as much by what it refuses as by what it builds.</b> The refusals are the rules I would defend in an argument.']);
+
+  tw(G[0], '1 · Diagnose', 'Section 2 · Task 1',
+    'Give a step-by-step diagnostic plan, with the specific cuts you would make, to find what is behind the drop.',
+    ['<b>Rule out artefacts first.</b> The cheapest explanation for a two-week movement is logging or traffic mix, not the engine.',
+     '<b>Split by lane,</b> because conversion lost equals share moved times drop-off, and each term has a different fix.',
+     '<b>Without claims, precision comes from proxies:</b> tele-underwriting outcomes, test results, manual review. 100 cases per cell shows a pattern. It does not prove a rate, and I say so.',
+     '<b>The sliders are assumptions on purpose.</b> They show what would have to be true, rather than pretending to data we do not have.']);
+  tw(G[1], '2a · Recover in 48h', 'Section 2 · Task 2, part one',
+    'Give a 24 to 48 hour mitigation plan.',
+    ['<b>The smallest reversible change first:</b> one segment, one daily check. A full rollback hands the fraud back. No change keeps punishing genuine buyers.',
+     '<b>The shadow holdout</b> is the only way to know later whether the relaxed cells were right, because the 100% rollout left no control.',
+     '<b>Support gets a script and reason codes now,</b> because the 45% rise in calls is a customer problem today, whatever the diagnosis later says.']);
+  tw(G[2], '2b · 90-day loop', 'Section 2 · Task 2, part two',
+    'Describe a feedback loop that uses 90-day early-claim data.',
+    ['<b>Joining claims to the lane each applicant received</b> is the only ground truth. Everything before it is a proxy.',
+     '<b>Cell-by-cell thresholds, with a challenger,</b> so one change cannot hide inside an average.',
+     '<b>A monthly vendor review</b> makes false positives the vendor\'s problem as well as ours.']);
+  tw(G[3], "Do and don't", 'Added by me',
+    'Not asked for. Added to show the calls I would make under pressure.',
+    ['<b>Pressure is when rules get bent,</b> so I wrote the refusals down in advance.']);
+
+  tw(P3[0], '1 · Selection', 'Section 3 · Task 1',
+    'Choose two of the four initiatives to fund this quarter.',
+    ['<b>C fixes a leak that exists today:</b> a 50% match rate in Tier-2/3. <b>A compounds:</b> it makes C, and every later partner, cheaper and audit-ready.',
+     '<b>B has the most upside on paper,</b> but it depends on adoption we do not control, at about 25% consent completion. That makes it a bet, not a build.',
+     '<b>D is bespoke and legal-heavy</b> for a signal the gateway could carry later.']);
+  tw(P3[1], '2 · Trade-offs', 'Section 3 · Task 2',
+    'Show the trade-off framework behind the choice.',
+    ['<b>Four criteria, with weights I can defend and the CUO can change.</b> The sliders let a reader re-weight and watch the ranking move.',
+     '<b>ABHA\'s score hangs on one number,</b> consent completion. The exhibit shows where B overtakes A (about 72% at default weights), which turns a deferral into a trigger.',
+     '<b>Effort is my estimate, not data,</b> and it is labelled that way.']);
+  tw(P3[2], '3 · CUO note', 'Section 3 · Task 3',
+    'Write a 3 to 4 sentence note to the CUO or VP Partnerships explaining the deferral and the trigger milestone.',
+    ['<b>It leads with the decision and the reason,</b> then names the trigger, then asks for one thing. A senior reader can stop after the second sentence.',
+     '<b>The trigger is measurable</b> (50% consent completion, gateway live), so the deferral reads as a plan, not a no.',
+     '<b>It ends by asking for the CUO\'s steer,</b> which brings the decision-maker into the choice. Free discussion, a clear decision, full support.']);
+  tw(P3[3], "Do and don't", 'Added by me',
+    'Not asked for. Added so the deferrals come with their reasons.',
+    ['<b>A deferral without a reason is a rejection.</b> These lines keep it a not yet.']);
+
   /* ---------- 01 The answer ---------- */
   var summary = {
     key: 'summary', num: '01', label: 'The answer',
@@ -628,6 +709,20 @@ null,
           '<b>4. Name one owner for the 90-day claims join</b> across Product, Data Science and Claims. Owner: Chief Underwriting Officer.'
         ]},
         { pv: 'ai', t: 'How I will report', i: ['One page each week: north star, both guardrails, lanes changed and lanes reverted.'] }
+      ]},
+      { label: 'Tasks, mapped', blocks: [
+        { pv: 'ai', t: 'Where each task is answered', i: [
+          '<b>Section 1, task 1, partners:</b> chapter 03 Design, tab 1.',
+          '<b>Section 1, task 2, journey:</b> chapter 03 Design, tab 2.',
+          '<b>Section 1, task 3, three risks:</b> chapter 03 Design, tab 3.',
+          '<b>Section 1, task 4, north star and guardrails:</b> chapter 03 Design, tab 4.',
+          '<b>Section 2, task 1, diagnostic plan:</b> chapter 04 Diagnose, tab 1.',
+          '<b>Section 2, task 2, 48-hour plan and 90-day loop:</b> chapter 04 Diagnose, tabs 2a and 2b.',
+          '<b>Section 3, task 1, selection:</b> chapter 05 Prioritise, tab 1.',
+          '<b>Section 3, task 2, trade-off framework:</b> chapter 05 Prioritise, tab 2.',
+          '<b>Section 3, task 3, note to the CUO:</b> chapter 05 Prioritise, tab 3.'
+        ]},
+        { pv: 'ai', t: 'How each task tab reads', i: ['The task as asked, the solution, then why I built it that way. The framework in chapter 02 and the playbook in chapter 06 sit around them.'] }
       ]},
       { label: 'Working backwards', blocks: [
         { pv: 'mine', t: 'What each customer experiences', i: [
@@ -817,16 +912,17 @@ null,
     var brief = c.brief.map(function (r, k) { return '<li><i>0' + (k + 1) + '</i><div><b>' + r[0] + '</b><span>' + r[1] + '</span></div></li>'; }).join('');
     var tabs = c.tabs.map(function (t, k) { return '<button role="tab" aria-selected="' + (k === 0) + '" data-t="' + k + '">' + t.label + '</button>'; }).join('');
     var panels = c.tabs.map(function (t, k) {
-      return '<div class="panel' + (k === 0 ? ' on' : '') + '" role="tabpanel" data-t="' + k + '">' + t.blocks.map(function (b) { return blk(b, idx); }).join('') +
+      return '<div class="panel' + (k === 0 ? ' on' : '') + '" role="tabpanel" data-t="' + k + '">' + (t.task ? '<div class="task"><span>The task · ' + t.ref + '</span><p>' + t.task + '</p></div>' : '') + t.blocks.map(function (b) { return blk(b, idx); }).join('') +
         (t.src ? '<div class="foot"><span>' + t.src + '</span></div>' : '') + '</div>';
     }).join('');
+    var exCard = '<div class="card rv" style="transition-delay:.12s"><div class="xh"><span>Exhibit ' + c.exhibit.n + ' · ' + c.exhibit.title + '</span><span>' + c.exhibit.tag + '</span></div>' + c.exhibit.html + '</div>';
+    var tabsCard = '<div class="card rv" style="transition-delay:.2s"><div class="tabs" role="tablist">' + tabs + '</div>' + panels + '</div>';
     s.innerHTML = '<div class="cols"><div>' +
       '<div class="eyebrow rv">0' + idx + ' · ' + c.label + '</div>' +
       '<h1 class="rv" style="transition-delay:.08s">' + c.head + '</h1>' +
       '<ul class="brief rv" style="transition-delay:.18s">' + brief + '</ul></div>' +
       '<div class="stack">' +
-        '<div class="card rv" style="transition-delay:.12s"><div class="xh"><span>Exhibit ' + c.exhibit.n + ' · ' + c.exhibit.title + '</span><span>' + c.exhibit.tag + '</span></div>' + c.exhibit.html + '</div>' +
-        '<div class="card rv" style="transition-delay:.24s"><div class="tabs" role="tablist">' + tabs + '</div>' + panels + '</div>' +
+        (c.tabs[0].task ? tabsCard + exCard : exCard + tabsCard) +
       '</div></div>' +
       '<div class="close rv" style="transition-delay:.3s"><p>' + ('Next: ' + NAMES[idx + 1].toLowerCase()) + '</p><button class="btn" data-go="' + (idx + 1) + '">Continue <span>→</span></button></div>';
     track.insertBefore(s, anchor);

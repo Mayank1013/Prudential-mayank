@@ -25,16 +25,17 @@
     var brief = c.brief.map(function (r, k) { return '<li><i>0' + (k + 1) + '</i><div><b>' + r[0] + '</b><span>' + r[1] + '</span></div></li>'; }).join('');
     var tabs = c.tabs.map(function (t, k) { return '<button role="tab" aria-selected="' + (k === 0) + '" data-t="' + k + '">' + t.label + '</button>'; }).join('');
     var panels = c.tabs.map(function (t, k) {
-      return '<div class="panel' + (k === 0 ? ' on' : '') + '" role="tabpanel" data-t="' + k + '">' + t.blocks.map(function (b) { return blk(b, idx); }).join('') +
+      return '<div class="panel' + (k === 0 ? ' on' : '') + '" role="tabpanel" data-t="' + k + '">' + (t.task ? '<div class="task"><span>The task · ' + t.ref + '</span><p>' + t.task + '</p></div>' : '') + t.blocks.map(function (b) { return blk(b, idx); }).join('') +
         (t.src ? '<div class="foot"><span>' + t.src + '</span></div>' : '') + '</div>';
     }).join('');
+    var exCard = '<div class="card rv" style="transition-delay:.12s"><div class="xh"><span>Exhibit ' + c.exhibit.n + ' · ' + c.exhibit.title + '</span><span>' + c.exhibit.tag + '</span></div>' + c.exhibit.html + '</div>';
+    var tabsCard = '<div class="card rv" style="transition-delay:.2s"><div class="tabs" role="tablist">' + tabs + '</div>' + panels + '</div>';
     s.innerHTML = '<div class="cols"><div>' +
       '<div class="eyebrow rv">0' + idx + ' · ' + c.label + '</div>' +
       '<h1 class="rv" style="transition-delay:.08s">' + c.head + '</h1>' +
       '<ul class="brief rv" style="transition-delay:.18s">' + brief + '</ul></div>' +
       '<div class="stack">' +
-        '<div class="card rv" style="transition-delay:.12s"><div class="xh"><span>Exhibit ' + c.exhibit.n + ' · ' + c.exhibit.title + '</span><span>' + c.exhibit.tag + '</span></div>' + c.exhibit.html + '</div>' +
-        '<div class="card rv" style="transition-delay:.24s"><div class="tabs" role="tablist">' + tabs + '</div>' + panels + '</div>' +
+        (c.tabs[0].task ? tabsCard + exCard : exCard + tabsCard) +
       '</div></div>' +
       '<div class="close rv" style="transition-delay:.3s"><p>' + ('Next: ' + NAMES[idx + 1].toLowerCase()) + '</p><button class="btn" data-go="' + (idx + 1) + '">Continue <span>→</span></button></div>';
     track.insertBefore(s, anchor);
