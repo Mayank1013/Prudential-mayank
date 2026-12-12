@@ -36,3 +36,11 @@ Fonts are bundled in `fonts/` (Newsreader for headlines, Inter for everything el
 
 - DPDP Rules 2025 notified 13 Nov 2025; core obligations apply from 13 May 2027.
 - IRDAI Master Circular on health insurance, 29 May 2024: moratorium cut from 8 to 5 years, PED waiting period from 4 to 3 years.
+
+## Design rules applied
+
+- **Colour has one job each.** Blue is navigation and the task as asked. Teal marks my own calls. Stone shading is AI-built or secondary. The red dot only ever means "go here next".
+- **Type has one rule.** Newsreader for display headings and my own voice; Inter for everything else.
+- **Hierarchy follows the inverted pyramid and progressive disclosure.** The task and my call are full contrast; detail, examples, reasoning and references are shaded and lift on hover. (See Few on dashboard hierarchy, and Nielsen on progressive disclosure.)
+- **A red dot leads the reader** through the rail, the tabs and a Next button, so the storyline needs no instructions.
+- **Every task tab ends in a short action plan** with an owner, a timing and a done-when. Owners and timings are proposals.

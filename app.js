@@ -15,6 +15,7 @@
     var h = '<section class="blk' + (b.k ? ' k-' + b.k : '') + '" data-pv="' + b.pv + '" data-ch="' + ch + '"><header><h4>' + b.t + '</h4><span class="pv pv-' + b.pv + '">' + TAG[b.pv] + '</span></header>';
     if (b.letter) h += '<div class="letter">' + b.letter + '</div>';
     else if (b.refs) h += '<ol class="refs">' + b.refs.map(function (r, n) { return '<li><i>' + (n + 1) + '</i><div><a href="' + r.url + '" target="_blank" rel="noopener noreferrer">' + r.title + '</a><small>' + r.src + '</small><span>' + r.note + '</span></div></li>'; }).join('') + '</ol>';
+    else if (b.act) h += (b.note ? '<p class="actnote">' + b.note + '</p>' : '') + '<ol class="act">' + b.act.map(function (x, n) { return '<li><i>' + (n + 1) + '</i><div><b>' + x.s + '</b><span>' + x.h + '</span><small><em>Done when</em>' + x.d + '</small></div><p><span class="ch">' + x.o + '</span><span class="ch w">' + x.w + '</span></p></li>'; }).join('') + '</ol>';
     else { if (b.html) h += '<figure class="ill">' + b.html + '</figure>'; h += '<ul>' + (b.i || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
     return h + '</section>';
   }
@@ -41,9 +42,16 @@
       '</div></div>' +
       '<div class="close rv" style="transition-delay:.3s"><p>' + ('Next: ' + NAMES[idx + 1].toLowerCase()) + '</p><button class="btn" data-go="' + (idx + 1) + '">Continue <span>→</span></button></div>';
     track.insertBefore(s, anchor);
+    var seen = { 0: true };
+    function mark() {
+      var bs = $$('.tabs button', s), nx = -1, q;
+      for (q = 0; q < bs.length; q++) { if (!seen[q]) { nx = q; break; } }
+      bs.forEach(function (x, q2) { x.classList.toggle('nx', q2 === nx); });
+    }
+    mark();
     $$('.tabs button', s).forEach(function (b) {
       b.addEventListener('click', function () {
-        var k = b.getAttribute('data-t');
+        var k = b.getAttribute('data-t'); seen[k] = true; mark();
         $$('.tabs button', s).forEach(function (x) { x.setAttribute('aria-selected', x === b); });
         $$('.panel', s).forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-t') === k); });
       });
@@ -70,6 +78,14 @@
     b.addEventListener('click', function () { go(i); }); rail.appendChild(b);
   });
 
+  var pill = document.createElement('button');
+  pill.className = 'nextpill'; pill.id = 'nextPill'; document.body.appendChild(pill);
+  function setPill(i) {
+    if (i < 1 || i >= LAST) { pill.classList.remove('on'); return; }
+    pill.setAttribute('data-go', i + 1); pill.setAttribute('aria-label', 'Next: ' + NAMES[i + 1]);
+    pill.innerHTML = '<i></i><span>Next</span><b>' + NAMES[i + 1] + '</b><em>\u2192</em>'; pill.classList.add('on');
+  }
+
   /* ---------- navigation ---------- */
   function go(i, noHash) {
     i = Math.max(0, Math.min(LAST, i));
@@ -79,7 +95,8 @@
     if (wide()) track.style.transform = 'translateX(-' + (i * 100) + '%)';
     else chs[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     chs.forEach(function (c, k) { if (wide() && k !== i) c.setAttribute('inert', ''); else c.removeAttribute('inert'); });
-    $$('.rail button').forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    $$('.rail button').forEach(function (b, k) { b.classList.toggle('on', k === i); b.classList.toggle('nx', k === i + 1 && i < LAST); });
+    setPill(i);
     $('#pos').textContent = '0' + i + ' / 0' + LAST;
     document.querySelector('.top').style.setProperty('--p', ((i + 1) / N * 100) + '%');
     chs.forEach(function (c, k) {
@@ -162,7 +179,7 @@
   /* ---------- Exhibit 1: dot terrain ---------- */
   (function () {
     var N = 56, M = 19, dx = 10, dy = 10, ns = 'http://www.w3.org/2000/svg', svg = $('#tSvg');
-    var shade = document.createElementNS(ns, 'rect'); shade.setAttribute('y', '0'); shade.setAttribute('height', '200'); shade.setAttribute('fill', '#F1F3FA'); svg.appendChild(shade);
+    var shade = document.createElementNS(ns, 'rect'); shade.setAttribute('y', '0'); shade.setAttribute('height', '200'); shade.setAttribute('fill', '#F3F2ED'); svg.appendChild(shade);
     var line = document.createElementNS(ns, 'line'); line.setAttribute('y1', '0'); line.setAttribute('y2', '200'); line.setAttribute('stroke', '#14171F'); line.setAttribute('stroke-dasharray', '3 3'); svg.appendChild(line);
     var dots = [], totG = 0, totF = 0;
     for (var i = 0; i < N; i++) {
