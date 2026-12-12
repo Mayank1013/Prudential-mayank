@@ -157,25 +157,6 @@ input[type=range]:focus-visible,button:focus-visible{outline:2px solid var(--blu
 .proof span.t{font-size:14px;line-height:1.55;color:var(--mute);display:block}
 .close{margin:44px auto 0;max-width:1360px;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .close p{margin:0;font-family:var(--serif);font-size:22px;font-weight:300;letter-spacing:-.01em;color:var(--mute)}
-/* note on method */
-.pop{position:fixed;inset:0;z-index:50;background:rgba(250,250,248,.94);display:none;align-items:center;justify-content:center;padding:24px;overflow:auto}
-.pop.on{display:flex;animation:fade .5s var(--ease)}
-.pp{position:relative;width:100%;max-width:720px;background:var(--paper);border:1px solid var(--line);padding:36px 40px 30px;margin:auto}
-.pp .top2{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:22px}
-.pp h2{margin:0 0 14px;font-family:var(--serif);font-weight:350;letter-spacing:-.02em;line-height:1.08;font-size:clamp(30px,3.6vw,44px)}
-.pp h2 em{font-style:italic;color:var(--blue)}
-.pp .lead{font-size:15px;line-height:1.6;color:var(--mute);margin:0 0 22px;max-width:560px}
-.who{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
-.who[hidden]{display:none}
-.who p{margin:0;font-size:14px;line-height:1.55;color:var(--body)}.who p b{font-weight:600;color:var(--ink)}
-.adds{display:none}
-.pmap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:6px 0 4px}
-.pmap div{font-size:11px;color:var(--mute)}.pb{display:flex;height:4px;background:var(--grey);margin-bottom:6px}.pb i{display:block;height:100%}
-.pb .m{background:var(--blue)}.pb .a{background:#B5BAC5}.pb .o{background:var(--orange)}
-.pp .fine{margin:22px 0 0}
-.sig2{font-family:var(--serif);font-style:italic;font-weight:350;font-size:21px;line-height:1.4;margin:24px 0 24px}
-.pop .acts{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.pop .acts .link{color:var(--mute);border-color:var(--line2)}
 /* reveal */
 .rv{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .chapter.in .rv{opacity:1;transform:none}
@@ -199,13 +180,85 @@ input[type=range]:focus-visible,button:focus-visible{outline:2px solid var(--blu
 }
 
 @media (max-height:760px){.pop{align-items:flex-start;padding:14px}.pp{padding:22px 32px 20px}.pp .top2{margin-bottom:12px}.pp .lead{margin-bottom:12px}.who{padding:9px 0}.pp .fine{margin-top:12px}.sig2{margin:12px 0 14px;font-size:19px}}
+
+/* note on method */
+body.popped .top,body.popped .rail,body.popped .stage{filter:blur(12px);pointer-events:none;transition:filter .6s var(--ease)}
+.top,.rail,.stage{transition:filter .5s var(--ease)}
+.pop{position:fixed;inset:0;z-index:50;background:rgba(250,250,248,.45);display:none;align-items:center;justify-content:center;padding:24px;overflow:auto}
+.pop.on{display:flex;animation:pfade .5s ease}
+@keyframes pfade{from{opacity:0}to{opacity:1}}
+.pp{position:relative;width:100%;max-width:760px;background:var(--paper);border:1px solid var(--line2);margin:auto;box-shadow:0 30px 80px -30px rgba(20,23,31,.35);animation:rise .8s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.pbody{padding:26px 40px 28px}
+.mq{background:var(--ink);color:#fff;overflow:hidden;height:36px;display:flex;align-items:center}
+.mq-in{display:flex;width:max-content;animation:mq 26s linear infinite}
+.mq-g{display:flex;align-items:center;flex:none}
+.mq-g span{font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;padding:0 18px}
+.mq-g i{display:block;width:7px;height:7px;background:var(--orange);flex:none;animation:blink 1.4s steps(2) infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes blink{50%{opacity:.25}}
+.pp .top2{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:16px}
+.pp h2{margin:0 0 12px;font-family:var(--serif);font-weight:350;letter-spacing:-.02em;line-height:1.06;font-size:clamp(30px,3.6vw,44px)}
+.pp h2 em{font-style:italic;color:var(--blue)}
+.pp .lead{font-size:15px;line-height:1.55;color:var(--mute);margin:0 0 18px;max-width:580px}
+.pgrp{border-top:1px solid var(--line);padding:12px 0 6px}
+.plabel{font-size:11.5px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.who{display:grid;grid-template-columns:100px 1fr;gap:10px 16px;align-items:baseline;padding:6px 0}
+.who[hidden]{display:none}
+.who p{margin:0;font-size:14px;line-height:1.5;color:var(--body)}.who p b{font-weight:600;color:var(--ink)}
+.adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:2px 0 6px}
+.adds div{font-size:13px;line-height:1.5;color:var(--mute)}.adds b{display:block;font-family:var(--serif);font-size:19px;font-weight:400;color:var(--ink);margin-bottom:2px}
+.pmap{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:4px 0 4px}
+.pmap div{font-size:10.5px;color:var(--mute);line-height:1.3}.pb{display:flex;height:4px;background:var(--grey);margin-bottom:6px}.pb i{display:block;height:100%}
+.pb .m{background:var(--blue)}.pb .a{background:#B5BAC5}.pb .o{background:var(--orange)}
+.sig2{font-family:var(--serif);font-style:italic;font-weight:350;font-size:20px;line-height:1.4;margin:10px 0 18px;border-top:1px solid var(--line);padding-top:14px}
+.pop .acts{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.pop .acts .link{color:var(--mute);border-color:var(--line2)}
+.pop.on .pgrp,.pop.on .sig2,.pop.on .acts,.pop.on .lead{animation:rise .7s var(--ease) both}
+.pop.on .lead{animation-delay:.15s}.pop.on .pgrp:nth-of-type(1){animation-delay:.25s}.pop.on .pgrp:nth-of-type(2){animation-delay:.33s}.pop.on .pgrp:nth-of-type(3){animation-delay:.41s}.pop.on .sig2{animation-delay:.5s}.pop.on .acts{animation-delay:.58s}
+@media (max-height:780px){.pbody{padding:18px 32px 20px}.pp .lead{margin-bottom:10px}.pp h2{font-size:clamp(28px,3.2vw,38px)}.sig2{margin:6px 0 12px;font-size:18px}.pop{align-items:flex-start;padding:14px}}
+@media (max-width:1023px){.pbody{padding:22px 22px 24px}.who{grid-template-columns:1fr}.adds{grid-template-columns:1fr;gap:8px}.pmap{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.mq-in{animation:none}.mq-g+.mq-g{display:none}.mq-g i{animation:none}.pp,.pop.on .pgrp,.pop.on .sig2,.pop.on .acts,.pop.on .lead{animation:none}}
+
+/* answer, grid, timeline, do and don't */
+.ans-r{display:grid;grid-template-columns:40px minmax(0,1.25fr) minmax(0,1fr);gap:22px;padding:22px 22px;border-top:1px solid var(--line);align-items:start}
+.ans-r:first-child{border-top:0}
+.ans-r>i{font-family:var(--serif);font-style:normal;font-size:34px;font-weight:300;line-height:1}
+.ans-r b{display:block;font-size:12px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.ans-r p{margin:0;font-family:var(--serif);font-size:23px;line-height:1.28;font-weight:350;letter-spacing:-.01em}
+.ans-r small{display:block;font-size:13px;line-height:1.55;color:var(--mute);padding-top:20px}
+.ans-foot{padding:18px 22px;border-top:1px solid var(--line);background:var(--wash);font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.4}
+.fg{padding:22px 22px 16px}
+.fg-grid{display:grid;grid-template-columns:104px repeat(4,minmax(0,1fr));gap:8px;align-items:stretch}
+.fg-h{font-size:12.5px;font-weight:600;padding:0 0 4px}.fg-h small,.fg-rl small{display:block;font-weight:400;color:var(--mute);font-size:11px;line-height:1.35;margin-top:2px}
+.fg-rl{font-size:12.5px;font-weight:600;align-self:center}
+.fg-cell{text-align:left;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--line2);padding:14px 12px;min-height:84px;transition:background .25s,transform .35s var(--ease),outline-color .2s;outline:1px solid transparent}
+.fg-cell b{display:block;font-size:14.5px;font-weight:600;margin-bottom:4px}.fg-cell span{font-size:12.5px;color:var(--mute);line-height:1.35;display:block}
+.fg-cell[data-l=green]{border-left-color:#2E8B5B}.fg-cell[data-l=unscored]{border-left-color:#9BA1AE}.fg-cell[data-l=amber]{border-left-color:#D69A1B}.fg-cell[data-l=red]{border-left-color:#C8472B}
+.fg-cell:hover{background:var(--wash)}.fg-cell.on{background:var(--wash);outline-color:var(--ink);transform:translateY(-3px)}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tl>div{padding:20px 20px 22px;border-left:1px solid var(--line);opacity:0;transform:translateY(12px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.tl>div:first-child{border-left:0}
+.chapter.in .tl>div{opacity:1;transform:none}
+.chapter.in .tl>div:nth-child(2){transition-delay:.12s}.chapter.in .tl>div:nth-child(3){transition-delay:.24s}.chapter.in .tl>div:nth-child(4){transition-delay:.36s}
+.tl h5{margin:0;font-family:var(--serif);font-size:22px;font-weight:400;letter-spacing:-.01em}
+.tl small{display:block;font-size:12px;color:var(--blue);font-weight:600;margin:3px 0 14px}
+.tl ul{list-style:none;margin:0;padding:0}.tl li{font-size:13.5px;line-height:1.45;padding:8px 0;border-top:1px solid var(--line);color:var(--body)}
+.blk.k-do li,.blk.k-dont li{padding-left:20px}
+.blk.k-do li::before,.blk.k-dont li::before{display:block;position:absolute;left:0;top:5px;font-weight:600;font-size:15px;line-height:1.55}
+.blk.k-do li::before{content:'+';color:#1F7A4D}.blk.k-dont li::before{content:'\2212';color:#B3361A}
+@media (max-width:1023px){
+ .ans-r{grid-template-columns:30px 1fr;gap:14px}.ans-r small{grid-column:2;padding-top:0}
+ .fg-grid{grid-template-columns:84px repeat(4,minmax(88px,1fr));overflow-x:auto}
+ .tl{grid-template-columns:1fr 1fr}.tl>div:nth-child(3){border-left:0}
+}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="brand"><svg width="18" height="20" viewBox="0 0 28 28" aria-hidden="true"><polygon points="7,25 8,20 12,15 10,12 5,13 4,10 11,4 13,2 14,5 19,7 22,13 21,25" fill="#151B2B"/></svg>MAYANK</div>
-  <div class="r"><span id="pos">00 / 04</span><button class="link" id="openNote">Note on method</button></div>
+  <div class="r"><span id="pos">00 / 07</span><button class="link" id="openNote">Note on method</button></div>
 </header>
 
 <nav class="rail" id="rail" aria-label="Chapters"></nav>
@@ -251,20 +304,20 @@ input[type=range]:focus-visible,button:focus-visible{outline:2px solid var(--blu
   </div>
 </section>
 
-<section class="chapter" id="ch4" data-i="4" aria-label="Why me">
+<section class="chapter" id="ch7" data-i="7" aria-label="Why me">
   <div class="cols">
     <div>
-      <div class="eyebrow rv">04 · Why me</div>
+      <div class="eyebrow rv">07 · Why me</div>
       <h1 class="rv" style="transition-delay:.08s">In 2020, a PM was paid for output. In 2027, for judgement.</h1>
-      <p class="fill" id="fillText" data-pv="mine" data-ch="4"><span class="pv pv-mine">My call</span>Specs, analysis and decks are now cheap. What stays scarce is deciding what not to build, the taste to tell good from plausible, and the trust to carry people through a hard trade-off in person.</p>
+      <p class="fill" id="fillText" data-pv="mine" data-ch="7"><span class="pv pv-mine">My call</span>Specs, analysis and decks are now cheap. What stays scarce is deciding what not to build, the taste to tell good from plausible, and the trust to carry people through a hard trade-off in person.</p>
       <ul class="proof rv" style="transition-delay:.2s">
-        <li data-pv="mine" data-ch="4"><i>01</i><div><b>Regulated by default <span class="pv pv-mine">My call</span></b><span class="t">Mapped DPDP-readiness workflows across every department of a life insurer. Consent turned out to be an operations problem before it was a legal one.</span></div></li>
-        <li data-pv="mine" data-ch="4"><i>02</i><div><b>AI that people use <span class="pv pv-mine">My call</span></b><span class="t">Run a portfolio of AI products for customer service and complaint resolution. The hard part is adoption and trust, not the model.</span></div></li>
-        <li data-pv="mine" data-ch="4"><i>03</i><div><b>Support-to-product <span class="pv pv-mine">My call</span></b><span class="t">Started in support engineering, so I design backward from the failure mode and the person who has to explain it on the phone.</span></div></li>
+        <li data-pv="mine" data-ch="7"><i>01</i><div><b>Regulated by default <span class="pv pv-mine">My call</span></b><span class="t">Mapped DPDP-readiness workflows across every department of a life insurer. Consent turned out to be an operations problem before it was a legal one.</span></div></li>
+        <li data-pv="mine" data-ch="7"><i>02</i><div><b>AI that people use <span class="pv pv-mine">My call</span></b><span class="t">Run a portfolio of AI products for customer service and complaint resolution. The hard part is adoption and trust, not the model.</span></div></li>
+        <li data-pv="mine" data-ch="7"><i>03</i><div><b>Support-to-product <span class="pv pv-mine">My call</span></b><span class="t">Started in support engineering, so I design backward from the failure mode and the person who has to explain it on the phone.</span></div></li>
       </ul>
     </div>
     <div class="card rv" style="transition-delay:.15s">
-      <div class="xh"><span>Exhibit 5 · What is scarce</span><span>Drag the divider</span></div>
+      <div class="xh"><span>Exhibit 8 · What is scarce</span><span>Drag the divider</span></div>
       <div class="dv" id="dv" style="--x:50%">
         <div class="side a"><h5>2020 · What set a PM apart</h5><ul><li>Writing the spec</li><li>Grooming the backlog</li><li>Building the analysis</li><li>Making the deck</li><li>Hitting the sprint</li></ul></div>
         <div class="side b"><h5>2027 · What sets a PM apart</h5><ul><li>Choosing what not to build</li><li>Judging AI output</li><li>Taste</li><li>Trust in the room</li><li>Owning regulated trade-offs</li></ul></div>
@@ -280,17 +333,25 @@ input[type=range]:focus-visible,button:focus-visible{outline:2px solid var(--blu
 
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT">
   <div class="pp">
-    <div class="top2"><span>Before you read · 20 seconds</span><span>Esc to close</span></div>
-    <h2 id="popT">I built this with AI. Here is exactly where it <em>stops</em> and I start.</h2>
-    <p class="lead">A tidy PDF that hid the machine would have been easy to send, and quietly dishonest. So every block on this page is tagged: who made it, and who answers for it.</p>
-    <div class="who"><span class="pv pv-mine">My call</span><p><b>The judgement.</b> What to build, what to defer, what risk to accept. I'll defend each one in the room.</p></div>
-    <div class="who"><span class="pv pv-ai">AI-built</span><p><b>The legwork.</b> Drafting, structure, tables and polish. Fast, tireless, and checked by me.</p></div>
-    <div class="who" id="ovRow" hidden><span class="pv pv-ov">Overruled</span><p><b>The proof.</b> Where the AI suggested one thing and I chose another.</p></div>
-    <div class="adds"><div><b>REACH</b>Every sub-question answered and none skimmed.</div><div><b>RIGOUR</b>Regulatory facts sourced, and sections checked against each other.</div><div><b>CRAFT</b>Built to be read in minutes, not scrolled through.</div></div>
-    <div class="fine" style="margin-top:14px">Who wrote what, by chapter · counted from the tags on the page</div>
-    <div class="pmap" id="pmap"></div>
-    <div class="sig2">Anyone can generate answers. The thinking behind them is what I'm asking you to judge. — Mayank</div>
-    <div class="acts"><button class="btn" id="popGo">Read the answers <span>→</span></button><button class="link" id="popSkip">Skip the intro</button></div>
+    <div class="mq" aria-hidden="true"><div class="mq-in"><div class="mq-g"><span>Read this first</span><i></i><span>I used AI</span><i></i><span>Here is where it stops and I start</span><i></i><span>Read this first</span><i></i><span>I used AI</span><i></i><span>Here is where it stops and I start</span><i></i></div><div class="mq-g"><span>Read this first</span><i></i><span>I used AI</span><i></i><span>Here is where it stops and I start</span><i></i><span>Read this first</span><i></i><span>I used AI</span><i></i><span>Here is where it stops and I start</span><i></i></div></div></div>
+    <div class="pbody">
+      <div class="top2"><span>Before you read · 20 seconds</span><span>Esc to close</span></div>
+      <h2 id="popT">I built this with AI. Here is exactly where it <em>stops</em> and I start.</h2>
+      <p class="lead">A tidy PDF that hid the machine would have been easy to send, and quietly dishonest. So every block on this page is tagged: who made it, and who answers for it.</p>
+      <div class="pgrp"><div class="plabel">How to read this page</div>
+        <div class="who"><span class="pv pv-mine">My call</span><p><b>The judgement.</b> What to build, what to defer, what risk to accept. I'll defend each one in the room.</p></div>
+        <div class="who"><span class="pv pv-ai">AI-built</span><p><b>The legwork.</b> Drafting, structure, tables and polish. Fast, tireless, and checked by me.</p></div>
+        <div class="who" id="ovRow" hidden><span class="pv pv-ov">Overruled</span><p><b>The proof.</b> Where the AI suggested one thing and I chose another.</p></div>
+      </div>
+      <div class="pgrp"><div class="plabel">What the AI made better</div>
+        <div class="adds"><div><b>Reach</b>Every sub-question answered, none skimmed.</div><div><b>Rigour</b>Regulatory facts sourced, sections checked against each other.</div><div><b>Craft</b>Live exhibits instead of paragraphs of description.</div></div>
+      </div>
+      <div class="pgrp"><div class="plabel">Who wrote what, by chapter · counted from the tags on this page</div>
+        <div class="pmap" id="pmap"></div>
+      </div>
+      <div class="sig2">Anyone can generate answers. The thinking behind them is what I'm asking you to judge. — Mayank</div>
+      <div class="acts"><button class="btn" id="popGo">Read the answers <span>→</span></button><button class="link" id="popSkip">Skip the intro</button></div>
+    </div>
   </div>
 </div>
 
@@ -476,10 +537,266 @@ null,
 ];
 </script>
 <script>(function () {
+  var base = window.CH; // [null, design, diagnose, prioritise]
+
+  /* ---------- patch the three working chapters ---------- */
+  base[1].exhibit.n = 4; base[2].exhibit.n = 5; base[3].exhibit.n = 6;
+  function dd(doItems, dontItems) {
+    return { label: "Do and don't", blocks: [
+      { pv: 'mine', k: 'do', t: 'Do', i: doItems },
+      { pv: 'mine', k: 'dont', t: "Don't", i: dontItems }
+    ]};
+  }
+  base[1].tabs.push(dd([
+    'Start from the customer promise and work backwards to the signals.',
+    'Gate speed on verified identity. Use risk as a lane, never as a verdict.',
+    'Log consent per partner, with time and version, from day one.',
+    'Set a two-second budget and a defined fallback before the first partner is live.'
+  ], [
+    "Don't ask the form to do a partner's job. Every question a signal can answer is friction we invented.",
+    "Don't make ABHA a gate. It accelerates, it never blocks.",
+    "Don't let a timeout stall checkout, and don't let it approve silently either.",
+    "Don't decline on a single partner signal. Step up first."
+  ]));
+  base[2].tabs.push(dd([
+    'Split the 9 points by lane and by cell before touching a threshold.',
+    'Use proxies now: tele-underwriting outcomes, test results, 100-case manual reviews.',
+    'Relax the segment that punishes unknowns. Keep the engine.',
+    'Keep a 5% shadow holdout so there is something to compare against.'
+  ], [
+    "Don't roll back to zero. That hands the fraud back.",
+    "Don't read the 28% as proof of accuracy, or the 9 points as the cost of doing business.",
+    "Don't wait 90 days to act on a leak you can see today.",
+    "Don't relax a cell without a daily revert condition."
+  ]));
+  base[3].tabs.push(dd([
+    "Build C on A's gateway, so the second vendor is the first user of the foundation.",
+    'Write the trigger for every deferral, in a form someone else can check.',
+    'Tell the CUO in four sentences what is deferred, why, and what brings it back.',
+    'Revisit the weights with the CUO. They are my judgement, and I expect to be challenged.'
+  ], [
+    "Don't fund the two with the most upside on paper. Fund the two that compound.",
+    "Don't treat a deferral as a no. It is a not yet, with a trigger.",
+    "Don't start the bespoke pharmacy build before the gateway exists.",
+    "Don't make ABHA a Q3 gate to hit a coverage number."
+  ]));
+
+  /* ---------- 01 The answer ---------- */
+  var summary = {
+    key: 'summary', num: '01', label: 'The answer',
+    head: 'Make friction a price paid against <em>evidence</em>, not a tax paid by everyone.',
+    brief: [
+      ['Situation', 'We are adding partner signals to health-insurance underwriting. Today a 25-question form drives buyers away and still misses fraud.'],
+      ['Complication', 'The first rollout flagged 28% more applications and cut conversion by 9 points, with no control group and no claims data to say which flags were right.'],
+      ['Recommendation', 'Route each applicant by evidence and exposure, diagnose the drop before changing the engine, and fund the two builds that compound.'],
+      ['Ask', 'Four decisions, listed under Decisions needed.']
+    ],
+    exhibit: {
+      n: 2, title: 'The answer on one page', tag: 'Summary',
+      html:
+        '<div class="ans">' +
+        '<div class="ans-r"><i>1</i><div><b>Design</b><p>Three partners, four lanes, one two-second budget.</p></div><small>Measured by one north star, clean issuance rate, and two guardrails.</small></div>' +
+        '<div class="ans-r"><i>2</i><div><b>Diagnose</b><p>Split the 9 points by lane before touching the engine. Relax only the cells that punish unknowns.</p></div><small>Judged against a 5% shadow holdout, then 90-day claims.</small></div>' +
+        '<div class="ans-r"><i>3</i><div><b>Prioritise</b><p>Fund the second fraud partner on a new gateway. Bench ABHA and the pharmacy build.</p></div><small>ABHA returns at 50% consent completion with the gateway live.</small></div>' +
+        '<div class="ans-foot">The promise to the customer: if we can verify you, you buy in minutes. If we cannot, we ask only what we need.</div>' +
+        '</div>'
+    },
+    tabs: [
+      { label: 'Summary', blocks: [
+        { pv: 'mine', t: 'Design: route by evidence', i: [
+          '<b>Three partners, one job each.</b> Telecom and device for identity, bureau and alternate data for risk tier, ABHA as an opt-in accelerator.',
+          '<b>Four lanes.</b> Green issues instantly. Unscored takes a short form with a capped sum insured. Amber gets one call. Red gets targeted tests, with payment authorised and not captured.',
+          '<b>A two-second budget</b> with a timeout that falls to Unscored, so checkout never stalls.',
+          '<b>One north star and two guardrails,</b> so neither conversion nor loss is bought at the other\'s expense.'
+        ]},
+        { pv: 'mine', t: 'Diagnose: find who the 9% is', i: [
+          'The 28% is not a win and the 9 points are not a cost of doing business until the split by lane says so.',
+          'Relax only individual plans, under 35, low sum insured, no match. Keep Red for floaters, high sum insured and flagged identities.',
+          'Tie every lane to 90-day early-claim outcomes, and move thresholds cell by cell.'
+        ]},
+        { pv: 'mine', t: 'Prioritise: fund two, bench two', i: [
+          '<b>Fund C and A.</b> A second fraud partner fixes the live leak in Tier-2/3, where today\'s match rate is 50%. The gateway makes every later partner cheap and consent audit-ready.',
+          '<b>Bench B.</b> ABHA returns when a pilot shows 50% consent completion with the gateway live.',
+          '<b>Bench D.</b> The pharmacy build waits for the gateway and a second bespoke request.'
+        ]}
+      ]},
+      { label: 'Decisions needed', blocks: [
+        { pv: 'mine', t: 'Four decisions', i: [
+          '<b>1. Relax the step-up rules for one segment</b> (individual, under 35, low sum insured, no match). Owner: Chief Underwriting Officer. Reversible within a day.',
+          '<b>2. Fund the gateway and a second fraud partner,</b> and bench ABHA and the pharmacy build. Owner: VP Partnerships.',
+          '<b>3. Review the per-partner consent design</b> with Compliance and the data protection officer before build. Owner: Compliance.',
+          '<b>4. Name one owner for the 90-day claims join</b> across Product, Data Science and Claims. Owner: Chief Underwriting Officer.'
+        ]},
+        { pv: 'ai', t: 'How I will report', i: ['One page each week: north star, both guardrails, lanes changed and lanes reverted.'] }
+      ]},
+      { label: 'Working backwards', blocks: [
+        { pv: 'mine', t: 'What each customer experiences', i: [
+          '<b>Priya, 26, Pune.</b> Verified in two seconds. Policy issued in minutes. No tests, no call.',
+          '<b>Ramesh, 31, Nagpur.</b> A new phone number is not treated as a warning. He answers six questions and is covered, with a post-issue check inside the free-look window.',
+          '<b>Anita, 44, Mumbai.</b> One short call the same day, with a plain reason. Nothing is charged until it clears.',
+          '<b>An applicant whose device appears on four applications.</b> Asked for the specific proof that resolves the flag, never blanket tests.'
+        ]},
+        { pv: 'ai', t: 'The announcement, in one line', i: ['Today we stopped asking everyone 25 questions. If we can verify you, you buy in minutes. If we cannot, we ask only what we need.'] }
+      ]}
+    ]
+  };
+
+  /* ---------- 02 Framework ---------- */
+  var fgData = {
+    'low-clean': 'Verified, and a small exposure. Issue now. Any question here is pure friction.',
+    'low-unknown': 'We know nothing, not that something is wrong. Short form, capped sum insured, post-issue check. A wrong call costs a small policy, not a customer.',
+    'low-risky': 'Medium risk on a small policy. One tele-underwriting call settles it the same day.',
+    'low-flagged': 'A flagged identity or high risk is the only place tests begin. Targeted tests, with payment authorised and not captured.',
+    'high-clean': 'Verified evidence earns speed at any size. Exposure raises friction only when the evidence is not clean.',
+    'high-unknown': 'A cap does not bind on a large policy, so we spend one call. A wrong yes is expensive. A call is cheap.',
+    'high-risky': 'Medium risk on a large exposure moves up one lane, to targeted tests.',
+    'high-flagged': 'Red stays Red. A large exposure with a flagged signal is the case the whole engine exists for.'
+  };
+  function cell(row, col, lane, name, desc) {
+    var id = row + '-' + col;
+    return '<button class="fg-cell" data-l="' + lane + '" data-id="' + id + '" data-n="' + fgData[id].replace(/"/g, '&quot;') + '"><b>' + name + '</b><span>' + desc + '</span></button>';
+  }
+  var framework = {
+    key: 'framework', num: '02', label: 'Framework',
+    head: 'Friction is a <em>price</em>. Charge it against evidence and exposure.',
+    brief: [
+      ['The question', 'How much friction does each applicant deserve, and who decides?'],
+      ['The model', 'Evidence sets the starting lane. Exposure moves it up one step when the evidence is not clean.'],
+      ['The test', 'Could we explain this rule to the customer on the phone and to the regulator in writing?'],
+      ['The trade', 'Fraud caught and genuine customers lost, always read together.']
+    ],
+    exhibit: {
+      n: 3, title: 'The friction grid', tag: 'Click a cell',
+      html:
+        '<div class="fg"><div class="fg-grid">' +
+        '<div></div>' +
+        '<div class="fg-h">Clean<small>All signals pass</small></div>' +
+        '<div class="fg-h">Unknown<small>No match or timeout</small></div>' +
+        '<div class="fg-h">Risky<small>Medium risk</small></div>' +
+        '<div class="fg-h">Flagged<small>Identity flag or high risk</small></div>' +
+        '<div class="fg-rl">Low exposure<small>Individual, low sum insured</small></div>' +
+        cell('low', 'clean', 'green', 'Green', 'Issue now') +
+        cell('low', 'unknown', 'unscored', 'Unscored', 'Short form, cap') +
+        cell('low', 'risky', 'amber', 'Amber', 'One call') +
+        cell('low', 'flagged', 'red', 'Red', 'Targeted tests') +
+        '<div class="fg-rl">High exposure<small>Floater or high sum insured</small></div>' +
+        cell('high', 'clean', 'green', 'Green', 'Issue now') +
+        cell('high', 'unknown', 'amber', 'Amber', 'One call') +
+        cell('high', 'risky', 'red', 'Red', 'Targeted tests') +
+        cell('high', 'flagged', 'red', 'Red', 'Targeted tests') +
+        '</div></div>' +
+        '<div class="rt-note" id="fgN"></div>'
+    },
+    tabs: [
+      { label: 'Tenets', blocks: [
+        { pv: 'mine', t: 'Six tenets', i: [
+          '<b>1. Friction is a price the customer pays.</b> Charge it only against evidence. It applies to every question and every test.',
+          '<b>2. Unknown is not guilty.</b> A thin file is missing data, not bad data. It applies to Tier-2/3 buyers and new phone numbers.',
+          '<b>3. Know which doors swing both ways.</b> A step-up is reversible and a decline is not. Reversible calls move fast. Irreversible ones need more evidence.',
+          '<b>4. Run on inputs, judge on outputs.</b> Lane mix and match rate move this week. The claims verdict arrives in 90 days. Steer on the first and confirm with the second.',
+          '<b>5. Consent is a feature.</b> A buyer who understands what is shared and why completes more often, and the audit trail writes itself.',
+          '<b>6. Build the foundation before the feature.</b> The gateway makes every later partner cheaper, so it comes before bespoke work.'
+        ]}
+      ]},
+      { label: 'Models I borrow', blocks: [
+        { pv: 'mine', t: 'Where each idea shows up', i: [
+          '<b>Grove, paired indicators.</b> Every metric has a counter-metric. It becomes the north star plus two guardrails.',
+          '<b>Grove, the limiting step.</b> Fix the one stage that throttles output. It becomes the funnel split behind the 9 points.',
+          '<b>One-way and two-way doors.</b> Reversible decisions are made fast, by one owner. It sets how we relax cells and how we decline.',
+          '<b>Working backwards.</b> Start from the customer promise, then build the engine that keeps it. See the answer chapter.',
+          '<b>Sutherland, inspect and adapt.</b> Short loops with a fixed review. They become the 48-hour and 90-day loops.',
+          '<b>Drucker, planned abandonment.</b> Decide what to stop. It becomes the deferral of B and D, each with a trigger.',
+          '<b>Doerr, objectives and key results.</b> One objective, measurable results. It becomes the north star and the roadmap.'
+        ]}
+      ]},
+      { label: 'Decision rules', blocks: [
+        { pv: 'mine', t: 'How a call gets made', i: [
+          '<b>Lane = the evidence lane,</b> plus one step for high exposure when the evidence is not clean.',
+          '<b>Step up before declining.</b> No decline rests on a single partner signal.',
+          '<b>Red is for a flag, never for a gap.</b> Missing data sends an applicant to Unscored or Amber, never to tests.',
+          '<b>Every relaxed cell has a revert condition,</b> checked daily for the first two weeks.',
+          '<b>Every build has a trigger.</b> A build that misses its trigger two quarters running is dropped.'
+        ]}
+      ]}
+    ]
+  };
+
+  /* ---------- 06 Playbook ---------- */
+  var playbook = {
+    key: 'playbook', num: '06', label: 'Playbook',
+    head: 'What to do first, and what <em>not</em> to do.',
+    brief: [
+      ['Principle', 'Reversible moves go first and fast. Irreversible ones wait for evidence.'],
+      ['Sequence', 'Stop the bleed, learn what happened, then build.'],
+      ['Owners', 'One owning function per action. Product coordinates.'],
+      ['Review', 'One weekly page: north star, two guardrails, lanes changed.']
+    ],
+    exhibit: {
+      n: 7, title: 'The sequence', tag: 'Do, in order',
+      html:
+        '<div class="tl">' +
+        '<div><h5>First 48 hours</h5><small>Stop the bleed</small><ul><li>Add the Unscored lane</li><li>Relax one segment</li><li>Start the 5% holdout</li></ul></div>' +
+        '<div><h5>Weeks 1 to 2</h5><small>Learn</small><ul><li>Split the 9 points by lane</li><li>Review 100 cases per cell</li><li>Fix no-match defaults</li></ul></div>' +
+        '<div><h5>Days 30 to 90</h5><small>Prove</small><ul><li>Join claims to lanes</li><li>Tune cell by cell</li><li>Send false positives to the vendor</li></ul></div>' +
+        '<div><h5>This quarter</h5><small>Build</small><ul><li>Gateway, with C first</li><li>Consent logs audit-ready</li><li>Revisit B and D triggers</li></ul></div>' +
+        '</div>'
+    },
+    tabs: [
+      { label: 'Do', blocks: [
+        { pv: 'mine', t: 'Stop the bleed: 48 hours', i: [
+          '<b>Add the Unscored lane.</b> No match stops defaulting to Amber or Red. Owner: Product with Underwriting.',
+          '<b>Relax one segment</b> (individual, under 35, low sum insured, no match). Keep Red for floaters, high sum insured and flagged identities. Owner: Underwriting.',
+          '<b>Authorise, then capture.</b> Replace blanket tests with targeted ones. Owner: Product and Payments.',
+          '<b>Open same-day tele-underwriting slots,</b> and give support a script and plain-language reason codes. Owner: Operations.',
+          '<b>Start a 5% shadow holdout.</b> Score logged, not acted on. Owner: Data Science.'
+        ]},
+        { pv: 'mine', t: 'Learn: the first two weeks', i: [
+          'Rule out logging, traffic-mix and campaign effects before reading anything into the drop.',
+          'Split the 9 points by lane and by cell. Review 100 cases per cell by hand.',
+          'Fix partner configuration wherever no match is still treated as a negative.',
+          'Revert any relaxed cell whose tele-underwriting or test outcomes worsen.'
+        ]},
+        { pv: 'mine', t: 'Prove and build: 90 days to the quarter', i: [
+          'Join 90-day early-claim outcomes to the lane each applicant received.',
+          'Move thresholds cell by cell, with a challenger against the current setting.',
+          'Build the gateway and onboard the second fraud partner as its first user.',
+          'Bring consent logs to audit-ready ahead of the DPDP core obligations in May 2027.'
+        ]}
+      ]},
+      { label: "Don't", blocks: [
+        { pv: 'mine', k: 'dont', t: 'Eight things we will not do', i: [
+          "<b>Don't treat no match as risky.</b> A thin file is missing data, and Tier-2/3 is where it is missing most. Today's match rate there is 50%.",
+          "<b>Don't roll back to zero.</b> That hands the fraud back. Relax the cells that punish unknowns and keep the engine.",
+          "<b>Don't celebrate the 28% or accept the 9 points.</b> Neither is proven until the split by lane says so.",
+          "<b>Don't wait for 90-day claims before acting.</b> Use tele-underwriting outcomes, test results and manual review now, then confirm with claims.",
+          "<b>Don't make ABHA a blocking step.</b> With about 25% consent completion, a gate repeats the conversion loss.",
+          "<b>Don't bundle consent across partners.</b> Consent is per partner and specific to a purpose, or the audit trail fails.",
+          "<b>Don't roll out to 100% again.</b> Ramp in cohorts, with a control group.",
+          "<b>Don't start the bespoke pharmacy build.</b> It adds no signal the gateway cannot carry later."
+        ]}
+      ]},
+      { label: 'Mechanisms', blocks: [
+        { pv: 'mine', t: 'How it stays honest', i: [
+          '<b>Weekly business review.</b> North star, early-claim loss ratio, step-up drop-off, match rate, lanes changed. One page.',
+          '<b>Monthly threshold review</b> by cell, with the challenger result.',
+          '<b>Quarterly abandonment review.</b> Each deferred build against its trigger. Two misses and it is dropped.',
+          '<b>Disagree, then commit.</b> Underwriting and Product can argue a threshold in the room. Once it is set, both run it for the review period.'
+        ]},
+        { pv: 'ai', t: 'What I will not claim', i: ['No figure here comes from the insurer\'s own data. The exhibits that use numbers say, on the page, that they are illustrative or assumed.'] }
+      ]}
+    ]
+  };
+
+  window.CH = [null, summary, framework, base[1], base[2], base[3], playbook];
+})();
+</script>
+<script>(function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var KEYS = ['cover', 'design', 'diagnose', 'prioritise', 'why-me'];
+  var KEYS = ['cover', 'summary', 'framework', 'design', 'diagnose', 'prioritise', 'playbook', 'why-me'];
+  var NAMES = ['Cover', 'Answer', 'Framework', 'Design', 'Diagnose', 'Prioritise', 'Playbook', 'Why me'];
+  var N = KEYS.length, LAST = N - 1;
   var TAG = { mine: 'My call', ai: 'AI-built', ov: 'Overruled' };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   var track = $('#track'), cur = -1, counted = false, filled = false;
@@ -487,12 +804,12 @@ null,
 
   /* ---------- render chapters 1-3 ---------- */
   function blk(b, ch) {
-    var h = '<section class="blk" data-pv="' + b.pv + '" data-ch="' + ch + '"><header><h4>' + b.t + '</h4><span class="pv pv-' + b.pv + '">' + TAG[b.pv] + '</span></header>';
+    var h = '<section class="blk' + (b.k ? ' k-' + b.k : '') + '" data-pv="' + b.pv + '" data-ch="' + ch + '"><header><h4>' + b.t + '</h4><span class="pv pv-' + b.pv + '">' + TAG[b.pv] + '</span></header>';
     if (b.letter) h += '<div class="letter">' + b.letter + '</div>';
     else h += '<ul>' + b.i.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
     return h + '</section>';
   }
-  var anchor = $('#ch4');
+  var anchor = $('#ch7');
   window.CH.forEach(function (c, idx) {
     if (!c) return;
     var s = document.createElement('section');
@@ -504,14 +821,14 @@ null,
         (t.src ? '<div class="foot"><span>' + t.src + '</span></div>' : '') + '</div>';
     }).join('');
     s.innerHTML = '<div class="cols"><div>' +
-      '<div class="eyebrow rv">' + c.num + ' · ' + c.label + '</div>' +
+      '<div class="eyebrow rv">0' + idx + ' · ' + c.label + '</div>' +
       '<h1 class="rv" style="transition-delay:.08s">' + c.head + '</h1>' +
       '<ul class="brief rv" style="transition-delay:.18s">' + brief + '</ul></div>' +
       '<div class="stack">' +
         '<div class="card rv" style="transition-delay:.12s"><div class="xh"><span>Exhibit ' + c.exhibit.n + ' · ' + c.exhibit.title + '</span><span>' + c.exhibit.tag + '</span></div>' + c.exhibit.html + '</div>' +
         '<div class="card rv" style="transition-delay:.24s"><div class="tabs" role="tablist">' + tabs + '</div>' + panels + '</div>' +
       '</div></div>' +
-      '<div class="close rv" style="transition-delay:.3s"><p>' + (idx < 3 ? 'Next: ' + window.CH[idx + 1].label.toLowerCase() : 'Next: why me') + '</p><button class="btn" data-go="' + (idx + 1) + '">Continue <span>→</span></button></div>';
+      '<div class="close rv" style="transition-delay:.3s"><p>' + ('Next: ' + NAMES[idx + 1].toLowerCase()) + '</p><button class="btn" data-go="' + (idx + 1) + '">Continue <span>→</span></button></div>';
     track.insertBefore(s, anchor);
     $$('.tabs button', s).forEach(function (b) {
       b.addEventListener('click', function () {
@@ -524,7 +841,8 @@ null,
 
   /* ---------- rail ---------- */
   var rail = $('#rail');
-  ['00', '01', '02', '03', '04'].forEach(function (n, i) {
+  KEYS.forEach(function (k, i) {
+    var n = '0' + i;
     var b = document.createElement('button');
     b.setAttribute('aria-label', 'Go to ' + KEYS[i]);
     b.innerHTML = n + '<i></i>'; b.addEventListener('click', function () { go(i); }); rail.appendChild(b);
@@ -532,7 +850,7 @@ null,
 
   /* ---------- navigation ---------- */
   function go(i, noHash) {
-    i = Math.max(0, Math.min(4, i));
+    i = Math.max(0, Math.min(LAST, i));
     if (i === cur) return;
     var cur0 = cur; cur = i;
     var chs = $$('.chapter');
@@ -540,8 +858,8 @@ null,
     else chs[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     chs.forEach(function (c, k) { if (wide() && k !== i) c.setAttribute('inert', ''); else c.removeAttribute('inert'); });
     $$('.rail button').forEach(function (b, k) { b.classList.toggle('on', k === i); });
-    $('#pos').textContent = '0' + i + ' / 04';
-    document.querySelector('.top').style.setProperty('--p', ((i + 1) / 5 * 100) + '%');
+    $('#pos').textContent = '0' + i + ' / 0' + LAST;
+    document.querySelector('.top').style.setProperty('--p', ((i + 1) / N * 100) + '%');
     chs.forEach(function (c, k) {
       if (!wide()) { c.classList.add('in'); return; }
       if (k === i) { c.scrollTop = 0; setTimeout(function () { c.classList.add('in'); }, cur0 === -1 ? 120 : 380); }
@@ -561,7 +879,7 @@ null,
     if (tag === 'input' && e.target.type !== 'checkbox') return;
     if (e.key === 'ArrowRight') go(cur + 1);
     if (e.key === 'ArrowLeft') go(cur - 1);
-    if (/^[0-4]$/.test(e.key)) go(parseInt(e.key, 10));
+    if (/^[0-7]$/.test(e.key)) go(parseInt(e.key, 10));
   });
   window.addEventListener('hashchange', function () { var k = KEYS.indexOf(location.hash.replace('#', '')); if (k > -1) go(k, true); });
   window.addEventListener('resize', function () {
@@ -573,7 +891,7 @@ null,
 
   function enter(i) {
     if (i === 0 && !counted) { counted = true; $$('[data-count]').forEach(countUp); }
-    if (i === 4 && !filled) { filled = true; fill(); }
+    if (i === LAST && !filled) { filled = true; fill(); }
   }
   function countUp(el) {
     var to = parseFloat(el.getAttribute('data-count')), pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
@@ -600,12 +918,12 @@ null,
   var pop = $('#pop');
   function popOpen() { return pop.classList.contains('on'); }
   function openPop() {
-    computeProv(); pop.classList.add('on');
+    computeProv(); pop.classList.add('on'); document.body.classList.add('popped');
   }
-  function closePop() { pop.classList.remove('on'); try { sessionStorage.setItem('seenNote', '1'); } catch (e) {} }
+  function closePop() { pop.classList.remove('on'); document.body.classList.remove('popped'); try { sessionStorage.setItem('seenNote', '1'); } catch (e) {} }
   function computeProv() {
-    var names = ['Cover', '01', '02', '03', '04'], tot = { mine: 0, ai: 0, ov: 0 }, h = '';
-    for (var c = 0; c <= 4; c++) {
+    var names = NAMES, tot = { mine: 0, ai: 0, ov: 0 }, h = '';
+    for (var c = 0; c <= LAST; c++) {
       var m = $$('[data-ch="' + c + '"][data-pv="mine"]').length, a = $$('[data-ch="' + c + '"][data-pv="ai"]').length, o = $$('[data-ch="' + c + '"][data-pv="ov"]').length;
       tot.mine += m; tot.ai += a; tot.ov += o;
       var sum = m + a + o;
@@ -760,6 +1078,18 @@ null,
     dv.addEventListener('pointermove', function (e) { if (drag) mv(e); });
     dv.addEventListener('pointerup', function () { drag = false; });
     upd();
+  })();
+
+  /* ---------- Framework: friction grid ---------- */
+  (function () {
+    var cells = $$('.fg-cell'), note = $('#fgN');
+    if (!cells.length) return;
+    function pick(c) {
+      cells.forEach(function (x) { x.classList.toggle('on', x === c); });
+      note.textContent = c.getAttribute('data-n');
+    }
+    cells.forEach(function (c) { c.addEventListener('click', function () { pick(c); }); c.addEventListener('mouseenter', function () { pick(c); }); });
+    pick($('.fg-cell[data-id="low-unknown"]') || cells[0]);
   })();
 
   /* ---------- boot ---------- */

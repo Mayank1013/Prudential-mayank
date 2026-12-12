@@ -4,8 +4,8 @@ An interactive business-report answer to the Technology Product Manager written 
 
 ## How to read it
 
-- Five chapters, one screen each: Cover, 01 Design, 02 Diagnose, 03 Prioritise, 04 Why me.
-- Move with the left rail, the arrow keys, or the number keys 0 to 4.
+- Eight chapters, one screen each: Cover, The answer, Framework, Design, Diagnose, Prioritise, Playbook, Why me.
+- Move with the left rail, the arrow keys, or the number keys 0 to 7.
 - Every block is tagged `MY CALL` (judgement, defended by me) or `AI-BUILT` (drafting and structure). The "Note on method" panel counts the tags straight from the page, so the split cannot drift from the content.
 - Exhibits are interactive. Exhibits 1, 2 and 3 use illustrative or assumed numbers and say so on the page. Only the six figures on the cover come from the assessment brief.
 
@@ -24,7 +24,7 @@ Then open http://localhost:8000.
 - `index.html`: shell, cover, Why me, the Note on method.
 - `styles.css`: design system (light, flat, one accent, zero corner radius).
 - `fonts/`: Inter and Newsreader variable fonts.
-- `content.js`: copy and exhibit markup for chapters 01 to 03.
+- `content.js`, `content2.js`: copy and exhibit markup for chapters 01 to 06.
 - `app.js`: navigation, tabs, counters and the five exhibits.
 - `dist/report.html`: the same site inlined into one file.
 
