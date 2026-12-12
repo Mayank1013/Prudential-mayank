@@ -125,3 +125,39 @@
   setTimeout(wireAll, 300); setTimeout(wireAll, 1200);
   window.__wire = wireAll;
 })();
+
+/* Cover: a dot travels signals > router > lanes > log; the lane card cycles through the four lanes. */
+(function () {
+  'use strict';
+  var box = document.querySelector('.hr-r'), ch = document.getElementById('ch0');
+  if (!box || !ch) return;
+  var svg = box.querySelector('.sf-wire'), lanes = box.querySelectorAll('#sfl li'), cs = [].map.call(['sfb', 'sfc', 'sfd'], function (id) { return document.getElementById(id); });
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SEG = [800, 900, 800], HOLD = 2600, TOTAL = SEG[0] + SEG[1] + SEG[2] + HOLD, t0 = null, lane = 0, lastLane = -1, pulsed = [0, 0, 0];
+  function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+  function setLane(n) { if (n === lastLane) return; lastLane = n; [].forEach.call(lanes, function (li, k) { li.classList.toggle('on', k === n); }); }
+  function pulse(k) { var el = cs[k]; if (!el || pulsed[k]) return; pulsed[k] = 1; el.classList.add('pulse'); setTimeout(function () { el.classList.remove('pulse'); }, 650); }
+  function dotAt(paths, t) {
+    var dot = svg.querySelector('.sf-dot');
+    if (!dot) { dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dot.setAttribute('class', 'sf-dot'); dot.setAttribute('r', '5'); svg.appendChild(dot); }
+    var acc = 0, k = 0;
+    for (; k < 3; k++) { if (t < acc + SEG[k]) break; acc += SEG[k]; }
+    if (k > 2) { dot.setAttribute('opacity', '0'); return; }
+    var p = paths[k]; if (!p) return;
+    var u = ease((t - acc) / SEG[k]), pt = p.getPointAtLength(p.getTotalLength() * u);
+    dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); dot.setAttribute('opacity', '1');
+  }
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (document.hidden || !ch.classList.contains('in') || !ch.classList.contains('is-hero')) { t0 = null; return; }
+    var paths = svg.querySelectorAll('path'); if (paths.length < 3) return;
+    if (t0 === null) t0 = now;
+    var el = now - t0, cyc = Math.floor(el / TOTAL), t = el % TOTAL;
+    if (t < 40) pulsed = [0, 0, 0];
+    dotAt(paths, t);
+    if (t >= SEG[0]) pulse(0);
+    if (t >= SEG[0] + SEG[1]) { pulse(1); setLane((cyc) % 4); }
+    if (t >= SEG[0] + SEG[1] + SEG[2]) pulse(2);
+  }
+  if (!reduce) requestAnimationFrame(frame);
+})();

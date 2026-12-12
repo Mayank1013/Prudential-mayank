@@ -6,7 +6,7 @@ An interactive business-report answer to the Technology Product Manager written 
 
 ## How to read it
 
-- The cover says how to read the site and how I think: a minimal start (one headline, one button, a one-line ticker of who did what, and a halftone knight), then a How I think tab with the five questions I ask before any recommendation, and a third tab with the solution in one picture.
+- The cover says how to read the site and how I think: a minimal start (one headline, one button, a one-line ticker of who did what, and a halftone knight), with four cards flowing over the knight (signals, router, lanes, decision log), then a How I think tab with the five questions I ask before any recommendation, and a third tab with the solution in one picture.
 - Seven pages, one screen each, no page scroll on a laptop: Cover, Answer, Task 1 Design, Task 2 Diagnose, Task 3 Prioritise, Playbook, Why me. Every page reads the same way: the task as asked, then the answer, then the exhibit beside my answer. A Terms panel defines the vocabulary.
 - Move with the bar at the bottom (one line per page, with Back and Next named), the arrow keys (left and right for pages, up and down for tabs), or the number keys 0 to 6.
 - Every block is tagged `MY CALL` (judgement, defended by me), `AI-BUILT` (drafting and structure) or `AI IN THE PRODUCT` (where the solution itself uses AI). Black chip, grey outline chip and signal blue.
