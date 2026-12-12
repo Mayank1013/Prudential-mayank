@@ -315,7 +315,6 @@ h1,h2,.hr-h,.dk-h{text-wrap:balance}
 .pg2 .sl i,.pg2 .md-in label span,.pg2 .sc-in label span,.pg2 .md-in label,.pg2 .sc-in label,.pg2 .a1 s.n{font-size:12px!important}
 .pg2 .cert .ch0>div b,.pg2 .cert b{font-size:16px!important}
 .hr-l .for{margin:14px 0 0;font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.01em}
-.hr-l .for::before{content:'[ ';color:#B9BCC4}.hr-l .for::after{content:' ]';color:#B9BCC4}
 
 /* =========================== WHY ME · one page, in colour =========================== */
 #ch6 .sk-c{position:relative;padding-top:8px}
@@ -400,3 +399,7 @@ h1,h2,.hr-h,.dk-h{text-wrap:balance}
   #ch6 .sk-c small{display:none}
   #ch6 .sk-h{align-items:end}
 }
+
+.hr-l .for{display:flex;align-items:center;gap:14px;margin:18px 0 0;font-family:var(--font,inherit);font-size:12px;letter-spacing:0;color:var(--mute)}
+.hr-l .for img{display:block;width:auto;height:58px;flex:none}
+.hr-l .for span{max-width:30ch;line-height:1.4}

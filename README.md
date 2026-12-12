@@ -29,6 +29,7 @@ Then open http://localhost:8000.
 - `index.html`: shell, cover, Why me, Terms.
 - `styles.css`: base layout and components.
 - `theme.css`: the current look, loaded after `styles.css`. Monochrome, light-weight Inter, rounded white cards floating on a grey page, a pill dock for navigation, signal blue for connectors and AI in the product.
+- `prudential.png`: the logo as supplied by me, cropped and resized, shown beside the "Prepared for" line on the cover.
 - `theme.js`: two-tone headlines, the halftone knight on the cover, and the node-and-connector wiring on the How I think view.
 - `fonts/`: Inter.
 - `content.js` to `content6.js`: copy and exhibit markup. `content6.js` merges Answer and Framework and renumbers the chapters. `content7.js` adds the AI-first tab and its exhibit to the Answer and each task.
