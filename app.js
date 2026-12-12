@@ -124,7 +124,6 @@
   function popOpen() { return pop.classList.contains('on'); }
   function openPop() {
     computeProv(); pop.classList.add('on');
-    var b = $('#popGo'); if (b) b.focus();
   }
   function closePop() { pop.classList.remove('on'); try { sessionStorage.setItem('seenNote', '1'); } catch (e) {} }
   function computeProv() {

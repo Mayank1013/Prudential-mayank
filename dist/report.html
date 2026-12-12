@@ -197,6 +197,8 @@ input[type=range]:focus-visible,button:focus-visible{outline:2px solid var(--blu
  .panel.on,.pop.on{animation:none}
  .lane.on{transform:none}
 }
+
+@media (max-height:760px){.pop{align-items:flex-start;padding:14px}.pp{padding:22px 32px 20px}.pp .top2{margin-bottom:12px}.pp .lead{margin-bottom:12px}.who{padding:9px 0}.pp .fine{margin-top:12px}.sig2{margin:12px 0 14px;font-size:19px}}
 </style>
 </head>
 <body>
@@ -599,7 +601,6 @@ null,
   function popOpen() { return pop.classList.contains('on'); }
   function openPop() {
     computeProv(); pop.classList.add('on');
-    var b = $('#popGo'); if (b) b.focus();
   }
   function closePop() { pop.classList.remove('on'); try { sessionStorage.setItem('seenNote', '1'); } catch (e) {} }
   function computeProv() {

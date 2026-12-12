@@ -189,3 +189,5 @@ input[type=range]:focus-visible,button:focus-visible{outline:2px solid var(--blu
  .panel.on,.pop.on{animation:none}
  .lane.on{transform:none}
 }
+
+@media (max-height:760px){.pop{align-items:flex-start;padding:14px}.pp{padding:22px 32px 20px}.pp .top2{margin-bottom:12px}.pp .lead{margin-bottom:12px}.who{padding:9px 0}.pp .fine{margin-top:12px}.sig2{margin:12px 0 14px;font-size:19px}}
