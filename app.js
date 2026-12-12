@@ -130,11 +130,10 @@
     chs.forEach(function (c, k) { if (wide() && k !== i) c.setAttribute('inert', ''); else c.removeAttribute('inert'); });
     $$('.rail button').forEach(function (b, k) { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     closeCtx();
-    var bk = $('#bk'), nxb = $('#nx');
-    bk.style.visibility = i > 0 ? 'visible' : 'hidden';
-    if (i > 0) { bk.setAttribute('data-go', i - 1); bk.innerHTML = '<span>←</span><span class="bt"><span class="bn">Back</span><span class="bl">: ' + LBL[i - 1] + '</span></span>'; bk.setAttribute('aria-label', 'Back to ' + LBL[i - 1]); }
-    if (i < LAST) { nxb.setAttribute('data-go', i + 1); nxb.innerHTML = '<span class="bt"><span class="bn">Next</span><span class="bl">: ' + LBL[i + 1] + '</span></span><span>→</span>'; nxb.setAttribute('aria-label', 'Next page: ' + LBL[i + 1]); }
-    else { nxb.setAttribute('data-go', 1); nxb.innerHTML = 'Back to the answer <span>↑</span>'; nxb.setAttribute('aria-label', 'Back to the answer'); }
+    var nxb = $('#nx');
+    if (i < LAST) { nxb.style.visibility = 'visible'; nxb.setAttribute('data-go', i + 1); nxb.innerHTML = '<span class="bt"><span class="bn">Next</span><span class="bl">: ' + LBL[i + 1] + '</span></span><span>→</span>'; nxb.setAttribute('aria-label', 'Next page: ' + LBL[i + 1]); }
+    else { nxb.style.visibility = 'hidden'; nxb.setAttribute('tabindex', '-1'); }
+    if (i < LAST) nxb.removeAttribute('tabindex');
     chs.forEach(function (c, k) {
       if (!wide()) { c.classList.add('in'); return; }
       if (k === i) { c.scrollTop = 0; setTimeout(function () { c.classList.add('in'); }, cur0 === -1 ? 120 : 380); }
@@ -161,10 +160,6 @@
     if (e.key === 'ArrowRight') go(cur + 1);
     if (e.key === 'ArrowLeft') go(cur - 1);
     if (/^[0-6]$/.test(e.key)) go(parseInt(e.key, 10));
-    if (wide() && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-      var chn = document.querySelector('.chapter.in'), bs = chn ? $$('.tabs button', chn) : [];
-      if (bs.length) { var ci = 0; bs.forEach(function (x, n) { if (x.getAttribute('aria-selected') === 'true') ci = n; }); bs[(ci + (e.key === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length].click(); e.preventDefault(); }
-    }
   });
   window.addEventListener('hashchange', function () { var k = KEYS.indexOf(location.hash.replace('#', '')); if (k > -1) go(k, true); });
   window.addEventListener('resize', function () {

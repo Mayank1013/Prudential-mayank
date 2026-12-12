@@ -91,10 +91,52 @@
       [].slice.call(rx.querySelectorAll('.ex')).forEach(function (x) { x.hidden = x !== want; });
       rx.classList.toggle('noex', !want);
     }
-    btns.forEach(function (b, t) { b.addEventListener('click', function () { show(t); }); });
+    var tkr = ch.querySelector('.tkr');
+    btns.forEach(function (b, t) {
+      b.addEventListener('click', function () {
+        show(t);
+        if (tkr) tkr.classList.toggle('mine', /added by me/i.test(tkr.textContent));
+        if (ch.scrollTop > 4) { try { ch.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { ch.scrollTop = 0; } }
+      });
+    });
     show(0);
     ch.classList.add('rail2');
   });
+
+  /* red marks what comes from the brief; anything I added stays neutral */
+  $$('.tkr').forEach(function (r) { r.classList.toggle('mine', /added by me/i.test(r.textContent)); });
+
+  /* ---------- dock: one pill that slides to the page you are on ---------- */
+  (function () {
+    var rail = document.getElementById('rail'); if (!rail) return;
+    var pill = document.createElement('span'); pill.className = 'pill'; pill.setAttribute('aria-hidden', 'true'); rail.insertBefore(pill, rail.firstChild);
+    var first = true;
+    function place() {
+      var on = rail.querySelector('button.on'); if (!on || !on.offsetWidth) return;
+      if (first) { pill.style.transition = 'none'; }
+      pill.style.width = on.offsetWidth + 'px'; pill.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+      if (first) { first = false; void pill.offsetWidth; requestAnimationFrame(function () { pill.style.transition = ''; }); }
+    }
+    if (window.MutationObserver) new MutationObserver(place).observe(rail, { attributes: true, attributeFilter: ['class'], subtree: true });
+    window.addEventListener('resize', function () { place(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { first = true; place(); });
+    place(); setTimeout(place, 400);
+  })();
+
+  /* ---------- keyboard: the page you are on takes the arrow keys, so Up and Down scroll it ---------- */
+  (function () {
+    var chs = $$('.chapter'); if (!chs.length) return;
+    chs.forEach(function (c) { c.setAttribute('tabindex', '-1'); c.style.outline = 'none'; });
+    if (!window.MutationObserver) return;
+    var mo2 = new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        var c = m.target; if (!c.classList.contains('in') || (m.oldValue || '').split(' ').indexOf('in') > -1) return;
+        var a = document.activeElement, keep = a && a !== document.body && !c.contains(a) && !/^(BUTTON|A)$/.test(a.tagName) ? true : false;
+        if (!keep && window.innerWidth >= 1024) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+      });
+    });
+    chs.forEach(function (c) { mo2.observe(c, { attributes: true, attributeFilter: ['class'], attributeOldValue: true }); });
+  })();
 
   /* ---------- fold: one key block per panel, the rest behind "More" ---------- */
   function fold() {
