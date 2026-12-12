@@ -52,11 +52,22 @@
 
   /* ---------- rail ---------- */
   var rail = $('#rail');
+  var KNIGHT = '<polygon points="7,22 8,17.5 11.5,13.5 9.5,11 5,12 4,9 10,3.5 12,2 13,4.5 17.5,6.5 20,12 19,22"/>';
+  var PC = {
+    pawn: '<circle cx="12" cy="6.8" r="3.3"/><path d="M12 11c-2.3 0-3.8 1.5-3.8 3.4 0 1.3.6 2.3 1.5 3H7.5V20h9v-2.6h-2.2c.9-.7 1.5-1.7 1.5-3C15.8 12.5 14.3 11 12 11z"/>',
+    king: '<path d="M11.2 2h1.6v1.9h1.9v1.6h-1.9v1.9h-1.6V5.5H9.3V3.9h1.9z"/><path d="M12 9c-3.7 0-6 2-6 4.6 0 1.4.6 2.5 1.6 3.4H6.5V20h11v-3h-1.1c1-.9 1.6-2 1.6-3.4C18 11 15.7 9 12 9z"/>',
+    rook: '<path d="M6.5 3.5h2.7v2h1.5v-2h2.6v2h1.5v-2h2.7V9l-2 1.6v4.8l2 1.6v2.5h-11V17l2-1.6v-4.8l-2-1.6z"/><rect x="5.5" y="19" width="13" height="2"/>',
+    bishop: '<circle cx="12" cy="4.4" r="1.7"/><path d="M12 6.4c-3.1 2.1-4.6 4.7-4.6 7.2 0 1.5.7 2.7 1.8 3.4H6.8V20h10.4v-3H15c1.1-.7 1.8-1.9 1.8-3.4 0-2.5-1.5-5.1-4.8-7.2z"/><path d="M12.7 9.4l-2.6 3" stroke="var(--bg)" stroke-width="1.3" fill="none"/>',
+    knight: KNIGHT,
+    queen: '<path d="M7 17.2L5 8.2l2 4.3 1.5-6.3 1.8 5.8L12 5.2l1.7 6.8 1.8-5.8L17 12.5l2-4.3-2 9z"/><circle cx="5" cy="7.4" r="1.2"/><circle cx="8.5" cy="5.4" r="1.2"/><circle cx="12" cy="4.4" r="1.2"/><circle cx="15.5" cy="5.4" r="1.2"/><circle cx="19" cy="7.4" r="1.2"/><rect x="6.5" y="18" width="11" height="2.4"/>'
+  };
+  var RAIL = [['pawn', 'Cover'], ['king', 'Answer'], ['rook', 'Framework'], ['bishop', 'Design', 'Task 1'], ['knight', 'Diagnose', 'Task 2'], ['queen', 'Prioritise', 'Task 3'], ['pawn', 'Playbook'], ['king', 'Why me']];
   KEYS.forEach(function (k, i) {
-    var n = '0' + i;
-    var b = document.createElement('button');
-    b.setAttribute('aria-label', 'Go to ' + KEYS[i]);
-    b.innerHTML = n + '<i></i>'; b.addEventListener('click', function () { go(i); }); rail.appendChild(b);
+    var r = RAIL[i], b = document.createElement('button');
+    b.setAttribute('aria-label', 'Go to ' + (r[2] ? r[2] + ', ' : '') + r[1]);
+    if (r[2]) b.className = 'task';
+    b.innerHTML = '<svg class="pc" viewBox="0 0 24 24" aria-hidden="true">' + PC[r[0]] + '</svg><span class="rl">' + (r[2] ? '<em>' + r[2] + '</em>' : '') + '<b>' + r[1] + '</b></span>';
+    b.addEventListener('click', function () { go(i); }); rail.appendChild(b);
   });
 
   /* ---------- navigation ---------- */
@@ -133,15 +144,13 @@
   }
   function closePop() { pop.classList.remove('on'); document.body.classList.remove('popped'); try { sessionStorage.setItem('seenNote', '1'); } catch (e) {} }
   function computeProv() {
-    var names = NAMES, tot = { mine: 0, ai: 0, ov: 0 }, h = '';
+    var tot = { mine: 0, ai: 0, ov: 0 };
     for (var c = 0; c <= LAST; c++) {
-      var m = $$('[data-ch="' + c + '"][data-pv="mine"]').length, a = $$('[data-ch="' + c + '"][data-pv="ai"]').length, o = $$('[data-ch="' + c + '"][data-pv="ov"]').length;
-      tot.mine += m; tot.ai += a; tot.ov += o;
-      var sum = m + a + o;
-      if (!sum) { h += '<div><div class="pb"></div>' + names[c] + '</div>'; continue; }
-      h += '<div><div class="pb"><i class="m" style="width:' + (m / sum * 100) + '%"></i><i class="a" style="width:' + (a / sum * 100) + '%"></i><i class="o" style="width:' + (o / sum * 100) + '%"></i></div>' + names[c] + ' · ' + m + '/' + a + (o ? '/' + o : '') + '</div>';
+      tot.mine += $$('[data-ch="' + c + '"][data-pv="mine"]').length; tot.ai += $$('[data-ch="' + c + '"][data-pv="ai"]').length; tot.ov += $$('[data-ch="' + c + '"][data-pv="ov"]').length;
     }
-    $('#pmap').innerHTML = h;
+    var s = (tot.mine + tot.ai + tot.ov) || 1;
+    $('#pshare').innerHTML = '<i class="m" style="width:' + (tot.mine / s * 100) + '%"></i><i class="a" style="width:' + (tot.ai / s * 100) + '%"></i><i class="o" style="width:' + (tot.ov / s * 100) + '%"></i>';
+    $('#pcap').innerHTML = '<span><b>' + Math.round(tot.mine / s * 100) + '%</b> My call</span><span><b>' + Math.round(tot.ai / s * 100) + '%</b> AI-built</span>' + (tot.ov ? '<span><b>' + Math.round(tot.ov / s * 100) + '%</b> Overruled</span>' : '') + '<em>of blocks, counted from the tags</em>';
     $('#ovRow').hidden = tot.ov === 0;
   }
   $('#openNote').addEventListener('click', openPop);

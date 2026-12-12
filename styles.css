@@ -210,7 +210,7 @@ body.popped .top,body.popped .rail,body.popped .stage{filter:blur(12px);pointer-
 .pop.on .lead{animation-delay:.15s}.pop.on .pgrp:nth-of-type(1){animation-delay:.25s}.pop.on .pgrp:nth-of-type(2){animation-delay:.33s}.pop.on .pgrp:nth-of-type(3){animation-delay:.41s}.pop.on .sig2{animation-delay:.5s}.pop.on .acts{animation-delay:.58s}
 @media (max-height:780px){.pbody{padding:18px 32px 20px}.pp .lead{margin-bottom:10px}.pp h2{font-size:clamp(28px,3.2vw,38px)}.sig2{margin:6px 0 12px;font-size:18px}.pop{align-items:flex-start;padding:14px}}
 @media (max-width:1023px){.pbody{padding:22px 22px 24px}.who{grid-template-columns:1fr}.adds{grid-template-columns:1fr;gap:8px}.pmap{grid-template-columns:repeat(4,1fr)}}
-@media (prefers-reduced-motion:reduce){.mq-in{animation:none}.mq-g+.mq-g{display:none}.mq-g i{animation:none}.pp,.pop.on .pgrp,.pop.on .sig2,.pop.on .acts,.pop.on .lead{animation:none}}
+@media (prefers-reduced-motion:reduce){.mq-g i{animation:none}.pp,.pop.on .pgrp,.pop.on .sig2,.pop.on .acts,.pop.on .lead{animation:none}}
 
 /* answer, grid, timeline, do and don't */
 .ans-r{display:grid;grid-template-columns:40px minmax(0,1.25fr) minmax(0,1fr);gap:22px;padding:22px 22px;border-top:1px solid var(--line);align-items:start}
@@ -289,3 +289,36 @@ body.popped .top,body.popped .rail,body.popped .stage{filter:blur(12px);pointer-
 @keyframes drw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.dr{animation:none!important;stroke-dashoffset:0!important}}
 @media (max-width:1023px){.motif{display:none}}
+
+/* ---- labelled rail with chess pieces ---- */
+.stage{left:156px}
+.rail{width:156px;gap:13px;padding-left:26px}
+.rail button{display:flex;align-items:center;gap:11px;font-size:12.5px;color:#9AA0AD;text-align:left;padding:3px 0;font-family:var(--sans)}
+.rail button::before{left:-14px}
+.rail .pc{width:19px;height:19px;flex:none;fill:currentColor;transition:transform .3s var(--ease)}
+.rail button:hover .pc{transform:translateY(-1px)}
+.rail .rl{display:flex;flex-direction:column;line-height:1.2}
+.rail .rl b{font-weight:500;width:max-content}
+.rail .rl em{font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin-bottom:1px}
+.rail button.task .rl b{border-bottom:1.5px solid var(--blue);padding-bottom:1px}
+.rail button.on .rl b{font-weight:600}
+.rail button.on::before{width:9px}
+@media (max-width:1279px){.stage{left:64px}.rail{width:64px;padding-left:22px}.rail .rl{display:none}}
+/* ---- calmer note ---- */
+.pp{max-width:620px}
+.pbody{padding:30px 46px 34px}
+.pp .top2{margin-bottom:22px}
+.pp h2{font-size:clamp(28px,3vw,38px);margin:0 0 14px}
+.pp .lead{font-size:15px;margin:0 0 28px;max-width:460px}
+.pop .pgrp{border:0;padding:0;margin:0 0 26px}
+.legend{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:32px}
+.legend p{margin:11px 0 0;font-size:14px;line-height:1.5;color:var(--body)}
+.share .pb{height:8px;margin:0 0 9px}
+.pcap{display:flex;gap:22px;align-items:baseline;font-size:12.5px;color:var(--mute)}.pcap b{color:var(--ink);font-weight:600;margin-right:4px}.pcap em{margin-left:auto;font-style:normal;font-size:11.5px}
+.helps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:22px!important;border-top:1px solid var(--line)!important}
+.helps div{font-size:13px;line-height:1.45;color:var(--mute)}.helps b{display:block;font-family:var(--serif);font-size:20px;font-weight:400;color:var(--ink);margin-bottom:3px}
+.sig2{margin:0 0 26px;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.3;color:var(--ink)}.sig2 span{font-style:normal;font-family:var(--sans);font-size:12.5px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.mq-in{animation-duration:30s!important}
+@media (max-height:780px){.pbody{padding:22px 36px 24px}.pp .lead{margin-bottom:18px}.pop .pgrp{margin-bottom:16px}.helps{padding-top:14px!important}.sig2{margin-bottom:16px;font-size:19px}}
+@media (max-width:1023px){.pbody{padding:22px 22px 24px}.legend{grid-auto-flow:row;gap:14px}.helps{grid-template-columns:1fr;gap:10px}}
+.rail .pc{width:22px;height:22px}.rail button{gap:10px}

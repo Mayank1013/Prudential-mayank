@@ -218,7 +218,7 @@ body.popped .top,body.popped .rail,body.popped .stage{filter:blur(12px);pointer-
 .pop.on .lead{animation-delay:.15s}.pop.on .pgrp:nth-of-type(1){animation-delay:.25s}.pop.on .pgrp:nth-of-type(2){animation-delay:.33s}.pop.on .pgrp:nth-of-type(3){animation-delay:.41s}.pop.on .sig2{animation-delay:.5s}.pop.on .acts{animation-delay:.58s}
 @media (max-height:780px){.pbody{padding:18px 32px 20px}.pp .lead{margin-bottom:10px}.pp h2{font-size:clamp(28px,3.2vw,38px)}.sig2{margin:6px 0 12px;font-size:18px}.pop{align-items:flex-start;padding:14px}}
 @media (max-width:1023px){.pbody{padding:22px 22px 24px}.who{grid-template-columns:1fr}.adds{grid-template-columns:1fr;gap:8px}.pmap{grid-template-columns:repeat(4,1fr)}}
-@media (prefers-reduced-motion:reduce){.mq-in{animation:none}.mq-g+.mq-g{display:none}.mq-g i{animation:none}.pp,.pop.on .pgrp,.pop.on .sig2,.pop.on .acts,.pop.on .lead{animation:none}}
+@media (prefers-reduced-motion:reduce){.mq-g i{animation:none}.pp,.pop.on .pgrp,.pop.on .sig2,.pop.on .acts,.pop.on .lead{animation:none}}
 
 /* answer, grid, timeline, do and don't */
 .ans-r{display:grid;grid-template-columns:40px minmax(0,1.25fr) minmax(0,1fr);gap:22px;padding:22px 22px;border-top:1px solid var(--line);align-items:start}
@@ -297,6 +297,39 @@ body.popped .top,body.popped .rail,body.popped .stage{filter:blur(12px);pointer-
 @keyframes drw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.dr{animation:none!important;stroke-dashoffset:0!important}}
 @media (max-width:1023px){.motif{display:none}}
+
+/* ---- labelled rail with chess pieces ---- */
+.stage{left:156px}
+.rail{width:156px;gap:13px;padding-left:26px}
+.rail button{display:flex;align-items:center;gap:11px;font-size:12.5px;color:#9AA0AD;text-align:left;padding:3px 0;font-family:var(--sans)}
+.rail button::before{left:-14px}
+.rail .pc{width:19px;height:19px;flex:none;fill:currentColor;transition:transform .3s var(--ease)}
+.rail button:hover .pc{transform:translateY(-1px)}
+.rail .rl{display:flex;flex-direction:column;line-height:1.2}
+.rail .rl b{font-weight:500;width:max-content}
+.rail .rl em{font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin-bottom:1px}
+.rail button.task .rl b{border-bottom:1.5px solid var(--blue);padding-bottom:1px}
+.rail button.on .rl b{font-weight:600}
+.rail button.on::before{width:9px}
+@media (max-width:1279px){.stage{left:64px}.rail{width:64px;padding-left:22px}.rail .rl{display:none}}
+/* ---- calmer note ---- */
+.pp{max-width:620px}
+.pbody{padding:30px 46px 34px}
+.pp .top2{margin-bottom:22px}
+.pp h2{font-size:clamp(28px,3vw,38px);margin:0 0 14px}
+.pp .lead{font-size:15px;margin:0 0 28px;max-width:460px}
+.pop .pgrp{border:0;padding:0;margin:0 0 26px}
+.legend{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:32px}
+.legend p{margin:11px 0 0;font-size:14px;line-height:1.5;color:var(--body)}
+.share .pb{height:8px;margin:0 0 9px}
+.pcap{display:flex;gap:22px;align-items:baseline;font-size:12.5px;color:var(--mute)}.pcap b{color:var(--ink);font-weight:600;margin-right:4px}.pcap em{margin-left:auto;font-style:normal;font-size:11.5px}
+.helps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:22px!important;border-top:1px solid var(--line)!important}
+.helps div{font-size:13px;line-height:1.45;color:var(--mute)}.helps b{display:block;font-family:var(--serif);font-size:20px;font-weight:400;color:var(--ink);margin-bottom:3px}
+.sig2{margin:0 0 26px;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.3;color:var(--ink)}.sig2 span{font-style:normal;font-family:var(--sans);font-size:12.5px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.mq-in{animation-duration:30s!important}
+@media (max-height:780px){.pbody{padding:22px 36px 24px}.pp .lead{margin-bottom:18px}.pop .pgrp{margin-bottom:16px}.helps{padding-top:14px!important}.sig2{margin-bottom:16px;font-size:19px}}
+@media (max-width:1023px){.pbody{padding:22px 22px 24px}.legend{grid-auto-flow:row;gap:14px}.helps{grid-template-columns:1fr;gap:10px}}
+.rail .pc{width:22px;height:22px}.rail button{gap:10px}
 </style>
 </head>
 <body>
@@ -380,21 +413,21 @@ body.popped .top,body.popped .rail,body.popped .stage{filter:blur(12px);pointer-
   <div class="pp">
     <div class="mq" aria-hidden="true"><div class="mq-in"><div class="mq-g"><span>Read this first</span><i></i><span>I used AI</span><i></i><span>Here is where it stops and I start</span><i></i><span>Read this first</span><i></i><span>I used AI</span><i></i><span>Here is where it stops and I start</span><i></i></div><div class="mq-g"><span>Read this first</span><i></i><span>I used AI</span><i></i><span>Here is where it stops and I start</span><i></i><span>Read this first</span><i></i><span>I used AI</span><i></i><span>Here is where it stops and I start</span><i></i></div></div></div>
     <div class="pbody">
-      <div class="top2"><span>Before you read · 20 seconds</span><span>Esc to close</span></div>
-      <h2 id="popT">I built this with AI. Here is exactly where it <em>stops</em> and I start.</h2>
-      <p class="lead">A tidy PDF that hid the machine would have been easy to send, and quietly dishonest. So every block on this page is tagged: who made it, and who answers for it.</p>
-      <div class="pgrp"><div class="plabel">How to read this page</div>
-        <div class="who"><span class="pv pv-mine">My call</span><p><b>The judgement.</b> What to build, what to defer, what risk to accept. I'll defend each one in the room.</p></div>
-        <div class="who"><span class="pv pv-ai">AI-built</span><p><b>The legwork.</b> Drafting, structure, tables and polish. Fast, tireless, and checked by me.</p></div>
-        <div class="who" id="ovRow" hidden><span class="pv pv-ov">Overruled</span><p><b>The proof.</b> Where the AI suggested one thing and I chose another.</p></div>
+      <div class="top2"><span>Before you read</span><span>20 seconds</span></div>
+      <h2 id="popT">I built this with AI. Here is where it <em>stops</em> and I start.</h2>
+      <p class="lead">Every block on this page is tagged, so you can see who made it and who answers for it.</p>
+      <div class="pgrp legend" style="animation-delay:.25s">
+        <div><span class="pv pv-mine">My call</span><p>What to build, defer and risk. I&nbsp;defend each one.</p></div>
+        <div><span class="pv pv-ai">AI-built</span><p>Drafting, structure and polish. I&nbsp;check every one.</p></div>
+        <div id="ovRow" hidden><span class="pv pv-ov">Overruled</span><p>Where I chose against the AI.</p></div>
       </div>
-      <div class="pgrp"><div class="plabel">What the AI made better</div>
-        <div class="adds"><div><b>Reach</b>Every sub-question answered, none skimmed.</div><div><b>Rigour</b>Regulatory facts sourced, sections checked against each other.</div><div><b>Craft</b>Live exhibits instead of paragraphs of description.</div></div>
+      <div class="pgrp share" style="animation-delay:.33s"><div class="pb" id="pshare"></div><div class="pcap" id="pcap"></div></div>
+      <div class="pgrp helps" style="animation-delay:.41s">
+        <div><b>Reach</b>Every question answered.</div>
+        <div><b>Rigour</b>Facts sourced and cross-checked.</div>
+        <div><b>Craft</b>Live exhibits, not paragraphs.</div>
       </div>
-      <div class="pgrp"><div class="plabel">Who wrote what, by chapter · counted from the tags on this page</div>
-        <div class="pmap" id="pmap"></div>
-      </div>
-      <div class="sig2">Anyone can generate answers. The thinking behind them is what I'm asking you to judge. — Mayank</div>
+      <div class="sig2">Anyone can generate answers. I am asking you to judge the thinking. <span>Mayank</span></div>
       <div class="acts"><button class="btn" id="popGo">Read the answers <span>→</span></button><button class="link" id="popSkip">Skip the intro</button></div>
     </div>
   </div>
@@ -1351,11 +1384,22 @@ null,
 
   /* ---------- rail ---------- */
   var rail = $('#rail');
+  var KNIGHT = '<polygon points="7,22 8,17.5 11.5,13.5 9.5,11 5,12 4,9 10,3.5 12,2 13,4.5 17.5,6.5 20,12 19,22"/>';
+  var PC = {
+    pawn: '<circle cx="12" cy="6.8" r="3.3"/><path d="M12 11c-2.3 0-3.8 1.5-3.8 3.4 0 1.3.6 2.3 1.5 3H7.5V20h9v-2.6h-2.2c.9-.7 1.5-1.7 1.5-3C15.8 12.5 14.3 11 12 11z"/>',
+    king: '<path d="M11.2 2h1.6v1.9h1.9v1.6h-1.9v1.9h-1.6V5.5H9.3V3.9h1.9z"/><path d="M12 9c-3.7 0-6 2-6 4.6 0 1.4.6 2.5 1.6 3.4H6.5V20h11v-3h-1.1c1-.9 1.6-2 1.6-3.4C18 11 15.7 9 12 9z"/>',
+    rook: '<path d="M6.5 3.5h2.7v2h1.5v-2h2.6v2h1.5v-2h2.7V9l-2 1.6v4.8l2 1.6v2.5h-11V17l2-1.6v-4.8l-2-1.6z"/><rect x="5.5" y="19" width="13" height="2"/>',
+    bishop: '<circle cx="12" cy="4.4" r="1.7"/><path d="M12 6.4c-3.1 2.1-4.6 4.7-4.6 7.2 0 1.5.7 2.7 1.8 3.4H6.8V20h10.4v-3H15c1.1-.7 1.8-1.9 1.8-3.4 0-2.5-1.5-5.1-4.8-7.2z"/><path d="M12.7 9.4l-2.6 3" stroke="var(--bg)" stroke-width="1.3" fill="none"/>',
+    knight: KNIGHT,
+    queen: '<path d="M7 17.2L5 8.2l2 4.3 1.5-6.3 1.8 5.8L12 5.2l1.7 6.8 1.8-5.8L17 12.5l2-4.3-2 9z"/><circle cx="5" cy="7.4" r="1.2"/><circle cx="8.5" cy="5.4" r="1.2"/><circle cx="12" cy="4.4" r="1.2"/><circle cx="15.5" cy="5.4" r="1.2"/><circle cx="19" cy="7.4" r="1.2"/><rect x="6.5" y="18" width="11" height="2.4"/>'
+  };
+  var RAIL = [['pawn', 'Cover'], ['king', 'Answer'], ['rook', 'Framework'], ['bishop', 'Design', 'Task 1'], ['knight', 'Diagnose', 'Task 2'], ['queen', 'Prioritise', 'Task 3'], ['pawn', 'Playbook'], ['king', 'Why me']];
   KEYS.forEach(function (k, i) {
-    var n = '0' + i;
-    var b = document.createElement('button');
-    b.setAttribute('aria-label', 'Go to ' + KEYS[i]);
-    b.innerHTML = n + '<i></i>'; b.addEventListener('click', function () { go(i); }); rail.appendChild(b);
+    var r = RAIL[i], b = document.createElement('button');
+    b.setAttribute('aria-label', 'Go to ' + (r[2] ? r[2] + ', ' : '') + r[1]);
+    if (r[2]) b.className = 'task';
+    b.innerHTML = '<svg class="pc" viewBox="0 0 24 24" aria-hidden="true">' + PC[r[0]] + '</svg><span class="rl">' + (r[2] ? '<em>' + r[2] + '</em>' : '') + '<b>' + r[1] + '</b></span>';
+    b.addEventListener('click', function () { go(i); }); rail.appendChild(b);
   });
 
   /* ---------- navigation ---------- */
@@ -1432,15 +1476,13 @@ null,
   }
   function closePop() { pop.classList.remove('on'); document.body.classList.remove('popped'); try { sessionStorage.setItem('seenNote', '1'); } catch (e) {} }
   function computeProv() {
-    var names = NAMES, tot = { mine: 0, ai: 0, ov: 0 }, h = '';
+    var tot = { mine: 0, ai: 0, ov: 0 };
     for (var c = 0; c <= LAST; c++) {
-      var m = $$('[data-ch="' + c + '"][data-pv="mine"]').length, a = $$('[data-ch="' + c + '"][data-pv="ai"]').length, o = $$('[data-ch="' + c + '"][data-pv="ov"]').length;
-      tot.mine += m; tot.ai += a; tot.ov += o;
-      var sum = m + a + o;
-      if (!sum) { h += '<div><div class="pb"></div>' + names[c] + '</div>'; continue; }
-      h += '<div><div class="pb"><i class="m" style="width:' + (m / sum * 100) + '%"></i><i class="a" style="width:' + (a / sum * 100) + '%"></i><i class="o" style="width:' + (o / sum * 100) + '%"></i></div>' + names[c] + ' · ' + m + '/' + a + (o ? '/' + o : '') + '</div>';
+      tot.mine += $$('[data-ch="' + c + '"][data-pv="mine"]').length; tot.ai += $$('[data-ch="' + c + '"][data-pv="ai"]').length; tot.ov += $$('[data-ch="' + c + '"][data-pv="ov"]').length;
     }
-    $('#pmap').innerHTML = h;
+    var s = (tot.mine + tot.ai + tot.ov) || 1;
+    $('#pshare').innerHTML = '<i class="m" style="width:' + (tot.mine / s * 100) + '%"></i><i class="a" style="width:' + (tot.ai / s * 100) + '%"></i><i class="o" style="width:' + (tot.ov / s * 100) + '%"></i>';
+    $('#pcap').innerHTML = '<span><b>' + Math.round(tot.mine / s * 100) + '%</b> My call</span><span><b>' + Math.round(tot.ai / s * 100) + '%</b> AI-built</span>' + (tot.ov ? '<span><b>' + Math.round(tot.ov / s * 100) + '%</b> Overruled</span>' : '') + '<em>of blocks, counted from the tags</em>';
     $('#ovRow').hidden = tot.ov === 0;
   }
   $('#openNote').addEventListener('click', openPop);
