@@ -356,6 +356,7 @@
   /* ---------- Exhibit 5: divider ---------- */
   (function () {
     var dv = $('#dv'), r = $('#dvr');
+    if (!dv || !r) return;
     function upd() { dv.style.setProperty('--x', r.value + '%'); }
     r.addEventListener('input', upd);
     var drag = false;

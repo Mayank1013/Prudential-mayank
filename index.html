@@ -7,7 +7,7 @@
 <meta name="claude:search" content="An interactive business-magazine style report answering a Technology Product Manager written assessment for an Indian health insurer. It has a cover, three chapters with live exhibits (a signal router, an assumptions model and a scorecard), and a closing chapter on why the author fits. Calm, light, sharp-edged, set in Inter.">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23151B2B'/%3E%3Cpolygon points='7,25 8,20 12,15 10,12 5,13 4,10 11,4 13,2 14,5 19,7 22,13 21,25' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=9"><link rel="stylesheet" href="theme.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10"><link rel="stylesheet" href="theme.css?v=10">
 </head>
 <body>
 
@@ -110,8 +110,7 @@
   <div class="cols">
     <div class="tk rv">
       <div class="tkl">Why me<span class="tkr">Added by me</span></div>
-      <p class="tkq" id="wmq">Which of the skills this role needs have I already built, and where?</p>
-      <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-w="0">Skills against the role</button><button role="tab" aria-selected="false" data-w="1">2020 against 2027</button><button role="tab" aria-selected="false" data-w="2">Certification</button></div>
+      <p class="tkq" id="wmq">Which of the skills Prudential Health India needs have I already built, and where?</p>
     </div>
     <div class="hd2 rv" style="transition-delay:.08s"><div class="hdl"><span class="al">The answer</span><h1 id="wmh">I have built most of what this role needs, in regulated settings.</h1></div></div>
     <div class="vw on" data-w="0">
@@ -119,52 +118,32 @@
         <div class="xh"><span>Exhibit 6 · Skills against the role</span><span>Select a row</span></div>
         <div class="sk" id="skx"></div>
       </div>
-      <div class="card tb rv" style="transition-delay:.2s">
-        <div class="xh"><span>My answer</span><span id="skn">Evidence</span></div>
-        <div class="panel on" id="skp"></div>
-      </div>
-    </div>
-    <div class="vw" data-w="1">
-      <div class="card ex rv">
-        <div class="xh"><span>Exhibit 7 · What is scarce</span><span>Drag the divider</span></div>
-        <div class="dv" id="dv" style="--x:50%">
-        <div class="side a"><h5>2020 · What set a PM apart</h5><ul><li>Writing the spec</li><li>Grooming the backlog</li><li>Building the analysis</li><li>Making the deck</li><li>Hitting the sprint</li></ul></div>
-        <div class="side b"><h5>2027 · What sets a PM apart</h5><ul><li>Choosing what not to build</li><li>Judging AI output</li><li>Taste</li><li>Trust in the room</li><li>Owning regulated trade-offs</li></ul></div>
-        <div class="hd"></div>
-      </div>
-      <div class="xb"><input id="dvr" type="range" min="4" max="96" value="50" aria-label="Move the divider between 2020 and 2027"></div>
-      </div>
-      <div class="card tb rv">
-        <div class="xh"><span>My answer</span><span>The shift</span></div>
-        <div class="panel on">
-          <p class="fill" id="fillText" data-pv="mine" data-ch="6"><span class="pv pv-mine">My call</span>Specs, analysis and decks are now cheap. What stays scarce: deciding what not to build, taste, and trust in the room.</p>
-          <p class="quiet">The skills map shows where I built each one. <button class="link" data-wtab="0">See the map</button></p>
+      <div class="wm-r rv" style="transition-delay:.2s">
+        <div class="card tb">
+          <div class="xh"><span>My answer</span><span id="skn">Evidence</span></div>
+          <div class="panel on" id="skp"></div>
         </div>
-      </div>
-    </div>
-    <div class="vw" data-w="2">
-      <div class="card ex rv">
-        <div class="xh"><span>Exhibit 8 · What the certification tests, and where it shows up here</span><span>Beta exam</span></div>
-        <div class="cert">
-          <div class="ch0"><div><b>AWS Certified AI Business Strategist</b><small>Business category. Tests judgement, not AWS services or code.</small></div><span class="cst">Status: in progress</span></div>
-          <div class="cmap">
-            <div class="cm-h"><span>What it tests</span><span>Where it shows up in this report</span></div>
-            <button class="cm" data-go="4" data-tab="ai"><b>Evaluating AI investments</b><span>Task 3. Fund the gateway and a challenger vendor; bench the rest, with AI leverage as the tiebreak.</span><i>→</i></button>
-            <button class="cm" data-go="3"><b>Building business cases</b><span>Task 2. Price the friction, and prove it with a 5% holdout and 90-day claims.</span><i>→</i></button>
-            <button class="cm" data-go="2" data-tab="ai"><b>Designing governance</b><span>Task 1. Autonomy levels, a person signs every decline, consent per partner, a decision log.</span><i>→</i></button>
-            <button class="cm" data-go="5"><b>Scaling adoption</b><span>Playbook. Owners, dates, scripts for support, and a co-pilot underwriters will actually use.</span><i>→</i></button>
+        <div class="wm-two">
+          <div class="card wm-m wm-t">
+            <div class="xh"><span>What stays scarce</span><span>2020 to 2027</span></div>
+            <div class="wm-b">
+              <div class="wm-row a"><small>2020</small><span>Spec</span><span>Backlog</span><span>Deck</span></div>
+              <div class="wm-row b"><small>2027</small><span>What not to build</span><span>Judging AI</span><span>Taste</span><span>Trust</span></div>
+            </div>
+          </div>
+          <div class="card wm-m wm-c">
+            <div class="xh"><span>Certification</span><span class="cst">In progress</span></div>
+            <div class="wm-b">
+              <b>AWS Certified AI Business Strategist</b>
+              <small>Tests judgement, not code. It shows up here:</small>
+              <div class="wm-ln"><button class="chp" data-go="4" data-tab="ai">Fund<i>Task 3</i></button><button class="chp" data-go="3">Prove<i>Task 2</i></button><button class="chp" data-go="2" data-tab="ai">Govern<i>Task 1</i></button><button class="chp" data-go="5">Adopt<i>Playbook</i></button></div>
+            </div>
           </div>
         </div>
       </div>
-      <div class="card tb rv">
-        <div class="xh"><span>My answer</span><span>Why it matters</span></div>
-        <div class="panel on" id="certp">
-          <section class="blk lead" data-pv="mine" data-ch="6"><header><div class="tt"><h4>Why it matters for this role</h4></div><span class="pv pv-mine">My call</span></header>
-            <ul>
-              <li><b>AI-first is rarely lost on the model.</b> It is lost on judgement: what to fund, how to prove it pays, who is accountable, and whether people adopt it.</li>
-              <li><b>This certification tests that judgement,</b> the gap between a pilot and a product. It is also what Section 3 asks of me.</li>
-            </ul>
-          </section>
+    </div>
+  </div>
+</section>
           <section class="blk" data-pv="ai" data-ch="6"><header><div class="tt"><h4>What I took from it</h4></div><span class="pv pv-ai">AI-built</span></header>
             <ul>
               <li><b>Start from the business case,</b> not the model.</li>
@@ -203,16 +182,16 @@
   </div>
 </aside>
 
-<script src="content.js?v=9"></script>
-<script src="content2.js?v=9"></script>
-<script src="content3.js?v=9"></script>
-<script src="content4.js?v=9"></script>
-<script src="content5.js?v=9"></script>
-<script src="content6.js?v=9"></script>
-<script src="content7.js?v=9"></script>
-<script src="app.js?v=9"></script>
-<script src="ascii.js?v=9"></script>
-<script src="skills.js?v=9"></script>
-<script src="theme.js?v=9"></script>
+<script src="content.js?v=10"></script>
+<script src="content2.js?v=10"></script>
+<script src="content3.js?v=10"></script>
+<script src="content4.js?v=10"></script>
+<script src="content5.js?v=10"></script>
+<script src="content6.js?v=10"></script>
+<script src="content7.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script src="ascii.js?v=10"></script>
+<script src="skills.js?v=10"></script>
+<script src="theme.js?v=10"></script>
 </body>
 </html>

@@ -2,11 +2,11 @@
 (function () {
   'use strict';
   var COLS = [
-    { n: 'Capgemini', s: 'Consultant · 2018' },
-    { n: 'Zscaler', s: 'PM · 2021' },
-    { n: 'Skit.ai', s: 'AI PM · 2022' },
-    { n: 'Pensions', s: 'PM · 2023' },
-    { n: 'Life insurer', s: 'AI PM · now' }
+    { n: 'Capgemini', s: 'Consultant · 2018', h: '#7D8594' },
+    { n: 'Zscaler', s: 'PM · 2021', h: '#0FA3B1' },
+    { n: 'Skit.ai', s: 'AI PM · 2022', h: '#7C5CE0' },
+    { n: 'Pensions', s: 'PM · 2023', h: '#E8960C' },
+    { n: 'Life insurer', s: 'AI PM · now', h: '#D6456B' }
   ];
   var ROWS = [
     { t: 'Partner and gateway integration', need: 'Adapters, service levels and failure paths with outside vendors.', lv: [0, 1, 1, 2, 1],
@@ -31,14 +31,14 @@
   if (!root || !panel) return;
   var sel = 0;
 
-  function dot(l) { return '<i class="sk-d lv' + l + '" aria-hidden="true"></i>'; }
+  function dot(l, k) { return '<i class="sk-d lv' + l + '"' + (k == null ? '' : ' style="--h:' + COLS[k].h + '"') + ' aria-hidden="true"></i>'; }
   var LV = ['not yet', 'contributed', 'led it'];
 
-  var h = '<div class="sk-h"><span></span>' + COLS.map(function (c) { return '<span class="sk-c"><b>' + c.n + '</b><small>' + c.s + '</small></span>'; }).join('') + '</div>';
+  var h = '<div class="sk-h"><span></span>' + COLS.map(function (c) { return '<span class="sk-c" style="--h:' + c.h + '"><b>' + c.n + '</b><small><span class="rr">' + c.s.split(' · ')[0] + ' · </span>' + c.s.split(' · ')[1] + '</small></span>'; }).join('') + '</div>';
   ROWS.forEach(function (r, i) {
     h += '<button type="button" class="sk-r' + (r.ramp ? ' ramp' : '') + (i === 0 ? ' on' : '') + '" data-r="' + i + '" aria-pressed="' + (i === 0) + '">' +
       '<span class="sk-l"><b>' + r.t + '</b>' + (r.ramp ? '<small>Where I would ramp</small>' : '') + '</span>' +
-      r.lv.map(function (l, k) { return '<span class="sk-x" title="' + COLS[k].n + ': ' + LV[l] + '">' + dot(l) + '</span>'; }).join('') + '</button>';
+      r.lv.map(function (l, k) { return '<span class="sk-x l' + l + '" style="--h:' + COLS[k].h + '" title="' + COLS[k].n + ': ' + LV[l] + '">' + dot(l, k) + '</span>'; }).join('') + '</button>';
   });
   h += '<div class="sk-key"><span>' + dot(2) + 'Led it</span><span>' + dot(1) + 'Contributed</span><span>' + dot(0) + 'Not yet</span></div>';
   root.innerHTML = h;
@@ -47,7 +47,7 @@
     sel = i; var r = ROWS[i];
     Array.prototype.forEach.call(root.querySelectorAll('.sk-r'), function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', String(k === i)); });
     var list = '';
-    r.lv.forEach(function (l, k) { if (l && r.ev[k]) list += '<li class="e' + l + '">' + dot(l) + '<b>' + COLS[k].n + '</b><span>' + r.ev[k] + '</span></li>'; });
+    r.lv.forEach(function (l, k) { if (l && r.ev[k]) list += '<li class="e' + l + '">' + dot(l, k) + '<b>' + COLS[k].n + '</b><span>' + r.ev[k] + '</span></li>'; });
     if (r.gap) list = '<li class="gap"><span>' + r.gap + '</span></li>';
     panel.innerHTML = '<section class="blk lead" data-pv="mine" data-ch="6"><header><div class="tt"><h4>' + r.t + '</h4></div><span class="pv pv-mine">My call</span></header>' +
       '<p class="need">' + r.need + '</p><ul class="evl">' + list + '</ul></section>' +
@@ -58,15 +58,4 @@
   root.addEventListener('mouseover', function (e) { var b = e.target.closest ? e.target.closest('.sk-r') : null; if (b) { var i = parseInt(b.getAttribute('data-r'), 10); if (i !== sel) show(i); } });
   show(0);
 
-  /* tabs for the two views */
-  var ch = document.getElementById('ch6'), views = ch.querySelectorAll('.vw'), tabs = ch.querySelectorAll('.tabs button');
-  var Q = ['Which of the skills this role needs have I already built, and where?', 'What stays scarce when AI drafts the spec, the analysis and the deck?', 'Why does an AI-first company need a PM who has studied AI strategy, not only AI tools?'];
-  var H = ['I have built most of what this role needs, in regulated settings.', 'In 2020, a PM was paid for output. In 2027, for judgement.', 'AI-first is won on judgement: what to fund, how to govern it, and whether people adopt it.'];
-  function view(k) {
-    Array.prototype.forEach.call(views, function (v) { v.classList.toggle('on', v.getAttribute('data-w') === String(k)); });
-    Array.prototype.forEach.call(tabs, function (b, n) { b.setAttribute('aria-selected', String(n === k)); });
-    document.getElementById('wmq').textContent = Q[k]; document.getElementById('wmh').textContent = H[k];
-  }
-  Array.prototype.forEach.call(tabs, function (b, n) { b.addEventListener('click', function () { view(n); }); });
-  ch.addEventListener('click', function (e) { var l = e.target.closest ? e.target.closest('[data-wtab]') : null; if (l) view(parseInt(l.getAttribute('data-wtab'), 10)); });
 })();

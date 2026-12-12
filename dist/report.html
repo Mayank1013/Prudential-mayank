@@ -1322,6 +1322,90 @@ h1,h2,.hr-h,.dk-h{text-wrap:balance}
 .pg2 .cert .ch0>div b,.pg2 .cert b{font-size:16px!important}
 .hr-l .for{margin:14px 0 0;font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.01em}
 .hr-l .for::before{content:'[ ';color:#B9BCC4}.hr-l .for::after{content:' ]';color:#B9BCC4}
+
+/* =========================== WHY ME · one page, in colour =========================== */
+#ch6 .sk-c{position:relative;padding-top:8px}
+#ch6 .sk-c::before{content:'';position:absolute;top:0;left:50%;width:22px;height:3px;margin-left:-11px;border-radius:3px;background:var(--h,var(--ink))}
+.sk-d.lv2{background:var(--h,var(--ink))}
+.sk-d.lv1{border-color:var(--h,var(--ink))}
+.sk-d.lv1{background:color-mix(in srgb,var(--h,#111214) 14%,#fff)}
+.sk-x{align-self:stretch;align-items:center}
+.sk-x{background:color-mix(in srgb,var(--h) 5%,transparent)}
+.sk-x.l2{background:color-mix(in srgb,var(--h) 13%,transparent)}
+.sk-r.on .sk-x{background:color-mix(in srgb,var(--h) 9%,transparent)}
+.sk-r.on .sk-x.l2{background:color-mix(in srgb,var(--h) 20%,transparent)}
+.sk-r.ramp .sk-l small{color:#1B6B43;font-weight:500}
+.sk-r.ramp .sk-l b{color:#6B7080}
+.evl li .sk-d{align-self:center}
+.evl li b{color:var(--ink)}
+.sk-key .sk-d.lv2{background:var(--ink)}.sk-key .sk-d.lv1{border-color:var(--ink);background:#fff}
+
+#ch6 .wm-r{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0;align-self:start;max-height:100%}
+#ch6 .wm-r .card.tb{align-self:stretch;max-height:none}
+.wm-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.wm-m{padding:0;display:flex;flex-direction:column}
+.wm-m .xh{padding:14px 18px 8px}
+.wm-b{padding:2px 18px 18px;display:flex;flex-direction:column;gap:8px}
+.wm-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.wm-row small{width:36px;font-weight:600}
+.wm-row span{padding:3px 10px;border-radius:999px;font-size:14px;line-height:1.35}
+.wm-row.a small{color:#9DA2AE}
+.wm-row.a span{background:var(--stone);color:#9DA2AE;text-decoration:line-through;text-decoration-thickness:1px}
+.wm-row.b small{color:#1B6B43}
+.wm-row.b span{background:#E4F4EB;color:#17613D;font-weight:500}
+.wm-t{box-shadow:var(--sh1),inset 0 3px 0 #2F9E5B}
+.wm-c{box-shadow:var(--sh1),inset 0 3px 0 #E8960C}
+.wm-c .cst{background:#FFF1D6;color:#8A5300;padding:3px 10px}
+.wm-c b{font-size:16px!important;font-weight:600;line-height:1.3;color:var(--ink)}
+.wm-c small{color:var(--mute)}
+.wm-ln{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.chp{display:inline-flex;align-items:baseline;gap:6px;padding:4px 10px;border:0;border-radius:999px;background:var(--stone);color:var(--ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background .2s,transform .2s}
+.chp i{font-style:normal;font-size:12px;color:var(--mute)}
+.chp:hover{background:#FFF1D6}.chp:hover i{color:#8A5300}
+.chp:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pg2 .wm-m .xh,.pg2 .wm-m .xh span{font-size:12px!important}
+.pg2 .wm-row small,.pg2 .wm-c small{font-size:12px!important}
+.pg2 .wm-row span,.pg2 .chp{font-size:14px!important}
+.pg2 .chp i{font-size:12px!important}
+@media (max-width:560px){.wm-two{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1024px) and (max-height:760px){.wm-b{padding-bottom:12px}.wm-m .xh{padding-top:10px}}
+
+#ch6 .tb .panel{padding:8px 12px 12px}
+#ch6 .tb .blk.lead{padding:14px 18px 4px!important}
+#ch6 .tb .blk.lead header{margin-bottom:2px}
+#ch6 .evl li{padding:7px 0}
+#ch6 .need{margin:0 0 6px}
+#ch6 .tb .quiet{display:none}
+@media (min-width:1024px) and (max-height:760px){#ch6 .evl li{padding:5px 0}#ch6 .tb .blk.lead{padding:10px 16px 2px!important}}
+
+@media (max-width:1399px),(max-height:760px){#ch6 .sk-c .rr{display:none}}
+@media (min-width:1024px) and (max-height:760px){
+  #ch6 .sk-r{min-height:34px}
+  #ch6 .sk-l{padding:4px 10px}
+  #ch6 .sk-h{padding:4px 0 6px}
+  #ch6 .sk-key{padding-top:8px}
+  #ch6 .wm-row.a,#ch6 .wm-c small{display:none}
+  #ch6 .wm-b{gap:6px;padding-bottom:12px}
+  #ch6 .wm-r{gap:10px}
+}
+#ch6 .sk-h,#ch6 .sk-r{grid-template-columns:minmax(0,3fr) repeat(5,minmax(0,1fr))}
+#ch6 .sk-l b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ch6 .sk-r{min-height:42px}
+@media (min-width:1024px) and (max-height:760px){#ch6 .chp i{display:none}#ch6 .sk-r{min-height:34px}}
+@media (max-width:1023px){#ch6 .sk-l b{white-space:normal}}
+#ch6 .sk-h,#ch6 .sk-r{grid-template-columns:minmax(0,3.4fr) repeat(5,minmax(0,1fr))}
+@media (max-width:1599px){#ch6 .sk-c .rr{display:none}}
+@media (min-width:1024px) and (max-height:760px){
+  #ch6 .chp{padding:3px 8px}#ch6 .wm-ln{gap:4px}
+  #ch6 .need{display:none}
+  #ch6 .tb .xh{padding-top:10px;padding-bottom:4px}
+  #ch6 .evl li{padding:4px 0}
+}
+@media (max-width:600px){
+  #ch6 .sk-c b{writing-mode:vertical-rl;transform:rotate(180deg);margin:2px auto 4px;white-space:nowrap}
+  #ch6 .sk-c small{display:none}
+  #ch6 .sk-h{align-items:end}
+}
 </style>
 </head>
 <body>
@@ -1425,8 +1509,7 @@ h1,h2,.hr-h,.dk-h{text-wrap:balance}
   <div class="cols">
     <div class="tk rv">
       <div class="tkl">Why me<span class="tkr">Added by me</span></div>
-      <p class="tkq" id="wmq">Which of the skills this role needs have I already built, and where?</p>
-      <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-w="0">Skills against the role</button><button role="tab" aria-selected="false" data-w="1">2020 against 2027</button><button role="tab" aria-selected="false" data-w="2">Certification</button></div>
+      <p class="tkq" id="wmq">Which of the skills Prudential Health India needs have I already built, and where?</p>
     </div>
     <div class="hd2 rv" style="transition-delay:.08s"><div class="hdl"><span class="al">The answer</span><h1 id="wmh">I have built most of what this role needs, in regulated settings.</h1></div></div>
     <div class="vw on" data-w="0">
@@ -1434,52 +1517,32 @@ h1,h2,.hr-h,.dk-h{text-wrap:balance}
         <div class="xh"><span>Exhibit 6 · Skills against the role</span><span>Select a row</span></div>
         <div class="sk" id="skx"></div>
       </div>
-      <div class="card tb rv" style="transition-delay:.2s">
-        <div class="xh"><span>My answer</span><span id="skn">Evidence</span></div>
-        <div class="panel on" id="skp"></div>
-      </div>
-    </div>
-    <div class="vw" data-w="1">
-      <div class="card ex rv">
-        <div class="xh"><span>Exhibit 7 · What is scarce</span><span>Drag the divider</span></div>
-        <div class="dv" id="dv" style="--x:50%">
-        <div class="side a"><h5>2020 · What set a PM apart</h5><ul><li>Writing the spec</li><li>Grooming the backlog</li><li>Building the analysis</li><li>Making the deck</li><li>Hitting the sprint</li></ul></div>
-        <div class="side b"><h5>2027 · What sets a PM apart</h5><ul><li>Choosing what not to build</li><li>Judging AI output</li><li>Taste</li><li>Trust in the room</li><li>Owning regulated trade-offs</li></ul></div>
-        <div class="hd"></div>
-      </div>
-      <div class="xb"><input id="dvr" type="range" min="4" max="96" value="50" aria-label="Move the divider between 2020 and 2027"></div>
-      </div>
-      <div class="card tb rv">
-        <div class="xh"><span>My answer</span><span>The shift</span></div>
-        <div class="panel on">
-          <p class="fill" id="fillText" data-pv="mine" data-ch="6"><span class="pv pv-mine">My call</span>Specs, analysis and decks are now cheap. What stays scarce: deciding what not to build, taste, and trust in the room.</p>
-          <p class="quiet">The skills map shows where I built each one. <button class="link" data-wtab="0">See the map</button></p>
+      <div class="wm-r rv" style="transition-delay:.2s">
+        <div class="card tb">
+          <div class="xh"><span>My answer</span><span id="skn">Evidence</span></div>
+          <div class="panel on" id="skp"></div>
         </div>
-      </div>
-    </div>
-    <div class="vw" data-w="2">
-      <div class="card ex rv">
-        <div class="xh"><span>Exhibit 8 · What the certification tests, and where it shows up here</span><span>Beta exam</span></div>
-        <div class="cert">
-          <div class="ch0"><div><b>AWS Certified AI Business Strategist</b><small>Business category. Tests judgement, not AWS services or code.</small></div><span class="cst">Status: in progress</span></div>
-          <div class="cmap">
-            <div class="cm-h"><span>What it tests</span><span>Where it shows up in this report</span></div>
-            <button class="cm" data-go="4" data-tab="ai"><b>Evaluating AI investments</b><span>Task 3. Fund the gateway and a challenger vendor; bench the rest, with AI leverage as the tiebreak.</span><i>→</i></button>
-            <button class="cm" data-go="3"><b>Building business cases</b><span>Task 2. Price the friction, and prove it with a 5% holdout and 90-day claims.</span><i>→</i></button>
-            <button class="cm" data-go="2" data-tab="ai"><b>Designing governance</b><span>Task 1. Autonomy levels, a person signs every decline, consent per partner, a decision log.</span><i>→</i></button>
-            <button class="cm" data-go="5"><b>Scaling adoption</b><span>Playbook. Owners, dates, scripts for support, and a co-pilot underwriters will actually use.</span><i>→</i></button>
+        <div class="wm-two">
+          <div class="card wm-m wm-t">
+            <div class="xh"><span>What stays scarce</span><span>2020 to 2027</span></div>
+            <div class="wm-b">
+              <div class="wm-row a"><small>2020</small><span>Spec</span><span>Backlog</span><span>Deck</span></div>
+              <div class="wm-row b"><small>2027</small><span>What not to build</span><span>Judging AI</span><span>Taste</span><span>Trust</span></div>
+            </div>
+          </div>
+          <div class="card wm-m wm-c">
+            <div class="xh"><span>Certification</span><span class="cst">In progress</span></div>
+            <div class="wm-b">
+              <b>AWS Certified AI Business Strategist</b>
+              <small>Tests judgement, not code. It shows up here:</small>
+              <div class="wm-ln"><button class="chp" data-go="4" data-tab="ai">Fund<i>Task 3</i></button><button class="chp" data-go="3">Prove<i>Task 2</i></button><button class="chp" data-go="2" data-tab="ai">Govern<i>Task 1</i></button><button class="chp" data-go="5">Adopt<i>Playbook</i></button></div>
+            </div>
           </div>
         </div>
       </div>
-      <div class="card tb rv">
-        <div class="xh"><span>My answer</span><span>Why it matters</span></div>
-        <div class="panel on" id="certp">
-          <section class="blk lead" data-pv="mine" data-ch="6"><header><div class="tt"><h4>Why it matters for this role</h4></div><span class="pv pv-mine">My call</span></header>
-            <ul>
-              <li><b>AI-first is rarely lost on the model.</b> It is lost on judgement: what to fund, how to prove it pays, who is accountable, and whether people adopt it.</li>
-              <li><b>This certification tests that judgement,</b> the gap between a pilot and a product. It is also what Section 3 asks of me.</li>
-            </ul>
-          </section>
+    </div>
+  </div>
+</section>
           <section class="blk" data-pv="ai" data-ch="6"><header><div class="tt"><h4>What I took from it</h4></div><span class="pv pv-ai">AI-built</span></header>
             <ul>
               <li><b>Start from the business case,</b> not the model.</li>
@@ -3275,6 +3338,7 @@ null,
   /* ---------- Exhibit 5: divider ---------- */
   (function () {
     var dv = $('#dv'), r = $('#dvr');
+    if (!dv || !r) return;
     function upd() { dv.style.setProperty('--x', r.value + '%'); }
     r.addEventListener('input', upd);
     var drag = false;
@@ -3494,11 +3558,11 @@ null,
 (function () {
   'use strict';
   var COLS = [
-    { n: 'Capgemini', s: 'Consultant · 2018' },
-    { n: 'Zscaler', s: 'PM · 2021' },
-    { n: 'Skit.ai', s: 'AI PM · 2022' },
-    { n: 'Pensions', s: 'PM · 2023' },
-    { n: 'Life insurer', s: 'AI PM · now' }
+    { n: 'Capgemini', s: 'Consultant · 2018', h: '#7D8594' },
+    { n: 'Zscaler', s: 'PM · 2021', h: '#0FA3B1' },
+    { n: 'Skit.ai', s: 'AI PM · 2022', h: '#7C5CE0' },
+    { n: 'Pensions', s: 'PM · 2023', h: '#E8960C' },
+    { n: 'Life insurer', s: 'AI PM · now', h: '#D6456B' }
   ];
   var ROWS = [
     { t: 'Partner and gateway integration', need: 'Adapters, service levels and failure paths with outside vendors.', lv: [0, 1, 1, 2, 1],
@@ -3523,14 +3587,14 @@ null,
   if (!root || !panel) return;
   var sel = 0;
 
-  function dot(l) { return '<i class="sk-d lv' + l + '" aria-hidden="true"></i>'; }
+  function dot(l, k) { return '<i class="sk-d lv' + l + '"' + (k == null ? '' : ' style="--h:' + COLS[k].h + '"') + ' aria-hidden="true"></i>'; }
   var LV = ['not yet', 'contributed', 'led it'];
 
-  var h = '<div class="sk-h"><span></span>' + COLS.map(function (c) { return '<span class="sk-c"><b>' + c.n + '</b><small>' + c.s + '</small></span>'; }).join('') + '</div>';
+  var h = '<div class="sk-h"><span></span>' + COLS.map(function (c) { return '<span class="sk-c" style="--h:' + c.h + '"><b>' + c.n + '</b><small><span class="rr">' + c.s.split(' · ')[0] + ' · </span>' + c.s.split(' · ')[1] + '</small></span>'; }).join('') + '</div>';
   ROWS.forEach(function (r, i) {
     h += '<button type="button" class="sk-r' + (r.ramp ? ' ramp' : '') + (i === 0 ? ' on' : '') + '" data-r="' + i + '" aria-pressed="' + (i === 0) + '">' +
       '<span class="sk-l"><b>' + r.t + '</b>' + (r.ramp ? '<small>Where I would ramp</small>' : '') + '</span>' +
-      r.lv.map(function (l, k) { return '<span class="sk-x" title="' + COLS[k].n + ': ' + LV[l] + '">' + dot(l) + '</span>'; }).join('') + '</button>';
+      r.lv.map(function (l, k) { return '<span class="sk-x l' + l + '" style="--h:' + COLS[k].h + '" title="' + COLS[k].n + ': ' + LV[l] + '">' + dot(l, k) + '</span>'; }).join('') + '</button>';
   });
   h += '<div class="sk-key"><span>' + dot(2) + 'Led it</span><span>' + dot(1) + 'Contributed</span><span>' + dot(0) + 'Not yet</span></div>';
   root.innerHTML = h;
@@ -3539,7 +3603,7 @@ null,
     sel = i; var r = ROWS[i];
     Array.prototype.forEach.call(root.querySelectorAll('.sk-r'), function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', String(k === i)); });
     var list = '';
-    r.lv.forEach(function (l, k) { if (l && r.ev[k]) list += '<li class="e' + l + '">' + dot(l) + '<b>' + COLS[k].n + '</b><span>' + r.ev[k] + '</span></li>'; });
+    r.lv.forEach(function (l, k) { if (l && r.ev[k]) list += '<li class="e' + l + '">' + dot(l, k) + '<b>' + COLS[k].n + '</b><span>' + r.ev[k] + '</span></li>'; });
     if (r.gap) list = '<li class="gap"><span>' + r.gap + '</span></li>';
     panel.innerHTML = '<section class="blk lead" data-pv="mine" data-ch="6"><header><div class="tt"><h4>' + r.t + '</h4></div><span class="pv pv-mine">My call</span></header>' +
       '<p class="need">' + r.need + '</p><ul class="evl">' + list + '</ul></section>' +
@@ -3550,17 +3614,6 @@ null,
   root.addEventListener('mouseover', function (e) { var b = e.target.closest ? e.target.closest('.sk-r') : null; if (b) { var i = parseInt(b.getAttribute('data-r'), 10); if (i !== sel) show(i); } });
   show(0);
 
-  /* tabs for the two views */
-  var ch = document.getElementById('ch6'), views = ch.querySelectorAll('.vw'), tabs = ch.querySelectorAll('.tabs button');
-  var Q = ['Which of the skills this role needs have I already built, and where?', 'What stays scarce when AI drafts the spec, the analysis and the deck?', 'Why does an AI-first company need a PM who has studied AI strategy, not only AI tools?'];
-  var H = ['I have built most of what this role needs, in regulated settings.', 'In 2020, a PM was paid for output. In 2027, for judgement.', 'AI-first is won on judgement: what to fund, how to govern it, and whether people adopt it.'];
-  function view(k) {
-    Array.prototype.forEach.call(views, function (v) { v.classList.toggle('on', v.getAttribute('data-w') === String(k)); });
-    Array.prototype.forEach.call(tabs, function (b, n) { b.setAttribute('aria-selected', String(n === k)); });
-    document.getElementById('wmq').textContent = Q[k]; document.getElementById('wmh').textContent = H[k];
-  }
-  Array.prototype.forEach.call(tabs, function (b, n) { b.addEventListener('click', function () { view(n); }); });
-  ch.addEventListener('click', function (e) { var l = e.target.closest ? e.target.closest('[data-wtab]') : null; if (l) view(parseInt(l.getAttribute('data-wtab'), 10)); });
 })();
 </script>
 <script>/* theme.js: three small things for the redesign.

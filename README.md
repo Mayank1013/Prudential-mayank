@@ -11,7 +11,7 @@ An interactive business-report answer to the Technology Product Manager written 
 - Move with the bar at the bottom (one line per page, with Back and Next named), the arrow keys (left and right for pages, up and down for tabs), or the number keys 0 to 6.
 - Every block is tagged `MY CALL` (judgement, defended by me), `AI-BUILT` (drafting and structure) or `AI IN THE PRODUCT` (where the solution itself uses AI). Black chip, grey outline chip and signal blue.
 - Every task has an **AI-first** tab. It marks on the solution where AI does the work, at what level of autonomy (assists, recommends, acts), where a person stays in charge, and how each use gets better.
-- Why me has three views: skills mapped to the role by past job, 2020 against 2027, and the AWS Certified AI Business Strategist certification mapped to where it shows up in this report.
+- Why me is one page: skills mapped to the role by past job (one colour per employer, click a row for the evidence), what stays scarce from 2020 to 2027, and the AWS Certified AI Business Strategist certification, with links to where it shows up in this report.
 - Exhibits are interactive. Exhibits 1, 2 and 3 use illustrative or assumed numbers and say so on the page. Only the figures from the assessment brief are taken as given.
 
 ## Run it
@@ -32,7 +32,7 @@ Then open http://localhost:8000.
 - `theme.js`: two-tone headlines, the halftone knight on the cover, and the node-and-connector wiring on the How I think view.
 - `fonts/`: Inter.
 - `content.js` to `content6.js`: copy and exhibit markup. `content6.js` merges Answer and Framework and renumbers the chapters. `content7.js` adds the AI-first tab and its exhibit to the Answer and each task.
-- `skills.js`: the skills-to-role map and the certification view on Why me.
+- `skills.js`: the skills-to-role map on Why me.
 - `ascii.js`: the cover ticker, the router and the hand-over lines. Paused off screen, static under reduced motion.
 - `app.js`: navigation, tabs, counters and the five exhibits.
 - `dist/report.html`: the same site inlined into one file.
